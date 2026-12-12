@@ -58,10 +58,10 @@
   .sound-btn[aria-pressed="false"]{ color:var(--muted); opacity:.72; }
   .sound-btn[aria-pressed="false"] b{ color:var(--muted); }
 
-  .tabs{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:14px; }
+  .tabs{ display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:8px; margin-bottom:14px; }
   .tabs button{
     border:1px solid var(--line); background:rgba(255,255,255,.06); color:var(--muted);
-    border-radius:14px; padding:10px 6px; font-weight:900; font-size:16px; letter-spacing:.04em;
+    border-radius:14px; padding:10px 2px; font-weight:900; font-size:15.5px; letter-spacing:.02em; white-space:nowrap;
   }
   .tabs button[aria-selected="true"]{
     background:linear-gradient(180deg,#ff7b54,#ff5964); color:#fff; border-color:transparent;
@@ -332,6 +332,43 @@
   .net-visual .ring::after{ content:""; position:absolute; left:78%; top:78%; width:34px; height:6px;
     border-radius:3px; background:#a9713f; transform:rotate(42deg); transform-origin:left center; }
 
+
+  /* 分享魚缸：隨時選魚＋選魚缸 */
+  .share-preview canvas{ aspect-ratio:16/9.5; }
+  .share-step{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; margin:20px 0 10px; }
+  .share-step h3{ margin:0; font-size:17px; font-weight:900; letter-spacing:.04em; }
+  .share-step .hint{ color:var(--muted); font-size:13px; }
+  .share-step .hint b{ color:var(--gold); }
+  .tank-pick-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:10px; }
+  @media (max-width:480px){ .tank-pick-grid{ grid-template-columns:1fr 1fr; } }
+  .pick-card{ position:relative; text-align:center; color:var(--ink); font:inherit;
+    background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.04));
+    border:2px solid var(--line); border-radius:16px; padding:10px; }
+  .pick-card .tank-scene{ margin-bottom:7px; }
+  .pick-card .tank-scene canvas{ aspect-ratio:16/9.5; }
+  .pick-card canvas.fish-icon{ width:100%; height:64px; display:block; border-radius:10px;
+    background:radial-gradient(120px 60px at 50% 40%, rgba(94,234,212,.28), rgba(14,124,134,.35)); }
+  .pick-card .pname{ display:block; font-weight:900; font-size:15px; margin-top:7px; }
+  @media (max-width:480px){ .tabs button{ font-size:14px; padding:10px 0; } }
+  .pick-card .pmeta{ display:block; font-size:12.5px; color:var(--muted); margin-top:3px; line-height:1.55; }
+  .pick-card .pmeta b{ color:var(--gold); }
+  .pick-card .ptag{ display:inline-block; font-size:11.5px; font-weight:900; padding:2px 9px;
+    border-radius:999px; color:#1c1445; margin-top:5px; }
+  .pick-card[aria-pressed="true"]{ border-color:var(--gold);
+    box-shadow:0 0 0 1px var(--gold), 0 10px 24px rgba(0,0,0,.32); }
+  .pick-badge{ position:absolute; top:8px; right:8px; z-index:5; min-width:26px; height:26px;
+    padding:0 7px; border-radius:999px; display:none; align-items:center; justify-content:center;
+    background:linear-gradient(180deg,#ffd166,var(--gold2)); color:#5b2c00;
+    font-weight:900; font-size:13.5px; box-shadow:0 4px 12px rgba(0,0,0,.4); }
+  .pick-card[aria-pressed="true"] .pick-badge{ display:inline-flex; }
+  .share-actions{ display:flex; flex-direction:column; gap:9px; margin-top:14px; }
+  .share-actions .btn-row{ display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+  .share-actions .btn-row:has(#nativeShareBtn[hidden]){ grid-template-columns:1fr; }
+  .share-empty{ background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line);
+    border-radius:var(--radius); padding:20px 16px; text-align:center; line-height:1.85; color:#e9e2ff; }
+  .share-empty b{ color:var(--gold); }
+  .share-quick{ display:flex; gap:8px; flex-wrap:wrap; }
+
   /* modal */
   .modal-back{ position:fixed; inset:0; z-index:50; background:rgba(8,5,26,.72);
     display:flex; align-items:center; justify-content:center; padding:16px;
@@ -388,6 +425,7 @@
     <button role="tab" id="tab-game" aria-selected="true" data-view="game">撈金魚</button>
     <button role="tab" id="tab-album" aria-selected="false" data-view="album">圖鑑・賣魚</button>
     <button role="tab" id="tab-shop" aria-selected="false" data-view="shop">商店</button>
+    <button role="tab" id="tab-share" aria-selected="false" data-view="share">分享魚缸</button>
   </nav>
 
   <!-- ===== GAME ===== -->
@@ -428,6 +466,7 @@
             <li><b>越稀有的魚越會逃</b>：稀有魚會突然加速竄開，甜夢魚更靈活，夢幻、詩意和傳說魚警覺範圍最大，還會之字形閃躲——慢慢靠近、抓牠逃跑後的空檔下手，或把牠逼到角落。</li>
             <li><b>魚網</b>是商店買的一次性道具（和可重複用的紙網不同），按魚池上方的「使用魚網」按鈕就能<b>抓起整個魚池的魚</b>，用完就沒了，留給夢幻、詩意、傳說魚出現時。</li>
             <li>撈到的魚進圖鑑、賺金幣；<b>重複的魚可以賣掉</b>，換更耐用的紙網、魚網和漂亮魚缸。</li>
+            <li>不用等玩完一局：隨時到<b>「分享魚缸」</b>分頁，選自己喜歡的魚和魚缸，複製文案或下載圖片分享到脆。</li>
           </ol>
         </div>
         <div class="card">
@@ -439,6 +478,7 @@
             <button class="btn ghost small" data-goto="album">看圖鑑・賣魚</button>
             <button class="btn ghost small" data-goto="shop">逛商店</button>
           </div>
+          <button class="btn teal small" data-goto="share" style="width:100%;margin-top:8px">分享我的魚缸（選魚・選魚缸）</button>
         </div>
         <div class="card">
           <h2>本局撈到<span class="sub" id="caughtSummary"></span></h2>
@@ -454,6 +494,7 @@
     <div class="section-head">
       <h2>我的魚缸與圖鑑</h2>
       <p id="albumSummary"></p>
+      <button class="btn teal small" data-goto="share">分享我的魚缸</button>
     </div>
     <div class="tank-scene" id="albumTankScene">
       <canvas id="albumTank" width="640" height="330"></canvas>
@@ -485,6 +526,50 @@
       <button class="reset-link" id="resetBtn">清除全部進度（金幣、圖鑑、裝備）</button></p>
   </section>
 
+
+  <!-- ===== SHARE ===== -->
+  <section id="view-share" hidden>
+    <div class="section-head">
+      <h2>分享我的魚缸</h2>
+      <p>不用等玩完一局，隨時選喜歡的魚和魚缸，分享到脆。</p>
+    </div>
+    <div class="tank-scene share-preview" id="shareTankScene">
+      <canvas id="shareTank" width="640" height="380"></canvas>
+      <span class="tank-name" id="shareTankName"></span>
+    </div>
+
+    <div class="share-step">
+      <h3>1. 選魚缸</h3>
+      <span class="hint" id="shareTankHint"></span>
+    </div>
+    <div class="tank-pick-grid" id="shareTankPicks"></div>
+
+    <div class="share-step">
+      <h3>2. 選要放進魚缸的魚</h3>
+      <span class="hint" id="shareFishHint"></span>
+    </div>
+    <div class="share-quick" style="margin-bottom:10px">
+      <button class="btn ghost small" id="sharePickRarest">一鍵選最稀有的</button>
+      <button class="btn ghost small" id="sharePickRandom">隨機挑幾隻</button>
+      <button class="btn ghost small" id="sharePickClear">清空</button>
+    </div>
+    <div id="shareFishArea"></div>
+
+    <div class="share-step">
+      <h3>3. 分享出去</h3>
+      <span class="hint">文案會跟著你選的魚和魚缸自動更新</span>
+    </div>
+    <textarea class="share-box" id="shareCustomText" rows="5" readonly aria-label="魚缸分享文案"></textarea>
+    <div class="share-actions">
+      <button class="btn big" id="copyCustomShareBtn" style="font-size:18px;padding:13px 30px">複製分享文案，貼到脆</button>
+      <div class="btn-row">
+        <button class="btn teal" id="downloadShareBtn">下載魚缸圖片</button>
+        <button class="btn ghost" id="nativeShareBtn" hidden>分享圖片和文案</button>
+      </div>
+      <p class="hint" style="color:var(--muted);font-size:13px;margin:0;text-align:center">下載圖片後，發脆時把圖片和文案一起貼上，魚缸就完整亮相了。</p>
+    </div>
+  </section>
+
   <p class="foot">一般 → 少見 → 稀有 → 甜夢 → 夢幻 → 詩意 → 傳說，集滿 43 種金魚就是夜市傳說攤主！</p>
 </div>
 
@@ -511,7 +596,10 @@
         <button class="btn teal" id="againBtn">再玩一局</button>
         <button class="btn ghost" id="resultAlbumBtn">圖鑑・賣魚</button>
       </div>
-      <button class="btn ghost" id="resultCloseBtn">先逛逛商店</button>
+      <div class="btn-row">
+        <button class="btn ghost" id="resultShareBtn">自選魚和魚缸分享</button>
+        <button class="btn ghost" id="resultCloseBtn">先逛逛商店</button>
+      </div>
     </div>
   </div>
 </div>
@@ -647,7 +735,8 @@ var SAVE_KEY = "ye-shi-lao-jin-yu-v1";
 var state = loadState();
 function defaultState(){
   return { coins:0, album:{}, owned:{}, ownedNets:["net0"], equippedNet:"net0", bigNets:0, soundMusic:true, soundSfx:true,
-           ownedTanks:["tank0"], equippedTank:"tank0", bestScore:0, games:0, totalCaught:0 };
+           ownedTanks:["tank0"], equippedTank:"tank0", bestScore:0, games:0, totalCaught:0,
+           shareFish:null, shareTank:null };
 }
 function loadState(){
   try {
@@ -1143,7 +1232,8 @@ var Sound = (function(){
     var btn = e.target && e.target.closest ? e.target.closest("button") : null;
     if (!btn || btn.disabled) return;
     if (["startBtn","againBtn","bigNetBtn","copyShareBtn","bulkSellBtn",
-         "musicToggle","sfxToggle","confirmYes","endBtn","resetBtn"].indexOf(btn.id) >= 0) return;
+         "musicToggle","sfxToggle","confirmYes","endBtn","resetBtn",
+         "copyCustomShareBtn","downloadShareBtn","nativeShareBtn"].indexOf(btn.id) >= 0) return;
     if (btn.hasAttribute("data-buy-bignet") || btn.hasAttribute("data-buy-net") ||
         btn.hasAttribute("data-buy-tank") || btn.hasAttribute("data-equip-net") ||
         btn.hasAttribute("data-equip-tank") || btn.hasAttribute("data-sell1") ||
@@ -2813,17 +2903,18 @@ var currentView = "game";
 function switchView(view){
 if (game.playing && view!== "game"){ sfx("error"); toast("這一局還沒結束，先撈完再逛！"); return;}
 currentView = view;
-["game","album","shop"].forEach(function(v){
+["game","album","shop","share"].forEach(function(v){
 $("view-"+v).hidden = v!== view;
 $("tab-"+v).setAttribute("aria-selected", v === view? "true": "false");
 });
 if (view === "album") renderAlbum();
 if (view === "shop") renderShop();
+if (view === "share") renderShare();
 musicMode(game.playing ? "game" : "calm");
 window.scrollTo({ top:0, behavior:"smooth"});
 }
 function setTabsEnabled(on){
-["album","shop"].forEach(function(v){ $("tab-"+v).disabled =!on;});
+["album","shop","share"].forEach(function(v){ $("tab-"+v).disabled =!on;});
 }
 document.querySelectorAll(".tabs button").forEach(function(btn){
 btn.addEventListener("click", function(){ switchView(btn.getAttribute("data-view"));});
@@ -3514,6 +3605,282 @@ for (var i=0;i<n;i++) list.push(sp);
 return list;
 }
 
+
+/* ================= 隨時分享：選自己擁有的魚＋魚缸 ================= */
+var SHARE_MAX_FISH = 8;
+var shareSelCache = null;
+function ownedSpeciesUnique(){
+return SPECIES.filter(function(sp){ return ownedCount(sp.id) > 0; })
+.sort(function(a,b){ return b.cat - a.cat; });
+}
+function shareSelection(){
+var tankId = state.shareTank;
+if (!tankId || state.ownedTanks.indexOf(tankId) < 0) tankId = state.equippedTank;
+if (state.ownedTanks.indexOf(tankId) < 0) tankId = "tank0";
+var fishIds;
+if (Array.isArray(state.shareFish)){
+var seen = {};
+fishIds = state.shareFish.filter(function(id){
+if (seen[id] || !speciesById(id) || ownedCount(id) <= 0) return false;
+seen[id] = true; return true;
+}).slice(0, SHARE_MAX_FISH);
+} else {
+fishIds = ownedSpeciesUnique().slice(0, 6).map(function(sp){ return sp.id; });
+}
+return { tankId:tankId, fishIds:fishIds };
+}
+function saveShareSelection(sel){
+state.shareTank = sel.tankId;
+state.shareFish = sel.fishIds.slice();
+shareSelCache = sel;
+save();
+}
+function buildShareText(tank, list){
+var tail = "圖鑑收集 " + albumCount() + "/" + SPECIES.length + "，持有 " + totalOwned() +
+" 隻金魚。你最喜歡哪一隻？來撈你的傳說金魚！\n#夜市撈金魚 #脆上小遊戲";
+if (!list.length)
+return "我的夜市撈金魚魚缸（" + tank.name + "）還空空的，準備去撈第一隻！\n" + tail;
+return "這是我的夜市撈金魚魚缸（" + tank.name + "）！\n" +
+"裡面有我最喜歡的：" + list.map(function(sp){ return sp.name; }).join("、") + "。\n" + tail;
+}
+function renderShare(){
+var sel = shareSelection();
+saveShareSelection(sel);
+var tank = tankById(sel.tankId);
+var fishList = sel.fishIds.map(speciesById);
+$("shareTankScene").className = "tank-scene share-preview " + tank.cls;
+$("shareTankName").textContent = tank.name;
+drawTankScene($("shareTank"), tank, fishList, elapsed);
+
+var ownedTanks = TANKS.filter(function(tk){ return state.ownedTanks.indexOf(tk.id) >= 0; });
+var unownedCount = TANKS.length - ownedTanks.length;
+$("shareTankHint").innerHTML = "你擁有 <b>" + ownedTanks.length + "</b> 個魚缸" +
+(unownedCount > 0 ? "，商店還有 " + unownedCount + " 個可以買" : "，已經全部收集了！");
+$("shareTankPicks").innerHTML = ownedTanks.map(function(tk){
+var picked = tk.id === sel.tankId;
+return '<button class="pick-card" data-share-tank="' + tk.id + '" aria-pressed="' + picked + '">' +
+'<span class="pick-badge">' + (picked ? "✓" : "") + '</span>' +
+'<span class="tank-scene ' + tk.cls + '" style="display:block;margin-bottom:7px">' +
+'<canvas width="320" height="190" data-share-tank-preview="' + tk.id + '"></canvas></span>' +
+'<span class="pname">' + tk.name + '</span>' +
+'<span class="pmeta">' + (picked ? "<b>分享用這個魚缸</b>" :
+(state.equippedTank === tk.id ? "目前裝備中" : "已擁有")) + '</span></button>';
+}).join("");
+document.querySelectorAll("[data-share-tank-preview]").forEach(function(cv){
+var pt = tankById(cv.getAttribute("data-share-tank-preview"));
+drawTankScene(cv, pt, fishList, 2.2);
+});
+document.querySelectorAll("[data-share-tank]").forEach(function(btn){
+btn.addEventListener("click", function(){
+var next = shareSelection();
+next.tankId = btn.getAttribute("data-share-tank");
+saveShareSelection(next);
+sfx("equip");
+renderShare();
+});
+});
+
+var owned = ownedSpeciesUnique();
+$("shareFishHint").innerHTML = "已選 <b>" + sel.fishIds.length + " / " + SHARE_MAX_FISH +
+" 種</b>・你持有 " + owned.length + " 種魚";
+$("sharePickRarest").disabled = !owned.length;
+$("sharePickRandom").disabled = !owned.length;
+$("sharePickClear").disabled = !sel.fishIds.length;
+if (!owned.length){
+$("shareFishArea").innerHTML = '<div class="share-empty">你的魚缸還空空的，<b>還沒有任何金魚</b>。<br>' +
+'先去撈幾隻回來，就能選喜歡的魚放進魚缸分享了。<br>' +
+'<button class="btn" id="shareGoFishBtn" style="margin-top:12px">去撈金魚</button></div>';
+$("shareGoFishBtn").addEventListener("click", function(){ switchView("game"); });
+} else {
+$("shareFishArea").innerHTML = '<div class="fish-grid">' + owned.map(function(sp){
+var order = sel.fishIds.indexOf(sp.id);
+var picked = order >= 0;
+return '<button class="pick-card" data-share-fish="' + sp.id + '" aria-pressed="' + picked + '">' +
+'<span class="pick-badge">' + (picked ? (order + 1) : "") + '</span>' +
+'<canvas class="fish-icon" width="220" height="128" data-share-icon="' + sp.id + '"></canvas>' +
+'<span class="pname">' + sp.name + '</span>' +
+'<span class="ptag" style="background:' + CATS[sp.cat].color + '">' + CATS[sp.cat].name + '</span>' +
+'<span class="pmeta">持有 <b>×' + ownedCount(sp.id) + '</b>' +
+(picked ? "・<b>已放進魚缸</b>" : "") + '</span></button>';
+}).join("") + '</div>';
+document.querySelectorAll("[data-share-icon]").forEach(function(cv){
+drawSpeciesIcon(cv, speciesById(cv.getAttribute("data-share-icon")), false);
+});
+document.querySelectorAll("[data-share-fish]").forEach(function(btn){
+btn.addEventListener("click", function(){
+var id = btn.getAttribute("data-share-fish");
+var next = shareSelection();
+var idx = next.fishIds.indexOf(id);
+if (idx >= 0) next.fishIds.splice(idx, 1);
+else if (next.fishIds.length >= SHARE_MAX_FISH){
+sfx("error");
+toast("魚缸最多放 " + SHARE_MAX_FISH + " 種魚，先取消一隻再選");
+return;
+} else next.fishIds.push(id);
+saveShareSelection(next);
+sfx("pop");
+renderShare();
+});
+});
+}
+$("shareCustomText").value = buildShareText(tank, fishList);
+$("nativeShareBtn").hidden = !navigator.share;
+}
+$("sharePickRarest").addEventListener("click", function(){
+var next = shareSelection();
+next.fishIds = ownedSpeciesUnique().slice(0, SHARE_MAX_FISH).map(function(sp){ return sp.id; });
+saveShareSelection(next); sfx("ding"); renderShare();
+toast("已選最稀有的 " + next.fishIds.length + " 種魚");
+});
+$("sharePickRandom").addEventListener("click", function(){
+var pool = ownedSpeciesUnique().slice();
+for (var i = pool.length - 1; i > 0; i--){
+var j = Math.floor(Math.random() * (i + 1));
+var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+}
+var next = shareSelection();
+next.fishIds = pool.slice(0, Math.min(6, pool.length)).map(function(sp){ return sp.id; });
+saveShareSelection(next); sfx("pop"); renderShare();
+});
+$("sharePickClear").addEventListener("click", function(){
+var next = shareSelection();
+next.fishIds = [];
+saveShareSelection(next); sfx("pop"); renderShare();
+});
+
+/* 複製分享文案（結算與自選分享共用） */
+function copyShareText(text, ta){
+function done(){ sfx("ding"); toast("分享文案已複製，貼到脆吧！"); }
+if (navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(); });
+} else fallbackCopy();
+function fallbackCopy(){
+ta.removeAttribute("readonly"); ta.select(); ta.setSelectionRange(0, ta.value.length);
+try { document.execCommand("copy"); done(); }
+catch(e){ sfx("error"); toast("長按文案即可複製"); }
+ta.setAttribute("readonly", "");
+}
+}
+$("copyCustomShareBtn").addEventListener("click", function(){
+copyShareText($("shareCustomText").value, $("shareCustomText"));
+});
+
+/* 把選好的魚缸做成一張分享圖（4:5，適合貼到脆） */
+function makeShareCardCanvas(){
+var sel = shareSelection();
+var tank = tankById(sel.tankId);
+var fishList = sel.fishIds.map(speciesById);
+var W = 1080, H = 1350;
+var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+var ctx = cv.getContext("2d");
+var bg = ctx.createLinearGradient(0, 0, 0, H);
+bg.addColorStop(0, "#1e1650"); bg.addColorStop(0.45, "#141033"); bg.addColorStop(1, "#100b2c");
+ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+[[W*0.88, -60, "rgba(255,89,100,.4)"], [W*0.08, -40, "rgba(255,201,60,.35)"]].forEach(function(gl){
+var rg = ctx.createRadialGradient(gl[0], gl[1], 10, gl[0], gl[1], 520);
+rg.addColorStop(0, gl[2]); rg.addColorStop(1, "rgba(0,0,0,0)");
+ctx.fillStyle = rg; ctx.fillRect(0, 0, W, 560);
+});
+var lightCols = ["#ffe29a", "#ffb3ba", "#a7f3ea", "#e7c6ff"];
+for (var li = 0; li < 18; li++){
+ctx.save();
+ctx.shadowColor = lightCols[li % 4]; ctx.shadowBlur = 22;
+ctx.fillStyle = lightCols[li % 4];
+ctx.beginPath(); ctx.arc(56 + li * (W - 112) / 17, 64 + (li % 2) * 10, 9, 0, Math.PI * 2); ctx.fill();
+ctx.restore();
+}
+ctx.textAlign = "center"; ctx.textBaseline = "middle";
+ctx.save();
+ctx.shadowColor = "rgba(255,201,60,.55)"; ctx.shadowBlur = 30;
+ctx.fillStyle = "#fff7e8";
+ctx.font = "900 96px 'Noto Sans TC', sans-serif";
+ctx.fillText("夜市撈金魚", W / 2, 168);
+ctx.restore();
+ctx.fillStyle = "#ffd166";
+ctx.font = "700 46px 'Noto Sans TC', sans-serif";
+ctx.fillText("我的魚缸・" + tank.name, W / 2, 252);
+/* 魚缸本體：外框顏色跟著選的魚缸走 */
+var frameCols = { tank0:"#2f7fe0", tank1:"#bfe9f7", tank2:"#8a5a2b",
+tank3:"#ff9ec4", tank4:"#4a1d8f", tank5:"#eeb63a" };
+function rr(x, y, w, h, r){
+ctx.beginPath();
+if (ctx.roundRect) ctx.roundRect(x, y, w, h, r);
+else ctx.rect(x, y, w, h);
+}
+ctx.save();
+ctx.shadowColor = "rgba(0,0,0,.5)"; ctx.shadowBlur = 36; ctx.shadowOffsetY = 14;
+ctx.fillStyle = frameCols[tank.id] || "#2f7fe0";
+rr(60, 300, 960, 600, 40); ctx.fill();
+ctx.restore();
+var scene = document.createElement("canvas"); scene.width = 912; scene.height = 552;
+drawTankScene(scene, tank, fishList, 3.7);
+ctx.save();
+rr(84, 324, 912, 552, 28); ctx.clip();
+ctx.drawImage(scene, 84, 324);
+ctx.restore();
+ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = 3;
+rr(60, 300, 960, 600, 40); ctx.stroke();
+/* 魚名（自動換行） */
+var y = 972;
+ctx.fillStyle = "#c9bff2";
+ctx.font = "700 34px 'Noto Sans TC', sans-serif";
+ctx.fillText(fishList.length ? "我最喜歡的魚" : "魚缸還空空的", W / 2, y);
+y += 62;
+ctx.fillStyle = "#fff7e8";
+ctx.font = "900 48px 'Noto Sans TC', sans-serif";
+var names = fishList.length
+? fishList.map(function(sp){ return sp.name; }).join("、")
+: "準備去撈第一隻！";
+var lines = [], cur = "";
+names.split("").forEach(function(ch){
+if (ctx.measureText(cur + ch).width > W - 140 && cur){ lines.push(cur); cur = ch; }
+else cur += ch;
+});
+if (cur) lines.push(cur);
+lines.slice(0, 3).forEach(function(line){ ctx.fillText(line, W / 2, y); y += 64; });
+y += 14;
+ctx.fillStyle = "#c9bff2";
+ctx.font = "500 38px 'Noto Sans TC', sans-serif";
+ctx.fillText("圖鑑收集 " + albumCount() + "/" + SPECIES.length +
+"・持有 " + totalOwned() + " 隻金魚", W / 2, y);
+ctx.fillStyle = "#ffc93c";
+ctx.font = "700 38px 'Noto Sans TC', sans-serif";
+ctx.fillText("#夜市撈金魚 #脆上小遊戲", W / 2, H - 64);
+return cv;
+}
+function shareCardBlob(cb){
+var cv = makeShareCardCanvas();
+if (cv.toBlob) cv.toBlob(cb, "image/png");
+else cb(null);
+}
+$("downloadShareBtn").addEventListener("click", function(){
+shareCardBlob(function(blob){
+var url = blob ? URL.createObjectURL(blob) : makeShareCardCanvas().toDataURL("image/png");
+var a = document.createElement("a");
+a.href = url;
+a.download = "夜市撈金魚-我的魚缸.png";
+document.body.appendChild(a);
+a.click();
+a.remove();
+if (blob) setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+sfx("ding");
+toast("魚缸圖片已下載，發脆時附上它！");
+});
+});
+$("nativeShareBtn").addEventListener("click", function(){
+var text = $("shareCustomText").value;
+shareCardBlob(function(blob){
+var file = blob ? new File([blob], "夜市撈金魚-我的魚缸.png", { type:"image/png" }) : null;
+if (file && navigator.canShare && navigator.canShare({ files:[file] })){
+navigator.share({ files:[file], text:text }).catch(function(){});
+} else if (navigator.share){
+navigator.share({ text:text }).catch(function(){});
+} else {
+copyShareText(text, $("shareCustomText"));
+}
+});
+});
+
 /* ================= 結算與分享 ================= */
 function rarestOf(list){
 var best = null;
@@ -3556,18 +3923,10 @@ $("shareText").value =
 $("resultBack").hidden = false;
 }
 $("copyShareBtn").addEventListener("click", function(){
-var text = $("shareText").value;
-function done(){ sfx("ding"); toast("分享文案已複製，貼到脆吧！");}
-if (navigator.clipboard && navigator.clipboard.writeText){
-navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy();});
-} else fallbackCopy();
-function fallbackCopy(){
-var ta = $("shareText");
-ta.removeAttribute("readonly"); ta.select(); ta.setSelectionRange(0, ta.value.length);
-try { document.execCommand("copy"); done();}
-catch(e){ sfx("error"); toast("長按文案即可複製");}
-ta.setAttribute("readonly", "");
-}
+copyShareText($("shareText").value, $("shareText"));
+});
+$("resultShareBtn").addEventListener("click", function(){
+$("resultBack").hidden = true; switchView("share");
 });
 $("againBtn").addEventListener("click", function(){
 $("resultBack").hidden = true; switchView("game"); startGame();
@@ -3582,6 +3941,7 @@ $("resultBack").hidden = true; switchView("shop");
 /* ================= 主迴圈 ================= */
 var lastTs = null;
 var shopTick = 0;
+var shareTick = 0;
 var bigNetTick = 0;
 function frame(ts){
 requestAnimationFrame(frame);
@@ -3642,6 +4002,20 @@ shopTick = 0;
 document.querySelectorAll("[data-tank-preview]").forEach(function(cv){
 var pt = tankById(cv.getAttribute("data-tank-preview"));
 drawTankScene(cv, pt, previewFishList(pt.id), elapsed);
+});
+}
+}
+if (currentView === "share"){
+var shareSel = shareSelCache || shareSelection();
+drawTankScene($("shareTank"), tankById(shareSel.tankId),
+shareSel.fishIds.map(speciesById), elapsed);
+shareTick += dt;
+if (shareTick > 0.05){
+shareTick = 0;
+document.querySelectorAll("[data-share-tank-preview]").forEach(function(cv){
+var pt2 = tankById(cv.getAttribute("data-share-tank-preview"));
+var fl = shareSel.fishIds.map(speciesById);
+drawTankScene(cv, pt2, fl, elapsed);
 });
 }
 }
