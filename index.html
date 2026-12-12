@@ -131,14 +131,16 @@
   .btn.teal{ background:linear-gradient(180deg,#5eead4,var(--teal)); color:#043b36; box-shadow:0 8px 20px rgba(46,196,182,.35); }
   .btn.small{ padding:8px 16px; font-size:14px; min-height:38px; }
 
-  /* 一次性魚網按鈕（浮在魚池右下角，玩的時候隨手可按） */
+  /* 一次性魚網按鈕：放在魚池上方獨立一列，不浮在魚池上擋住撈魚畫面，
+     魚池每個角落都能按住拖曳；玩的時候按鈕就在眼前，稀有魚出現隨手可按 */
+  .bignet-row{ margin:0 0 10px; }
   .bignet-btn{
-    position:absolute; right:18px; bottom:18px; z-index:7;
+    display:block; width:100%; min-height:48px;
     border:2px solid rgba(255,255,255,.75); border-radius:999px;
     padding:11px 18px; font-weight:900; font-size:15.5px; color:#043b36;
     background:linear-gradient(180deg,#8be9e2,var(--teal));
-    box-shadow:0 10px 24px rgba(0,0,0,.45), inset 0 2px 0 rgba(255,255,255,.7);
-    touch-action:manipulation; max-width:calc(100% - 36px);
+    box-shadow:0 10px 24px rgba(0,0,0,.35), inset 0 2px 0 rgba(255,255,255,.7);
+    touch-action:manipulation;
   }
   .bignet-btn:active{ transform:translateY(1px); }
   .bignet-btn:disabled{ opacity:.5; }
@@ -375,7 +377,7 @@
   <div class="stats" aria-label="我的狀態">
     <span class="chip"><span class="dot" aria-hidden="true"></span>金幣 <b id="statCoins">0</b></span>
     <span class="chip blue">魚網 <b id="statBigNets">×0</b></span>
-    <span class="chip blue">圖鑑 <b id="statAlbum">0 / 42</b></span>
+    <span class="chip blue">圖鑑 <b id="statAlbum">0 / 43</b></span>
     <span class="chip pink">持有金魚 <b id="statOwned">0</b> 隻</span>
     <span class="chip">最佳分數 <b id="statBest">0</b></span>
     <button class="chip sound-btn" id="musicToggle" aria-pressed="true" aria-label="背景音樂開關">♪ 音樂 <b id="musicState">開</b></button>
@@ -399,10 +401,12 @@
           <div class="cell"><div class="lab">紙網耐久</div><div class="val" id="hudNet" style="font-size:17px;padding-top:3px">—</div>
             <div class="netbar"><i id="netBarFill"></i></div></div>
         </div>
+        <div class="bignet-row">
+          <button class="bignet-btn" id="bigNetBtn" disabled>使用魚網 ×0</button>
+        </div>
         <div class="pond-frame">
           <canvas id="pond" width="420" height="540" aria-label="金魚水池，按住拖曳紙網，放開撈魚"></canvas>
           <div class="banner" id="banner" aria-live="polite"></div>
-          <button class="bignet-btn" id="bigNetBtn" disabled>使用魚網 ×0</button>
           <div class="start-overlay" id="startOverlay">
             <h1>夜市<span class="hl">撈金魚</span></h1>
             <p>60 秒限時挑戰！<b>按住拖曳</b>紙網到金魚下方，<b>放開</b>的瞬間撈起牠。<br>
@@ -422,7 +426,7 @@
             <li><b>放開手指</b>就是撈起的瞬間，魚越靠近網心越容易成功，一次最多撈 3 隻！</li>
             <li>紙網在水裡會慢慢變軟，撈魚也會磨損；<b>破掉要等 1 秒換新網</b>，別一直泡著。</li>
             <li><b>越稀有的魚越會逃</b>：稀有魚會突然加速竄開，甜夢魚更靈活，夢幻、詩意和傳說魚警覺範圍最大，還會之字形閃躲——慢慢靠近、抓牠逃跑後的空檔下手，或把牠逼到角落。</li>
-            <li><b>魚網</b>是商店買的一次性道具（和可重複用的紙網不同），按魚池右下角的按鈕就能<b>抓起整個魚池的魚</b>，用完就沒了，留給夢幻、詩意、傳說魚出現時。</li>
+            <li><b>魚網</b>是商店買的一次性道具（和可重複用的紙網不同），按魚池上方的「使用魚網」按鈕就能<b>抓起整個魚池的魚</b>，用完就沒了，留給夢幻、詩意、傳說魚出現時。</li>
             <li>撈到的魚進圖鑑、賺金幣；<b>重複的魚可以賣掉</b>，換更耐用的紙網、魚網和漂亮魚缸。</li>
           </ol>
         </div>
@@ -481,7 +485,7 @@
       <button class="reset-link" id="resetBtn">清除全部進度（金幣、圖鑑、裝備）</button></p>
   </section>
 
-  <p class="foot">一般 → 少見 → 稀有 → 甜夢 → 夢幻 → 詩意 → 傳說，集滿 42 種金魚就是夜市傳說攤主！</p>
+  <p class="foot">一般 → 少見 → 稀有 → 甜夢 → 夢幻 → 詩意 → 傳說，集滿 43 種金魚就是夜市傳說攤主！</p>
 </div>
 
 <!-- result modal -->
@@ -527,7 +531,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 "use strict";
-/* ================= 資料：七分類 42 種金魚（甜夢介於稀有與夢幻之間，詩意介於夢幻與傳說之間） ================= */
+/* ================= 資料：七分類 43 種金魚（甜夢介於稀有與夢幻之間，詩意介於夢幻與傳說之間；楊巴是稀有分類的哈巴狗金魚） ================= */
 /* 逃跑參數：sense=警覺範圍、flee=逃離方向強度、fleeBoost=受驚加速、
    burstRange/Time/Cd/Power/Boost=爆發逃跑（有冷卻空檔可下手）、zig=之字形閃躲幅度 */
 var CATS = [
@@ -563,7 +567,7 @@ var CATS = [
 /* 一次性「魚網」售價：高於全池 13 隻魚的平均金幣＋賣價收益，
    是留給稀有魚的救援道具，不是刷錢循環 */
 var BIG_NET_PRICE = 800;
-/* [名稱, 身體色, 尾巴色, 花紋色, 花紋, 體型, 詩意描述（選填）] 體型: normal/butterfly/ranchu/bubble/telescope/pearl */
+/* [名稱, 身體色, 尾巴色, 花紋色, 花紋, 體型, 描述（選填）] 體型: normal/butterfly/ranchu/bubble/telescope/pearl/pug（楊巴專屬） */
 var FISH_DATA = [
   [ ["小橘魚","#ff8c42","#ffb26b","#ff8c42","plain","normal"],
     ["紅白小魚","#fff5ec","#ff5964","#ff5964","bicolor","normal"],
@@ -582,7 +586,8 @@ var FISH_DATA = [
     ["櫻花蝶尾","#ffd6e8","#ffafcc","#ff70a6","spots","butterfly"],
     ["星空珍珠","#2b2d6e","#5a189a","#ffe29a","star","pearl"],
     ["紫羅蘭琉金","#9d4edd","#c77dff","#e0aaff","plain","ranchu"],
-    ["翡翠蘭壽","#2a9d8f","#57cc99","#d8f3dc","plain","ranchu"] ],
+    ["翡翠蘭壽","#2a9d8f","#57cc99","#d8f3dc","plain","ranchu"],
+    ["楊巴","#ffe3b3","#ffd9a0","#8a6248","pug","pug","圓滾滾的奶油色小身體，配上可可色小口鼻、粉色內耳的垂耳和柔柔的額頭摺痕，大圓眼閃亮亮，永遠一臉「發生什麼事了？」。尾巴短小捲曲，游起來屁股左右扭，像一隻在水裡游泳的迷你哈巴狗。"] ],
   [ ["水晶球","#e8fbff","#bde0fe","#ffafcc","crystal","pearl","圓滾滾又晶瑩剔透的感覺，特別適合水泡眼或珍珠鱗。"],
     ["妖精","#d8f7e3","#ffc8dd","#2ec4b6","fairy","butterfly","輕盈靈動，很適合尾巴飄逸、游起來像在飛的品種。"],
     ["舒芙蕾","#fff3d6","#ffe5b4","#ffb26b","souffle","butterfly","蓬鬆軟綿綿的空氣感，適合尾巴又大又軟的蝶尾或獅頭。"],
@@ -1189,6 +1194,7 @@ function drawFish(ctx, sp, x, y, angle, len, t, silhouette){
   var isBubble    = sp.shape === "bubble";
   var isTelescope = sp.shape === "telescope";
   var slim        = sp.name === "青金魚";
+  var isPug       = sp.shape === "pug";   /* 楊巴：哈巴狗金魚，專屬扁臉／垂耳／捲尾畫法 */
   var chibi       = cat === 0 || sp.name === "紅帽金魚";
 
   /* 體型：半長 bw、半高 bh */
@@ -1206,6 +1212,7 @@ function drawFish(ctx, sp, x, y, angle, len, t, silhouette){
   if (sp.name === "舒芙蕾") { bw = 15.2; bh = 11.8; }        /* 蓬鬆獅頭蝶尾 */
   if (sp.name === "布丁")   { bw = 15.0; bh = 12.0; }        /* 圓潤蘭壽 */
   if (sp.name.indexOf("皮克西") === 0) { bw = 12.4; bh = 8.7; } /* 嬌小精靈 */
+  if (isPug) { bw = 14.3; bh = 12.7; }   /* 楊巴：短圓肥厚，幾乎圓滾滾的幼體比例 */
 
   /* 鰭長：越稀有越飄逸；蘭壽／珍珠／水泡天生短尾 */
   var fin = [0.72, 0.92, 1.14, 1.28, 1.42, 1.52, 1.6][cat];
@@ -1219,8 +1226,9 @@ function drawFish(ctx, sp, x, y, angle, len, t, silhouette){
   if (sp.name.indexOf("奧菲莉亞") === 0) fin *= 1.24; /* 花瓣長鰭 */
   if (sp.name.indexOf("皮克西") === 0) fin *= 1.3;    /* 小身體配大尾巴 */
   if (sp.name === "水晶球" || sp.name === "泡泡") fin *= 0.92;
+  if (isPug) fin = 0.58;                 /* 楊巴：尾巴短小蓬鬆，不走飄逸路線 */
   var tailLen = 14.5 + 9.5 * fin;
-  var spreadF = isButterfly ? 0.68 : isRanchu ? 0.6 : chibi ? 0.56 : 0.6;
+  var spreadF = isPug ? 0.72 : isButterfly ? 0.68 : isRanchu ? 0.6 : chibi ? 0.56 : 0.6;
   var tailSpread = tailLen * spreadF;
   var finAlpha = silhouette ? 1 : [0.92, 0.88, 0.8, 0.72, 0.62, 0.66, 0.74][cat];
 
@@ -1229,16 +1237,17 @@ function drawFish(ctx, sp, x, y, angle, len, t, silhouette){
   var accentC = silhouette ? "#241a4d" : sp.accent;
   var darkBody = !silhouette && isDarkHex(sp.body);
 
-  var freq = cat < 2 ? 7.6 : (cat === 3 ? 6.6 : 5.4); /* 甜夢可愛靈動，漂亮魚慢而優雅 */
+  var freq = isPug ? 8.2 : cat < 2 ? 7.6 : (cat === 3 ? 6.6 : 5.4); /* 甜夢可愛靈動，漂亮魚慢而優雅；楊巴扭屁股扭得勤 */
   if (sp.name === "布丁") freq = 8.2;              /* 布丁晃來晃去 */
   if (sp.name.indexOf("皮克西") === 0) freq = 9.2; /* 皮克西快速擺尾 */
-  var wag = Math.sin(t * freq) * (cat < 2 ? 0.17 : (sp.name === "布丁" ? 0.22 : 0.13));
+  var wag = Math.sin(t * freq) * (isPug ? 0.22 : cat < 2 ? 0.17 : (sp.name === "布丁" ? 0.22 : 0.13));
   var wave = Math.sin(t * freq - 1.3) * 2.4;      /* 尾鰭末端波浪 */
 
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(angle);
   if (Math.cos(angle) < 0) ctx.scale(1, -1);
+  if (isPug) ctx.rotate(Math.sin(t * freq - 0.5) * 0.045); /* 楊巴整隻跟著屁股左右扭 */
   ctx.scale(len / 34, len / 34);
   ctx.lineJoin = "round"; ctx.lineCap = "round";
   if (!silhouette && cat >= 3){
@@ -1265,6 +1274,12 @@ function drawFish(ctx, sp, x, y, angle, len, t, silhouette){
       g.addColorStop(0, rgbaHex(sweetFin[0], alpha));
       g.addColorStop(0.5, rgbaHex(sweetFin[1], alpha * 0.88));
       g.addColorStop(1, rgbaHex(sweetFin[2], alpha * 0.42));
+      return g;
+    }
+    if (sp.pattern === "pug"){
+      g.addColorStop(0, rgbaHex("#fff0d2", alpha));
+      g.addColorStop(0.55, rgbaHex("#ffe0ae", alpha * 0.92));
+      g.addColorStop(1, rgbaHex("#ffc9b8", alpha * 0.6));
       return g;
     }
     if (sp.pattern === "rainbow"){
@@ -1304,7 +1319,7 @@ function drawFish(ctx, sp, x, y, angle, len, t, silhouette){
     ctx.fillStyle = finGradient(0, -L, alpha);
     ctx.fill();
     strokeFinEdge();
-    if (!silhouette){
+    if (!silhouette && sp.pattern !== "pug"){
       /* 鰭條 */
       ctx.strokeStyle = "rgba(255,255,255,.3)";
       ctx.lineWidth = 0.6;
@@ -1331,8 +1346,33 @@ function drawFish(ctx, sp, x, y, angle, len, t, silhouette){
     tailLobe(-1, 1.1, 0.78, finAlpha * 0.55);
     tailLobe( 1, 1.1, 0.78, finAlpha * 0.55);
   }
-  tailLobe(-1, 1, 1, finAlpha);
-  tailLobe( 1, 1, 1, finAlpha);
+  if (isPug){
+    tailLobe(-1, 0.74, 0.84, finAlpha * 0.95);   /* 短小蓬鬆的尾鰭 */
+    tailLobe( 1, 0.74, 0.84, finAlpha * 0.95);
+    /* 哈巴狗小捲尾：細細一圈奶油捲，末端微微向上翹 */
+    ctx.save();
+    ctx.translate(-bw + 1.5, -bh * 0.22);
+    ctx.rotate(wag * 0.9);
+    var curlCx = -6.9, curlCy = -bh * 0.6;
+    for (var pass = 0; pass < 2; pass++){
+      var px0 = 1.2, py0 = 1.2;
+      for (var ci2 = 0; ci2 <= 26; ci2++){
+        var ca = 0.55 + ci2 / 26 * Math.PI * 2.3;
+        var cr = 4.3 - ci2 / 26 * 2.8;
+        var cpx = curlCx + Math.cos(ca) * cr, cpy = curlCy + Math.sin(ca) * cr;
+        ctx.strokeStyle = silhouette ? bodyC :
+          (pass === 0 ? "rgba(176,120,72,.4)" :
+           (ci2 > 20 ? "#f0bc8a" : "#ffe6bd"));
+        ctx.lineWidth = (3.7 - ci2 / 26 * 1.9) + (pass === 0 ? 1.2 : 0);
+        ctx.beginPath(); ctx.moveTo(px0, py0); ctx.lineTo(cpx, cpy); ctx.stroke();
+        px0 = cpx; py0 = cpy;
+      }
+    }
+    ctx.restore();
+  } else {
+    tailLobe(-1, 1, 1, finAlpha);
+    tailLobe( 1, 1, 1, finAlpha);
+  }
   if (sp.name === "舒芙蕾" && !silhouette){
     /* 雲朵般蓬鬆的尾巴邊緣 */
     ctx.save();
@@ -1355,11 +1395,13 @@ function drawFish(ctx, sp, x, y, angle, len, t, silhouette){
     });
     ctx.restore();
   }
-  tailLobe(-1, 0.76, 0.7, finAlpha * 0.75);   /* 內層雙尾 */
-  tailLobe( 1, 0.76, 0.7, finAlpha * 0.75);
+  if (!isPug){
+    tailLobe(-1, 0.76, 0.7, finAlpha * 0.75);   /* 內層雙尾 */
+    tailLobe( 1, 0.76, 0.7, finAlpha * 0.75);
+  }
 
   /* ---------- 背鰭（蘭壽、水泡眼沒有背鰭） ---------- */
-  if (!isRanchu && !isBubble){
+  if (!isRanchu && !isBubble && !isPug){
     var dh = bh * (0.42 + 0.34 * fin) * (isRyukin ? 1.18 : 1);
     ctx.save();
     ctx.beginPath();
@@ -1415,6 +1457,18 @@ function drawFish(ctx, sp, x, y, angle, len, t, silhouette){
   /* ---------- 身體：圓肚、鈍頭、窄尾柄 ---------- */
   function bodyPath(){
     ctx.beginPath();
+    if (isPug){
+      /* 圓滾滾的幼體輪廓：飽滿額頭、鼓鼓臉頰、微微翹起的小下巴，臉略扁但線條全是圓的 */
+      ctx.moveTo(bw * 0.92, -bh * 0.14);
+      ctx.bezierCurveTo(bw * 0.98, -bh * 0.52, bw * 0.78, -bh * 0.88, bw * 0.4, -bh * 1.0);
+      ctx.bezierCurveTo(bw * 0.02, -bh * 1.1, -bw * 0.58, -bh * 0.96, -bw * 0.92, -bh * 0.36);
+      ctx.quadraticCurveTo(-bw - 0.6, 0, -bw * 0.92, bh * 0.36);
+      ctx.bezierCurveTo(-bw * 0.58, bh * 1.04, -bw * 0.02, bh * 1.14, bw * 0.4, bh * 1.0);
+      ctx.bezierCurveTo(bw * 0.74, bh * 0.92, bw * 0.94, bh * 0.74, bw * 0.99, bh * 0.44);
+      ctx.bezierCurveTo(bw * 0.9, bh * 0.24, bw * 0.88, bh * 0.04, bw * 0.92, -bh * 0.14);
+      ctx.closePath();
+      return;
+    }
     ctx.moveTo(bw * 0.98, bh * 0.02);
     /* 頭頂 */
     ctx.bezierCurveTo(bw * 0.96, -bh * 0.52, bw * 0.64, -bh * 0.94, bw * 0.3, -bh * 1.0);
@@ -1452,6 +1506,13 @@ function drawFish(ctx, sp, x, y, angle, len, t, silhouette){
     var sbg = ctx.createLinearGradient(bw, -bh, -bw, bh);
     sbg.addColorStop(0, sweetBody[0]); sbg.addColorStop(0.52, sweetBody[1]); sbg.addColorStop(1, sweetBody[2]);
     ctx.fillStyle = sbg;
+  } else if (sp.pattern === "pug"){
+    var pbg = ctx.createLinearGradient(0, -bh * 1.1, 0, bh * 1.15);
+    pbg.addColorStop(0, "#ffd9a3");
+    pbg.addColorStop(0.38, "#ffe9c4");
+    pbg.addColorStop(0.78, "#fff3da");
+    pbg.addColorStop(1, "#fffaf0");
+    ctx.fillStyle = pbg;
   } else if (sp.pattern === "rainbow"){
     var rg = ctx.createLinearGradient(-bw, -bh, bw, bh);
     rg.addColorStop(0, "#c77dff"); rg.addColorStop(0.3, "#4cc9f0");
@@ -1531,6 +1592,36 @@ function drawFish(ctx, sp, x, y, angle, len, t, silhouette){
       }
     }
 
+    if (sp.pattern === "pug"){
+      /* 背上淡淡的焦糖鞍紋＋奶油色圓肚 */
+      blob(-bw * 0.38, -bh * 0.74, bh * 0.56, "#f4c98d", 0.45, 2.4);
+      ctx.save();
+      ctx.globalAlpha = 0.65; ctx.fillStyle = "#fffaf0";
+      ctx.beginPath();
+      ctx.ellipse(-bw * 0.08, bh * 0.66, bw * 0.52, bh * 0.42, -0.08, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      /* 可可色口鼻斑：只罩住小鼻子和小嘴，像哈巴狗的黑臉但圓潤柔和 */
+      ctx.save();
+      var mg = ctx.createLinearGradient(bw * 0.5, -bh * 0.05, bw * 1.05, bh * 0.8);
+      mg.addColorStop(0, "#8a6248");
+      mg.addColorStop(0.55, "#75513a");
+      mg.addColorStop(1, "#5f4230");
+      ctx.fillStyle = mg;
+      ctx.beginPath();
+      ctx.moveTo(bw * 1.02, -bh * 0.02);
+      ctx.bezierCurveTo(bw * 0.98, bh * 0.3, bw * 1.0, bh * 0.52, bw * 0.94, bh * 0.68);
+      ctx.bezierCurveTo(bw * 0.8, bh * 0.86, bw * 0.58, bh * 0.84, bw * 0.5, bh * 0.62);
+      ctx.bezierCurveTo(bw * 0.44, bh * 0.38, bw * 0.5, bh * 0.14, bw * 0.64, bh * 0.02);
+      ctx.bezierCurveTo(bw * 0.76, -bh * 0.08, bw * 0.92, -bh * 0.1, bw * 1.02, -bh * 0.02);
+      ctx.closePath(); ctx.fill();
+      /* 口鼻上的柔光，讓小臉蓬蓬的 */
+      ctx.globalAlpha = 0.4; ctx.fillStyle = "#c79a72";
+      ctx.beginPath();
+      ctx.ellipse(bw * 0.8, bh * 0.16, bw * 0.17, bh * 0.24, 0.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
     if (sp.pattern === "jewel"){
       /* 琉璃：五花寶石色塊＋閃爍星芒 */
       blob(-bw * 0.55, -bh * 0.42, bh * 0.5, "#ff70a6", 0.85, 0.8);
@@ -1659,13 +1750,13 @@ function drawFish(ctx, sp, x, y, angle, len, t, silhouette){
           ctx.strokeStyle = rgbaHex(accentC, 0.5); ctx.lineWidth = 0.55; ctx.stroke();
         }
       }
-    } else {
+    } else if (!isPug) {
       ctx.lineWidth = 0.6;
       for (var sr2 = -2; sr2 <= 2; sr2++){
         for (var sc = 0; sc < 7; sc++){
           var sx2 = -bw * 0.82 + sc * bw * 0.24 + (sr2 % 2 ? bw * 0.12 : 0);
           var sy2 = sr2 * bh * 0.4;
-          if (sx2 > bw * 0.48) continue;
+          if (sx2 > bw * (isPug ? 0.02 : 0.48)) continue; /* 楊巴臉上不畫鱗紋 */
           ctx.strokeStyle = darkBody ? "rgba(255,255,255,.2)" : "rgba(120,60,20,.14)";
           ctx.beginPath();
           ctx.arc(sx2, sy2, bh * 0.24, Math.PI * 0.12, Math.PI * 0.88);
@@ -1702,12 +1793,12 @@ function drawFish(ctx, sp, x, y, angle, len, t, silhouette){
     ctx.restore();
 
     /* 鰓線＋側線 */
-    ctx.strokeStyle = darkBody ? "rgba(255,255,255,.3)" : "rgba(90,40,20,.22)";
+    ctx.strokeStyle = isPug ? "rgba(90,40,20,0)" : darkBody ? "rgba(255,255,255,.3)" : "rgba(90,40,20,.22)";
     ctx.lineWidth = 0.85;
     ctx.beginPath();
     ctx.arc(bw * 0.34, bh * 0.02, bh * 0.74, -1.05, 1.05);
     ctx.stroke();
-    ctx.strokeStyle = darkBody ? "rgba(255,255,255,.16)" : "rgba(90,40,20,.13)";
+    ctx.strokeStyle = isPug ? "rgba(176,120,72,.1)" : darkBody ? "rgba(255,255,255,.16)" : "rgba(90,40,20,.13)";
     ctx.lineWidth = 0.6;
     ctx.beginPath();
     ctx.moveTo(bw * 0.3, bh * 0.05);
@@ -1801,16 +1892,112 @@ function drawFish(ctx, sp, x, y, angle, len, t, silhouette){
     });
   }
 
+  /* ---------- 楊巴：小垂耳＋柔柔的額頭摺痕 ---------- */
+  if (isPug){
+    function pugEar(ex, ey, ew, eh, sway, dark){
+      ctx.save();
+      ctx.translate(ex, ey);
+      ctx.rotate(sway);
+      /* 圓潤水滴形垂耳 */
+      ctx.beginPath();
+      ctx.moveTo(0, -eh * 0.08);
+      ctx.bezierCurveTo(ew * 0.95, -eh * 0.02, ew * 1.05, eh * 0.55, ew * 0.42, eh * 0.9);
+      ctx.bezierCurveTo(ew * 0.05, eh * 1.08, -ew * 0.62, eh * 0.98, -ew * 0.82, eh * 0.55);
+      ctx.bezierCurveTo(-ew * 0.95, eh * 0.2, -ew * 0.55, -eh * 0.1, 0, -eh * 0.08);
+      ctx.closePath();
+      if (silhouette){
+        ctx.fillStyle = bodyC;
+      } else {
+        var eg2 = ctx.createLinearGradient(0, 0, 0, eh);
+        eg2.addColorStop(0, dark ? "#6b4a35" : "#7d5a41");
+        eg2.addColorStop(1, dark ? "#54382a" : "#654631");
+        ctx.fillStyle = eg2;
+      }
+      ctx.fill();
+      if (!silhouette){
+        ctx.strokeStyle = "rgba(84,56,42,.35)"; ctx.lineWidth = 0.65; ctx.stroke();
+        /* 粉粉的內耳 */
+        ctx.fillStyle = "rgba(255,183,197,.75)";
+        ctx.beginPath();
+        ctx.ellipse(ew * 0.08, eh * 0.52, ew * 0.42, eh * 0.3, 0.12, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "rgba(255,255,255,.5)";
+        ctx.beginPath();
+        ctx.ellipse(-ew * 0.28, eh * 0.2, ew * 0.3, eh * 0.14, -0.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+    /* 遠側小耳朵（頭頂後方探出）＋近側垂耳（臉頰邊，會隨水波輕輕晃） */
+    pugEar(-bw * 0.06, -bh * 0.94, bh * 0.24, bh * 0.58, Math.sin(t * freq - 0.9) * 0.1 - 0.22, true);
+    pugEar(bw * 0.2, -bh * 0.84, bh * 0.29, bh * 0.8, Math.sin(t * freq - 0.4) * 0.12, false);
+    if (!silhouette){
+      /* 額頭兩道柔柔的軟肉摺痕，像小寶寶的額頭紋 */
+      var folds = [[-0.84, 0.46, 0.8], [-0.68, 0.5, 0.84]];
+      folds.forEach(function(fd){
+        var fy = fd[0] * bh, fx0 = fd[1] * bw, fx1 = fd[2] * bw;
+        ctx.strokeStyle = "rgba(176,120,72,.42)"; ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(fx0, fy);
+        ctx.quadraticCurveTo((fx0 + fx1) / 2, fy + bh * 0.1, fx1, fy - bh * 0.01);
+        ctx.stroke();
+        ctx.strokeStyle = "rgba(255,250,235,.5)"; ctx.lineWidth = 0.65;
+        ctx.beginPath();
+        ctx.moveTo(fx0, fy + 1.4);
+        ctx.quadraticCurveTo((fx0 + fx1) / 2, fy + bh * 0.1 + 1.4, fx1, fy - bh * 0.01 + 1.4);
+        ctx.stroke();
+      });
+      /* 鼻樑上一道小小的摺痕 */
+      ctx.strokeStyle = "rgba(176,120,72,.38)"; ctx.lineWidth = 0.95;
+      ctx.beginPath();
+      ctx.moveTo(bw * 0.8, -bh * 0.46);
+      ctx.quadraticCurveTo(bw * 0.87, -bh * 0.3, bw * 0.85, -bh * 0.16);
+      ctx.stroke();
+    }
+  }
+
   /* ---------- 近側胸鰭（會划水擺動） ---------- */
   var flap = 0.92 + Math.sin(t * freq + 0.9) * 0.34;
-  smallFin(bw * 0.4, bh * 0.3, (chibi ? 6.4 : 7.2) + 4.6 * fin, flap, finAlpha * 0.95);
+  smallFin(bw * 0.38, bh * 0.32, isPug ? 7.6 : (chibi ? 6.4 : 7.2) + 4.6 * fin, flap, finAlpha * 0.95);
   if (!silhouette && (sp.name === "妖精" || sp.name.indexOf("皮克西") === 0)){
     smallFin(bw * 0.34, -bh * 0.12, 11 + 5 * fin, -0.55 + Math.sin(t * freq + 0.7) * 0.22, finAlpha * 0.8);
   }
 
   /* ---------- 眼睛 ---------- */
   if (!silhouette){
-    if (isTelescope){
+    if (isPug){
+      var pex = bw * 0.62, pey = -bh * 0.34, per = 5.3;
+      /* 眼下淡淡的陰影，讓眼睛微微外凸 */
+      ctx.fillStyle = "rgba(176,120,72,.22)";
+      ctx.beginPath(); ctx.ellipse(pex + 0.5, pey + per * 0.88, per * 0.8, per * 0.3, 0, 0, Math.PI * 2); ctx.fill();
+      /* 圓圓的眼白 */
+      ctx.fillStyle = "#fffdf8";
+      ctx.beginPath(); ctx.arc(pex, pey, per, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "rgba(101,70,49,.4)"; ctx.lineWidth = 0.75; ctx.stroke();
+      /* 暖棕色虹膜佔大半，閃亮無辜 */
+      var ig = ctx.createRadialGradient(pex + 0.6, pey - 0.8, 0.6, pex + 0.8, pey, per * 0.72);
+      ig.addColorStop(0, "#a8642f");
+      ig.addColorStop(0.6, "#7c4520");
+      ig.addColorStop(1, "#4f2c14");
+      ctx.fillStyle = ig;
+      ctx.beginPath(); ctx.arc(pex + 0.8, pey, per * 0.7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#241209";
+      ctx.beginPath(); ctx.arc(pex + 0.9, pey, per * 0.44, 0, Math.PI * 2); ctx.fill();
+      /* 眼睛下方一點粉色反光 */
+      ctx.fillStyle = "rgba(255,183,197,.55)";
+      ctx.beginPath(); ctx.arc(pex + 0.2, pey + per * 0.52, per * 0.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.arc(pex + 2.0, pey - 1.7, 1.55, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(pex - 0.4, pey + 1.2, 0.75, 0, Math.PI * 2); ctx.fill();
+      /* 柔柔的上眼瞼＋一根小睫毛 */
+      ctx.strokeStyle = "rgba(84,56,42,.55)"; ctx.lineWidth = 1.0;
+      ctx.beginPath(); ctx.arc(pex, pey, per * 1.02, Math.PI * 1.1, Math.PI * 1.8); ctx.stroke();
+      ctx.lineWidth = 0.85;
+      ctx.beginPath();
+      ctx.moveTo(pex - per * 0.78, pey - per * 0.66);
+      ctx.quadraticCurveTo(pex - per * 1.12, pey - per * 0.86, pex - per * 1.24, pey - per * 1.08);
+      ctx.stroke();
+    } else if (isTelescope){
       [-1, 1].forEach(function(dir){
         var ex = bw * 0.6, ey = dir * bh * 0.52, er = bh * 0.46;
         var eg = ctx.createRadialGradient(ex - er * 0.3, ey - er * 0.35, er * 0.15, ex, ey, er);
@@ -1853,17 +2040,41 @@ function drawFish(ctx, sp, x, y, angle, len, t, silhouette){
     /* 腮紅：可愛魚明顯，漂亮魚淡淡的 */
     var blushA = [0.52, 0.38, 0.2, 0.36, 0.24, 0.22, 0.12][cat];
     if (sp.name === "舒芙蕾" || sp.name === "布丁") blushA = 0.48;
+    if (isPug) blushA = 0.5;
     if (slim || isTelescope || sp.name === "曜石" || sp.name === "朝露") blushA = 0;
     if (blushA > 0){
       ctx.save();
-      ctx.globalAlpha = blushA; ctx.fillStyle = "#ff8fab";
+      ctx.globalAlpha = blushA; ctx.fillStyle = "#ff9eb5";
       ctx.beginPath();
-      ctx.ellipse(bw * 0.36, bh * 0.3, bh * 0.34, bh * 0.2, -0.18, 0, Math.PI * 2);
+      if (isPug) ctx.ellipse(bw * 0.3, bh * 0.36, bh * 0.3, bh * 0.19, -0.15, 0, Math.PI * 2);
+      else ctx.ellipse(bw * 0.36, bh * 0.3, bh * 0.34, bh * 0.2, -0.18, 0, Math.PI * 2);
       ctx.fill(); ctx.restore();
     }
 
-    /* 小嘴：可愛魚嘟嘴，漂亮魚小小微笑 */
-    if (cat <= 1 || sp.name === "布丁" || sp.name === "舒芙蕾" || sp.name.indexOf("皮克西") === 0){
+    /* 小嘴：可愛魚嘟嘴，漂亮魚小小微笑；楊巴扁扁地抿著 */
+    if (isPug){
+      /* 小小的圓鼻子 */
+      ctx.fillStyle = "#4a3226";
+      ctx.beginPath();
+      ctx.ellipse(bw * 0.88, bh * 0.13, 1.9, 1.45, 0.15, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "rgba(255,240,220,.85)";
+      ctx.beginPath(); ctx.arc(bw * 0.88 - 0.65, bh * 0.13 - 0.55, 0.55, 0, Math.PI * 2); ctx.fill();
+      /* ω 形小嘴：呆呆的，又有點委屈 */
+      ctx.strokeStyle = "rgba(255,238,218,.92)"; ctx.lineWidth = 1.15;
+      ctx.beginPath();
+      ctx.arc(bw * 0.8, bh * 0.34, 1.65, Math.PI * 0.08, Math.PI * 0.92);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(bw * 0.8 + 3.1, bh * 0.34, 1.65, Math.PI * 0.08, Math.PI * 0.92);
+      ctx.stroke();
+      /* 小下巴的柔光 */
+      ctx.strokeStyle = "rgba(255,220,180,.5)"; ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      ctx.moveTo(bw * 0.76, bh * 0.72);
+      ctx.quadraticCurveTo(bw * 0.92, bh * 0.68, bw * 0.96, bh * 0.54);
+      ctx.stroke();
+    } else if (cat <= 1 || sp.name === "布丁" || sp.name === "舒芙蕾" || sp.name.indexOf("皮克西") === 0){
       ctx.fillStyle = "rgba(120,35,45,.75)";
       ctx.beginPath();
       ctx.ellipse(bw * 0.97, bh * 0.2, 1.55, 2.05, 0, 0, Math.PI * 2);
@@ -2007,6 +2218,7 @@ var vx = Math.cos(f.angle), vy = Math.sin(f.angle);
 /* 隨機轉向：越稀有游法越飄忽 */
 f.angle += Math.sin(f.wob*0.7) * dt * cat.wander;
 if (f.sp.name === "布丁") f.angle += Math.sin(elapsed*5.2 + f.wob*3) * dt * 1.5; /* 布丁晃來晃去 */
+if (f.sp.name === "楊巴") f.angle += Math.sin(elapsed*6.4 + f.wob*3) * dt * 0.95; /* 楊巴屁股左右用力扭，游得笨拙又討喜 */
 if (f.sp.name.indexOf("皮克西") === 0) f.angle += Math.sin(elapsed*3.4 + f.wob*4) * dt * 1.1; /* 皮克西靈活轉向 */
 /* 逃離紙網：警覺範圍、受驚程度、爆發逃跑都隨稀有度明顯增加。
    紙網移動越快，警覺範圍越大（快速逼近更容易嚇跑稀有魚）。 */
@@ -2068,6 +2280,7 @@ var sp = cat.speed * f.speedMul *
 (1 + f.panic*cat.fleeBoost + (f.burst > 0 ? cat.burstBoost : 0));
 if (f.sp.name.indexOf("皮克西") === 0) sp *= 1.12 + Math.max(0, Math.sin(elapsed*2.3 + f.wob*2)) * 0.38; /* 皮克西一陣一陣竄游，仍撈得到 */
 if (f.sp.name === "布丁") sp *= 0.92;
+if (f.sp.name === "楊巴") sp *= 0.8; /* 楊巴短圓肥厚又呆愣，逃跑也慢半拍 */
 if (f.dash > 0) sp *= 1.5 + ci*0.18;
 sp = Math.min(sp, 340);
 f.x += vx/len * sp * dt;
@@ -2785,7 +2998,7 @@ state.coins -= BIG_NET_PRICE;
 state.bigNets += 1;
 save(); updateStats(); renderShop();
 sfx("buy");
-toast("買下魚網 ×1，目前持有 " + state.bigNets + " 個。開局後按魚池右下角使用！");
+toast("買下魚網 ×1，目前持有 " + state.bigNets + " 個。開局後按魚池上方的按鈕使用！");
 });
 $("netShop").innerHTML = NETS.map(function(nt){
 var owned = state.ownedNets.indexOf(nt.id) >= 0;
@@ -2868,12 +3081,12 @@ toast("進度已清除，重新開攤！");
 /* ================= 魚缸場景（圖鑑 / 結算 / 商店預覽） ================= */
 function previewFishList(tankId){
 var map = {
-tank0:[SPECIES[0], SPECIES[24], SPECIES[1]],
-tank1:[SPECIES[18], SPECIES[31], SPECIES[6]],
-tank2:[SPECIES[21], SPECIES[16], SPECIES[9]],
-tank3:[SPECIES[23], SPECIES[20], SPECIES[14]],
-tank4:[SPECIES[35], SPECIES[19], SPECIES[27]],
-tank5:[SPECIES[38], SPECIES[39], SPECIES[34]]
+tank0:[SPECIES[0], SPECIES[25], SPECIES[1]],
+tank1:[SPECIES[19], SPECIES[32], SPECIES[6]],
+tank2:[SPECIES[22], SPECIES[16], SPECIES[9]],
+tank3:[SPECIES[24], SPECIES[21], SPECIES[14]],
+tank4:[SPECIES[36], SPECIES[20], SPECIES[28]],
+tank5:[SPECIES[39], SPECIES[40], SPECIES[35]]
 };
 return map[tankId] || [SPECIES[0], SPECIES[7], SPECIES[13]];
 }
