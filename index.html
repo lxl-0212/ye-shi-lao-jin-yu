@@ -58,7 +58,7 @@
   .sound-btn[aria-pressed="false"]{ color:var(--muted); opacity:.72; }
   .sound-btn[aria-pressed="false"] b{ color:var(--muted); }
 
-  .tabs{ display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:8px; margin-bottom:14px; }
+  .tabs{ display:grid; grid-template-columns:repeat(5,1fr); gap:7px; margin-bottom:14px; }
   .tabs button{
     border:1px solid var(--line); background:rgba(255,255,255,.06); color:var(--muted);
     border-radius:14px; padding:10px 2px; font-weight:900; font-size:15.5px; letter-spacing:.02em; white-space:nowrap;
@@ -368,7 +368,7 @@
   .pick-card canvas.fish-icon{ width:100%; height:64px; display:block; border-radius:10px;
     background:radial-gradient(120px 60px at 50% 40%, rgba(94,234,212,.28), rgba(14,124,134,.35)); }
   .pick-card .pname{ display:block; font-weight:900; font-size:15px; margin-top:7px; }
-  @media (max-width:480px){ .tabs button{ font-size:14px; padding:10px 0; } }
+  @media (max-width:480px){ .tabs button{ font-size:13.5px; padding:10px 0; } }
   .pick-card .pmeta{ display:block; font-size:12.5px; color:var(--muted); margin-top:3px; line-height:1.55; }
   .pick-card .pmeta b{ color:var(--gold); }
   .pick-card .ptag{ display:inline-block; font-size:11.5px; font-weight:900; padding:2px 9px;
@@ -387,6 +387,66 @@
     border-radius:var(--radius); padding:20px 16px; text-align:center; line-height:1.85; color:#e9e2ff; }
   .share-empty b{ color:var(--gold); }
   .share-quick{ display:flex; gap:8px; flex-wrap:wrap; }
+
+
+  /* 魚缸自由裝潢＋神秘寶箱 */
+  .chest-card{ display:flex; gap:16px; align-items:center; flex-wrap:wrap;
+    background:linear-gradient(120deg, rgba(255,201,60,.22), rgba(255,89,100,.16) 55%, rgba(157,78,221,.2));
+    border:1px solid rgba(255,201,60,.55); border-radius:var(--radius); padding:16px; margin-bottom:6px; }
+  .chest-visual{ position:relative; width:104px; height:92px; flex:none; margin:0 auto; }
+  .chest-visual::before{ content:""; position:absolute; inset:-14px; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,214,100,.5), transparent 68%);
+    animation:chestGlow 1.6s ease-in-out infinite alternate; }
+  @keyframes chestGlow{ from{ opacity:.55; transform:scale(.94);} to{ opacity:1; transform:scale(1.05);} }
+  @media (prefers-reduced-motion: reduce){ .chest-visual::before{ animation:none; } }
+  .chest-lid{ position:absolute; left:6px; right:6px; top:8px; height:34px; border-radius:46px 46px 8px 8px;
+    background:linear-gradient(180deg,#b07c46,#7a4322); border:3px solid #572a10; border-bottom:none; }
+  .chest-body{ position:absolute; left:6px; right:6px; top:40px; bottom:4px; border-radius:6px 6px 12px 12px;
+    background:repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 3px, transparent 3px 26px),
+      linear-gradient(180deg,#9c5a24,#6b3517);
+    border:3px solid #572a10; }
+  .chest-band{ position:absolute; left:50%; top:6px; bottom:2px; width:20px; transform:translateX(-50%);
+    background:linear-gradient(90deg,#e8a91c,#ffd166,#e8a91c); border-radius:6px; }
+  .chest-lock{ position:absolute; left:50%; top:44px; width:30px; height:30px; transform:translateX(-50%);
+    border-radius:50%; background:radial-gradient(circle at 38% 32%, #ffeeb0, var(--gold) 58%, var(--gold2));
+    border:3px solid #8a5a00; box-shadow:0 4px 12px rgba(0,0,0,.45); }
+  .chest-lock::after{ content:""; position:absolute; left:50%; top:44%; width:7px; height:11px;
+    transform:translate(-50%,-50%); border-radius:4px; background:#5b2c00; }
+  .chest-info{ flex:1; min-width:min(260px,100%); }
+  .chest-info .ct{ font-weight:900; font-size:18px; }
+  .chest-info .cs{ color:#e9e2ff; font-size:13.5px; line-height:1.75; margin-top:3px; }
+  .chest-info .cs b{ color:var(--gold); }
+  .chest-progress{ height:10px; border-radius:99px; background:rgba(255,255,255,.16);
+    overflow:hidden; margin-top:9px; }
+  .chest-progress i{ display:block; height:100%; width:0; border-radius:99px;
+    background:linear-gradient(90deg,var(--gold2),var(--gold),#ffe29a); transition:width .35s ease; }
+  .decor-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  @media (max-width:640px){ .decor-grid{ grid-template-columns:1fr; }
+    .decor-card{ display:grid; grid-template-columns:132px 1fr; column-gap:12px; text-align:left; }
+    .decor-card .tank-scene{ grid-row:span 4; margin-bottom:0; }
+    .decor-card .pname{ margin-top:0; } }
+  .decor-card{ position:relative; text-align:center; color:var(--ink);
+    background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.04));
+    border:2px solid var(--line); border-radius:16px; padding:10px; }
+  .decor-card.equipped{ border-color:var(--gold); box-shadow:0 0 0 1px var(--gold), 0 10px 24px rgba(0,0,0,.32); }
+  .decor-card .tank-scene{ margin-bottom:7px; }
+  .decor-card .tank-scene canvas{ aspect-ratio:16/9.5; }
+  .decor-card.locked .tank-scene canvas{ filter:brightness(.32) grayscale(.55); }
+  .decor-card .pname{ display:block; font-weight:900; font-size:15.5px; margin-top:2px; }
+  .decor-card .ptag{ display:inline-block; font-size:11.5px; font-weight:900; padding:2px 9px;
+    border-radius:999px; color:#1c1445; margin-top:5px; }
+  .decor-card .pmeta{ display:block; font-size:12.5px; color:var(--muted); margin-top:5px; line-height:1.6; }
+  .decor-card .pmeta b{ color:var(--gold); }
+  .decor-card button{ width:100%; margin-top:9px; }
+  .decor-card .ptag{ justify-self:start; }
+  @media (max-width:640px){ .chest-card .btn{ width:100%; } }
+  .modal .btn-row:has(#chestAgainBtn[hidden]){ grid-template-columns:1fr; }
+  .decor-quick{ display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 2px; }
+  .chest-reveal-name{ text-align:center; font-size:24px; font-weight:900; margin:10px 0 2px; }
+  .chest-reveal-tag{ text-align:center; }
+  .chest-reveal-tag span{ display:inline-block; font-size:12px; font-weight:900; padding:3px 12px;
+    border-radius:999px; color:#1c1445; }
+  .chest-reveal-desc{ text-align:center; color:#e9e2ff; font-size:14.5px; line-height:1.8; margin:8px 0 2px; }
 
   /* modal */
   .modal-back{ position:fixed; inset:0; z-index:50; background:rgba(8,5,26,.72);
@@ -442,8 +502,9 @@
 
   <nav class="tabs" role="tablist" aria-label="遊戲分頁">
     <button role="tab" id="tab-game" aria-selected="true" data-view="game">撈金魚</button>
-    <button role="tab" id="tab-album" aria-selected="false" data-view="album">圖鑑・賣魚</button>
+    <button role="tab" id="tab-album" aria-selected="false" data-view="album">圖鑑</button>
     <button role="tab" id="tab-shop" aria-selected="false" data-view="shop">商店</button>
+    <button role="tab" id="tab-decor" aria-selected="false" data-view="decor">裝潢寶箱</button>
     <button role="tab" id="tab-share" aria-selected="false" data-view="share">分享魚缸</button>
   </nav>
 
@@ -496,6 +557,7 @@
             <li><b>魚網</b>是商店買的一次性道具（和可重複用的紙網不同），按魚池上方的「使用魚網」按鈕就能<b>抓起整個魚池的魚</b>，用完就沒了，留給夢幻、詩意、傳說魚出現時。</li>
             <li>撈到的魚進圖鑑、賺金幣；<b>重複的魚可以賣掉</b>，換更耐用的紙網、魚網和漂亮魚缸。</li>
             <li>不用等玩完一局：隨時到<b>「分享魚缸」</b>分頁，選自己喜歡的魚和魚缸，複製文案或下載圖片分享到脆。</li>
+            <li><b>魚缸自由裝潢</b>：到「裝潢寶箱」開<b>神秘寶箱</b>（第一次免費），隨機解鎖 37 種裝飾——水草、石頭、貝殼、燈籠、燈光、氣泡六類，每類選 1 種自由搭配，圖鑑魚缸、結算和分享圖都會換上你的風格。圖鑑裡還會記下每種魚的<b>首次捕獲日期</b>。</li>
           </ol>
         </div>
         <div class="card">
@@ -503,11 +565,15 @@
           <div class="equip-row"><span>紙網（可重複使用）</span><b id="equipNetName">—</b></div>
           <div class="equip-row"><span>魚網（一次性）</span><b id="equipBigNetName">×0</b></div>
           <div class="equip-row"><span>魚缸</span><b id="equipTankName">—</b></div>
+          <div class="equip-row"><span>魚缸裝潢</span><b id="equipDecorName">—</b></div>
           <div class="row-btns" style="margin-top:10px">
             <button class="btn ghost small" data-goto="album">看圖鑑・賣魚</button>
             <button class="btn ghost small" data-goto="shop">逛商店</button>
           </div>
-          <button class="btn teal small" data-goto="share" style="width:100%;margin-top:8px">分享我的魚缸（選魚・選魚缸）</button>
+          <div class="row-btns" style="margin-top:8px">
+            <button class="btn small" data-goto="decor">裝潢魚缸・開寶箱</button>
+            <button class="btn teal small" data-goto="share">分享我的魚缸</button>
+          </div>
         </div>
         <div class="card">
           <h2>本局撈到<span class="sub" id="caughtSummary"></span></h2>
@@ -523,7 +589,10 @@
     <div class="section-head">
       <h2>我的魚缸與圖鑑</h2>
       <p id="albumSummary"></p>
-      <button class="btn teal small" data-goto="share">分享我的魚缸</button>
+      <span style="display:inline-flex;gap:8px;flex-wrap:wrap">
+        <button class="btn small" data-goto="decor">裝潢這個魚缸</button>
+        <button class="btn teal small" data-goto="share">分享我的魚缸</button>
+      </span>
     </div>
     <div class="tank-scene" id="albumTankScene">
       <canvas id="albumTank" width="640" height="330"></canvas>
@@ -551,10 +620,44 @@
     <div class="shop-grid" id="netShop"></div>
     <div class="cat-head"><h3>漂亮魚缸</h3><span class="prog">結算和圖鑑都會換上新魚缸</span><span class="rule"></span></div>
     <div class="shop-grid" id="tankShop"></div>
-    <p class="foot">小提示：重複撈到的魚去「圖鑑・賣魚」賣掉，存金幣的速度會快很多。<br>
+    <p class="foot">小提示：重複撈到的魚去「圖鑑」賣掉，存金幣的速度會快很多。<br>
       <button class="reset-link" id="resetBtn">清除全部進度（金幣、圖鑑、裝備）</button></p>
   </section>
 
+
+
+  <!-- ===== DECOR / CHEST ===== -->
+  <section id="view-decor" hidden>
+    <div class="section-head">
+      <h2>魚缸自由裝潢</h2>
+      <p id="decorSummary"></p>
+    </div>
+    <div class="tank-scene" id="decorTankScene">
+      <canvas id="decorTank" width="640" height="380"></canvas>
+      <span class="tank-name" id="decorTankName"></span>
+    </div>
+    <div class="chest-card">
+      <div class="chest-visual" aria-hidden="true">
+        <div class="chest-lid"></div><div class="chest-body"></div>
+        <div class="chest-band"></div><div class="chest-lock"></div>
+      </div>
+      <div class="chest-info">
+        <div class="ct">神秘寶箱</div>
+        <div class="cs" id="chestInfo"></div>
+        <div class="chest-progress" aria-hidden="true"><i id="chestProgressFill"></i></div>
+      </div>
+      <button class="btn big" id="openChestBtn" style="font-size:18px;padding:13px 30px">開神秘寶箱</button>
+    </div>
+    <div class="decor-quick">
+      <button class="btn ghost small" id="randomDecorBtn">隨機搭配一套</button>
+      <button class="btn ghost small" id="clearDecorBtn">全部卸下</button>
+      <button class="btn teal small" data-goto="share">裝潢好，去分享魚缸</button>
+    </div>
+    <p style="color:var(--muted);font-size:13.5px;line-height:1.75;margin:10px 0 0">
+      水草、石頭、貝殼、燈籠、燈光、氣泡六類各選 1 種，點「使用中」可以卸下。
+      搭配會同步出現在圖鑑魚缸、結算畫面和分享圖上，每個人的魚缸都不一樣。</p>
+    <div id="decorCats"></div>
+  </section>
 
   <!-- ===== SHARE ===== -->
   <section id="view-share" hidden>
@@ -599,7 +702,7 @@
     </div>
   </section>
 
-  <p class="foot">一般 → 少見 → 稀有 → 甜夢 → 夢幻 → 詩意 → 傳說，再加上 3 種特殊彩蛋，集滿 46 種就是夜市傳說攤主！</p>
+  <p class="foot">一般 → 少見 → 稀有 → 甜夢 → 夢幻 → 詩意 → 傳說，再加上 3 種特殊彩蛋，集滿 46 種就是夜市傳說攤主！再開神秘寶箱集滿 37 種魚缸裝飾，打造只屬於你的魚缸。</p>
 </div>
 
 <!-- result modal -->
@@ -628,6 +731,29 @@
       <div class="btn-row">
         <button class="btn ghost" id="resultShareBtn">自選魚和魚缸分享</button>
         <button class="btn ghost" id="resultCloseBtn">先逛逛商店</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- chest modal -->
+<div class="modal-back" id="chestBack" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="chestTitle">
+    <h2 id="chestTitle">神秘寶箱開出新裝飾！</h2>
+    <p class="sub" id="chestSub"></p>
+    <div class="tank-scene" id="chestTankScene">
+      <canvas id="chestTank" width="640" height="360"></canvas>
+      <span class="tank-name" id="chestTankName"></span>
+    </div>
+    <div class="chest-reveal-name" id="chestDecorName"></div>
+    <div class="chest-reveal-tag"><span id="chestDecorTag"></span></div>
+    <p class="chest-reveal-desc" id="chestDecorDesc"></p>
+    <div class="btn-col">
+      <button class="btn big" id="chestEquipBtn" style="font-size:18px;padding:13px 30px">立即裝上</button>
+      <div class="btn-row">
+        <button class="btn ghost" id="chestKeepBtn">先收下</button>
+        <button class="btn teal" id="chestAgainBtn">再開一個</button>
       </div>
     </div>
   </div>
@@ -789,6 +915,71 @@ var TANKS = [
   { id:"tank4", name:"星空夢幻缸",   price:3600, cls:"tank-starry",  water:["#3a2385","#1a0b45","#07021f"], desc:"月光、星星和發光水草，夢幻魚在銀河裡游泳。" },
   { id:"tank5", name:"皇宮金魚缸",   price:6500, cls:"tank-palace",  water:["#a8e6d5","#1b7f79","#073f3a"], desc:"金框、紅柱與寶石砂石，傳說金魚的皇宮之家。" }
 ];
+
+/* ================= 魚缸裝飾：37 種（水草 6・石頭 5・貝殼 6・燈籠 7・燈光 6・氣泡 7）＋神秘寶箱 =================
+   每類選 1 種自由搭配（貝殼獨立一類，可與石頭同時裝）；寶箱隨機解鎖還沒擁有的裝飾，不會開到重複的。
+   rarity：0 常見 / 1 稀有 / 2 傳說，決定寶箱抽中權重 */
+var DECOR_CATS = [
+  { id:"plant",   name:"水草", hint:"魚缸兩側的綠意，魚兒躲貓貓的地方" },
+  { id:"stone",   name:"石頭", hint:"沉在缸底的造景，壓住整缸的氣勢" },
+  { id:"shell",   name:"貝殼", hint:"缸底的小寶藏，藏著深海與星空的低語" },
+  { id:"lantern", name:"燈籠", hint:"夜市的靈魂，掛上就有攤位味" },
+  { id:"light",   name:"燈光", hint:"整缸的光線氛圍，照片好不好看靠它" },
+  { id:"bubble",  name:"氣泡", hint:"緩緩上升的特效，魚缸立刻活起來" }
+];
+var DECOR_RARITY = [
+  { name:"常見", color:"#a7f3ea", weight:52 },
+  { name:"稀有", color:"#c77dff", weight:33 },
+  { name:"傳說", color:"#ffc93c", weight:15 }
+];
+var DECORS = [
+  { id:"plant1", cat:"plant", rarity:0, name:"翡翠水草叢", desc:"翠綠的水草在缸邊搖曳，金魚游過去像走進小森林。" },
+  { id:"plant2", cat:"plant", rarity:1, name:"螢光海草",   desc:"藍綠與紫色的葉尖會發光，關燈看像海底螢火蟲。" },
+  { id:"plant3", cat:"plant", rarity:2, name:"櫻粉珊瑚草", desc:"粉紅珊瑚枝開滿小花，是傳說金魚最愛的庭院。" },
+  { id:"plant4", cat:"plant", rarity:1, name:"泡泡糖水蘊草", desc:"Bubblegum Weed：粉紫與淡藍的半透明圓潤葉片，頂端不時冒出亮晶晶的小氣泡，整個魚缸像蘇打汽水一樣夢幻。" },
+  { id:"plant5", cat:"plant", rarity:1, name:"琉璃心葉",   desc:"心形葉片薄如蟬翼，光線穿透時呈現寶石般的藍綠色光澤，精緻得像琉璃工藝品。" },
+  { id:"plant6", cat:"plant", rarity:2, name:"海妖紗",     desc:"半透明的冰藍與銀灰葉片如絲綢般輕薄寬大，隨水流漂浮，宛如人魚遊過時留下的裙擺。" },
+  { id:"stone1", cat:"stone", rarity:0, name:"青苔圓石",   desc:"圓潤的石頭長著青苔，沉穩又療癒的缸底風景。" },
+  { id:"stone2", cat:"stone", rarity:1, name:"星砂白石",   desc:"雪白石頭灑著星砂，燈光下會一閃一閃。" },
+  { id:"stone3", cat:"stone", rarity:2, name:"紫晶洞石",   desc:"整簇紫水晶從缸底長出來，貴氣直接拉滿。" },
+  { id:"stone4", cat:"stone", rarity:1, name:"朝露卵石",   desc:"晶瑩剔透如凝結的晨露，圓潤無瑕，水波晃動時會映出七彩的微光。" },
+  { id:"stone5", cat:"stone", rarity:2, name:"深淵星核",   desc:"墨藍色的石心深處透出幽微的螢光藍點，像萬丈深海裡獨自閃爍的神秘星辰。" },
+  { id:"shell1", cat:"shell", rarity:2, name:"星海螺",     desc:"深邃靛藍的螺殼，螺旋紋理間嵌著一圈圈細碎的銀白光點，貼近耳邊彷彿能聽見深海與星空的低語。" },
+  { id:"shell2", cat:"shell", rarity:1, name:"琉璃扇貝",   desc:"薄如蟬翼的透明藍紫貝殼，清晰的放射狀紋路在燈光穿透時如琉璃工藝般璀璨，夢幻又易碎。" },
+  { id:"shell3", cat:"shell", rarity:1, name:"玫瑰露貝",   desc:"嬌小圓潤的粉紫色貝殼，表面帶著水潤的珍珠光暈，看起來就像凝結在玫瑰花瓣上的清晨露珠。" },
+  { id:"shell4", cat:"shell", rarity:0, name:"松果小螺",   desc:"帶有淺茶色與木質紋理的螺旋貝殼，造型精緻小巧，散落在石縫間就像森林精靈遺落的迷你秋日松果。" },
+  { id:"shell5", cat:"shell", rarity:1, name:"楓糖扇貝",   desc:"貝殼由焦糖橘漸層至楓葉紅，放射狀的紋理宛如一片飄落水底的精緻秋楓，在燈光下散發著溫暖的光澤。" },
+  { id:"shell6", cat:"shell", rarity:2, name:"月霜蜆",     desc:"乳白色的殼面覆著一層柔和的珍珠銀輝，溫潤清冷，宛如寒夜裡灑在雪地上的清澈月光。" },
+  { id:"lantern1", cat:"lantern", rarity:0, name:"紅燈籠串", desc:"一串紅橙燈籠橫過缸頂，夜市攤位的招牌氛圍。" },
+  { id:"lantern2", cat:"lantern", rarity:1, name:"金魚燈籠", desc:"兩盞胖胖的金魚燈籠守在缸邊，陪真金魚一起游。" },
+  { id:"lantern3", cat:"lantern", rarity:2, name:"彩虹燈籠", desc:"七彩燈籠排成一道彩虹，整缸像在辦慶典。" },
+  { id:"lantern4", cat:"lantern", rarity:2, name:"月魄琉璃燈", desc:"燈身由半透明的乳白琉璃製成，內部散發著如滿月般溫潤清冷的銀白微光，懸掛在水中宛如一輪墜入湖底的明月。" },
+  { id:"lantern5", cat:"lantern", rarity:1, name:"海螢竹影燈", desc:"精緻的鏤空竹編造型燈籠，透過細密的格柵灑出幽微的冰藍色螢光，像極了夏夜深海裡聚集發光的水底流螢。" },
+  { id:"lantern6", cat:"lantern", rarity:1, name:"櫻霞紙傘燈", desc:"宛如倒掛微縮和傘的淡粉色燈籠，燈光透過薄如蟬翼的傘面暈染出溫柔的粉紫光暈，為水底添上一抹浪漫的東方詩意。" },
+  { id:"lantern7", cat:"lantern", rarity:2, name:"潮音貝殼燈", desc:"以半透明的螺旋海螺與扇貝交織而成的奇幻燈飾，光線從貝殼縫隙中絲絲透出，宛如深海人魚遺落在礁石間的引路明燈。" },
+  { id:"light1", cat:"light", rarity:0, name:"暖黃夜市燈", desc:"暖黃燈光從缸頂灑下來，像站在夜市攤位前。" },
+  { id:"light2", cat:"light", rarity:1, name:"月光藍燈",   desc:"清涼的月光照進水裡，夜晚的魚缸安靜又夢幻。" },
+  { id:"light3", cat:"light", rarity:2, name:"霓虹彩虹燈", desc:"粉、青、紫霓虹包圍魚缸，拍照自帶濾鏡。" },
+  { id:"light4", cat:"light", rarity:1, name:"碎金落日",   desc:"琥珀橘與玫瑰金交融的暖色調燈光，光影穿過水波搖曳生姿，宛如黃昏時分夕陽灑在湖面上的萬點碎金。" },
+  { id:"light5", cat:"light", rarity:0, name:"晨曦微光",   desc:"帶著溫暖香檳金與淡蜜桃粉的柔光，彷彿清晨第一道穿透薄霧的陽光，溫柔地喚醒沉睡在水草間的魚兒。" },
+  { id:"light6", cat:"light", rarity:2, name:"極光幻境",   desc:"冰藍、淡紫與微綠交織的流動光影，隨著水面漣漪輕輕變幻色彩，將整座魚缸化作神祕而奇幻的北境夜空。" },
+  { id:"bubble1", cat:"bubble", rarity:0, name:"珍珠氣泡柱", desc:"兩柱珍珠般的泡泡緩緩上升，魚兒跟著一起漂。" },
+  { id:"bubble2", cat:"bubble", rarity:1, name:"星星氣泡",   desc:"泡泡變成小星星往上飄，許願池等級的可愛。" },
+  { id:"bubble3", cat:"bubble", rarity:2, name:"彩虹泡泡",   desc:"大顆彩虹泡泡折射七彩光，夢幻魚的最愛。" },
+  { id:"bubble4", cat:"bubble", rarity:1, name:"玫瑰氣泡酒", desc:"細膩活躍的玫瑰金色與粉紫色微泡，不停從石縫間歡快冒出，讓整座魚缸看起來像一杯散發著甜美香氣的粉紅香檳。" },
+  { id:"bubble5", cat:"bubble", rarity:1, name:"暮光泡泡",   desc:"融合了蜜桃粉與丁香紫漸層的圓潤氣泡，在燈光折射下流動著晚霞般的虹彩，為魚缸染上一層溫柔的黃昏濾鏡。" },
+  { id:"bubble6", cat:"bubble", rarity:1, name:"月光泡沫",   desc:"聚集在水面邊緣的細膩泡沫，在光線映照下泛著柔和的銀白光暈，如同潮水退去後留在月光下的蕾絲花邊。" },
+  { id:"bubble7", cat:"bubble", rarity:2, name:"星塵碎泡",   desc:"細密如粉塵般的銀白色微氣泡，成群緩緩升上水面，在光影下閃爍著微光，宛如水中逆流而上的銀河星塵。" }
+];
+var CHEST_PRICE = 550; /* 第一次開箱免費，之後每次 550 金幣 */
+function decorById(id){ for (var i=0;i<DECORS.length;i++) if (DECORS[i].id===id) return DECORS[i]; return null; }
+function decorCatById(id){ for (var i=0;i<DECOR_CATS.length;i++) if (DECOR_CATS[i].id===id) return DECOR_CATS[i]; return null; }
+function chestPrice(){ return state.chestsOpened > 0 ? CHEST_PRICE : 0; }
+function decorOwned(id){ return state.decorsOwned.indexOf(id) >= 0; }
+function equippedDecorList(){
+  return DECOR_CATS.map(function(c){ return decorById(state.decorEquipped[c.id]); })
+    .filter(function(d){ return !!d; });
+}
 function netById(id){ for (var i=0;i<NETS.length;i++) if (NETS[i].id===id) return NETS[i]; return NETS[0]; }
 function tankById(id){ for (var i=0;i<TANKS.length;i++) if (TANKS[i].id===id) return TANKS[i]; return TANKS[0]; }
 
@@ -798,7 +989,9 @@ var state = loadState();
 function defaultState(){
   return { coins:0, album:{}, owned:{}, ownedNets:["net0"], equippedNet:"net0", bigNets:0, soundMusic:true, soundSfx:true,
            ownedTanks:["tank0"], equippedTank:"tank0", bestScore:0, bestClassic:0, games:0, totalCaught:0,
-           achievements:{}, mode:"timed", shareFish:null, shareTank:null };
+           achievements:{}, mode:"timed", shareFish:null, shareTank:null,
+           firstCaught:{}, decorsOwned:[], chestsOpened:0,
+           decorEquipped:{ plant:null, stone:null, shell:null, lantern:null, light:null, bubble:null } };
 }
 function loadState(){
   try {
@@ -811,6 +1004,20 @@ function loadState(){
     s.bestClassic = Math.max(0, Math.floor(Number(s.bestClassic) || 0));
     if (!s.achievements || typeof s.achievements !== "object") s.achievements = {};
     if (s.mode !== "classic") s.mode = "timed";
+    /* 首次捕獲日期／裝飾／寶箱：舊存檔沒有這些欄位，補上並校正異常值 */
+    if (!s.firstCaught || typeof s.firstCaught !== "object") s.firstCaught = {};
+    for (var fk in s.firstCaught)
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(s.firstCaught[fk])) delete s.firstCaught[fk];
+    if (!Array.isArray(s.decorsOwned)) s.decorsOwned = [];
+    s.decorsOwned = s.decorsOwned.filter(function(id, idx){
+      return !!decorById(id) && s.decorsOwned.indexOf(id) === idx;
+    });
+    if (!s.decorEquipped || typeof s.decorEquipped !== "object") s.decorEquipped = {};
+    DECOR_CATS.forEach(function(c){
+      var d = decorById(s.decorEquipped[c.id]);
+      if (!d || d.cat !== c.id || s.decorsOwned.indexOf(d.id) < 0) s.decorEquipped[c.id] = null;
+    });
+    s.chestsOpened = Math.max(0, Math.floor(Number(s.chestsOpened) || 0));
     if (typeof s.soundMusic !== "boolean") s.soundMusic = true;
     if (typeof s.soundSfx !== "boolean") s.soundSfx = true;
     return s;
@@ -822,6 +1029,17 @@ function save(){
 function ownedCount(id){ return state.owned[id] || 0; }
 function albumCount(){ var n=0; for (var k in state.album) if (state.album[k]) n++; return n; }
 function totalOwned(){ var n=0; for (var k in state.owned) n += state.owned[k]||0; return n; }
+/* 首次捕獲日期：用玩家裝置的當地日期，格式 YYYY-MM-DD */
+function todayStr(){
+  var d = new Date();
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+}
+function firstCaughtText(sp){
+  var d = state.firstCaught[sp.id];
+  if (d) return d;
+  return state.album[sp.id] ? "未紀錄（舊存檔）" : "尚未捕獲";
+}
 
 /* ================= 小工具 ================= */
 function $(id){ return document.getElementById(id); }
@@ -1298,11 +1516,13 @@ var Sound = (function(){
     if (!btn || btn.disabled) return;
     if (["startBtn","againBtn","bigNetBtn","copyShareBtn","bulkSellBtn",
          "musicToggle","sfxToggle","confirmYes","endBtn","resetBtn",
-         "copyCustomShareBtn","downloadShareBtn","nativeShareBtn"].indexOf(btn.id) >= 0) return;
+         "copyCustomShareBtn","downloadShareBtn","nativeShareBtn","openChestBtn",
+         "chestEquipBtn","chestKeepBtn","chestAgainBtn","randomDecorBtn","clearDecorBtn"].indexOf(btn.id) >= 0) return;
     if (btn.hasAttribute("data-buy-bignet") || btn.hasAttribute("data-buy-net") ||
         btn.hasAttribute("data-buy-tank") || btn.hasAttribute("data-equip-net") ||
         btn.hasAttribute("data-equip-tank") || btn.hasAttribute("data-sell1") ||
-        btn.hasAttribute("data-selldup")) return;
+        btn.hasAttribute("data-selldup") || btn.hasAttribute("data-decor-toggle") ||
+        btn.hasAttribute("data-decor-locked")) return;
     play("click");
   });
 
@@ -3162,7 +3382,11 @@ state.coins += spCoins(f.sp);
 state.totalCaught++;
 state.owned[f.sp.id] = ownedCount(f.sp.id) + 1;
 var isNew =!state.album[f.sp.id];
-if (isNew){ state.album[f.sp.id] = true; game.newSpecies.push(f.sp);}
+if (isNew){
+state.album[f.sp.id] = true;
+if (!state.firstCaught[f.sp.id]) state.firstCaught[f.sp.id] = todayStr();
+game.newSpecies.push(f.sp);
+}
 save(); updateStats(); updateHud(); renderCaughtList();
 if (!opts.quiet) floaters.push({ text:""+f.sp.name+" +"+spCoins(f.sp)+"金幣",
 x:f.x, y:f.y-30, t0:elapsed,
@@ -3418,6 +3642,8 @@ $("statBest").textContent = selectedMode === "classic" ? state.bestClassic : sta
 $("equipNetName").textContent = netById(state.equippedNet).name + "（耐久 " + netById(state.equippedNet).dur + "）";
 $("equipBigNetName").textContent = "×" + state.bigNets + "（商店 " + BIG_NET_PRICE + " 金幣／個）";
 $("equipTankName").textContent = tankById(state.equippedTank).name;
+$("equipDecorName").textContent = "已收集 " + state.decorsOwned.length + "/" + DECORS.length +
+"・已裝 " + equippedDecorList().length + "/" + DECOR_CATS.length + " 類";
 $("startEquipInfo").textContent = "裝備：" + netById(state.equippedNet).name + "・" + tankById(state.equippedTank).name +
 "・魚網 ×" + state.bigNets + "　圖鑑 " + albumCount() + "/" + SPECIES.length;
 updateHud(); updateBigNetBtn();
@@ -3426,18 +3652,19 @@ var currentView = "game";
 function switchView(view){
 if (game.playing && view!== "game"){ sfx("error"); toast("這一局還沒結束，先撈完再逛！"); return;}
 currentView = view;
-["game","album","shop","share"].forEach(function(v){
+["game","album","shop","decor","share"].forEach(function(v){
 $("view-"+v).hidden = v!== view;
 $("tab-"+v).setAttribute("aria-selected", v === view? "true": "false");
 });
 if (view === "album") renderAlbum();
 if (view === "shop") renderShop();
+if (view === "decor") renderDecor();
 if (view === "share") renderShare();
 musicMode(game.playing ? "game" : "calm");
 window.scrollTo({ top:0, behavior:"smooth"});
 }
 function setTabsEnabled(on){
-["album","shop","share"].forEach(function(v){ $("tab-"+v).disabled =!on;});
+["album","shop","decor","share"].forEach(function(v){ $("tab-"+v).disabled =!on;});
 }
 document.querySelectorAll(".tabs button").forEach(function(btn){
 btn.addEventListener("click", function(){ switchView(btn.getAttribute("data-view"));});
@@ -3579,9 +3806,9 @@ var own = ownedCount(sp.id);
 html += '<div class="fish-card'+(discovered?"":" locked")+'">' +
 '<canvas width="220" height="128" data-icon="'+sp.id+'"></canvas>' +
 '<div class="fname">'+(discovered? sp.name: "？？？")+'</div>' +
-'<div class="fmeta">' + (discovered
-? "持有 <b>"+own+" 隻</b>・賣價 <b>"+spSell(sp)+"</b> 金幣"
-: "尚未撈到，繼續挑戰！") + '</div>' +
+ '<div class="fmeta">' + (discovered
+? "持有 <b>"+own+" 隻</b>・賣價 <b>"+spSell(sp)+"</b> 金幣<br>首次捕獲 <b>"+firstCaughtText(sp)+"</b>"
+: "尚未撈到，繼續挑戰！<br>首次捕獲：—") + '</div>' +
 (sp.desc ? '<div class="fdesc">'+sp.desc+'</div>' : '');
 if (discovered){
 html += '<div class="sell-row">' +
@@ -3653,7 +3880,7 @@ return '<div class="item'+(equipped?" equipped":"")+'">' +
 }).join("");
 document.querySelectorAll("[data-tank-preview]").forEach(function(cv){
 var previewTank = tankById(cv.getAttribute("data-tank-preview"));
-drawTankScene(cv, previewTank, previewFishList(previewTank.id), 2.2);
+drawTankScene(cv, previewTank, previewFishList(previewTank.id), 2.2, null);
 });
 document.querySelectorAll("[data-buy-net]").forEach(function(btn){
 btn.addEventListener("click", function(){
@@ -3694,7 +3921,7 @@ toast("已換上" + tankById(state.equippedTank).name);
 }
 $("resetBtn").addEventListener("click", function(){
 askConfirm("清除全部進度？",
-"金幣、圖鑑、持有的魚、魚網庫存、買過的紙網和魚缸都會<span class='warn'>全部消失</span>，回到剛開攤的狀態。",
+"金幣、圖鑑、持有的魚、魚網庫存、買過的紙網和魚缸、首次捕獲日期、寶箱解鎖的 37 種裝飾都會<span class='warn'>全部消失</span>，回到剛開攤的狀態。",
 "確定清除",
 function(){
 var keepMusic = state.soundMusic, keepSfx = state.soundSfx;
@@ -3717,7 +3944,8 @@ tank5:[SPECIES[39], SPECIES[40], SPECIES[35]]
 };
 return map[tankId] || [SPECIES[0], SPECIES[7], SPECIES[13]];
 }
-function drawTankScene(canvas, tank, speciesList, t){
+function drawTankScene(canvas, tank, speciesList, t, decorOverride){
+var decorSel = decorOverride === undefined ? state.decorEquipped : (decorOverride || {});
 var ctx = canvas.getContext("2d");
 var w = canvas.width, h = canvas.height, id = tank.id;
 var u = h / 330; /* 縮放單位：商店小預覽與結算大圖共用同一套畫法 */
@@ -4032,6 +4260,1306 @@ ctx.fillStyle = "rgba(255,255,255,.65)"; ell(ix-6*u,iy-10*u,5*u,2.6*u,-0.4); ctx
 ctx.restore();
 }
 
+
+/* ---- 玩家裝潢：水草／石頭／貝殼／燈籠（魚後面） ---- */
+function decorBladeCluster(fx, heightFrac, cols, glowCol){
+ctx.save(); ctx.lineCap = "round";
+for (var i=0;i<6;i++){
+var bx = w*fx + (i-2.5)*10*u;
+var bh = h*heightFrac*(0.7+sr(fx*91+i*3)*0.55);
+var sway = Math.sin(t*1.6+fx*24+i*1.25)*12*u;
+ctx.strokeStyle = cols[i%cols.length];
+ctx.lineWidth = Math.max(3,7*u)*(1-Math.abs(i-2.5)*0.12);
+ctx.beginPath(); ctx.moveTo(bx,h*0.995);
+ctx.quadraticCurveTo(bx+sway*0.35,h*0.995-bh*0.55,bx+sway,h*0.995-bh);
+ctx.stroke();
+ctx.fillStyle = cols[(i+1)%cols.length];
+ell(bx+sway*0.72,h*0.995-bh*0.78,7*u,3.6*u,-0.7); ctx.fill();
+ell(bx+sway*0.45,h*0.995-bh*0.5,6*u,3.2*u,0.7); ctx.fill();
+if (glowCol){
+ctx.save(); ctx.shadowColor = glowCol; ctx.shadowBlur = 12*u;
+ctx.fillStyle = glowCol; ell(bx+sway,h*0.995-bh,3.6*u,3.6*u); ctx.fill(); ctx.restore();
+}
+}
+ctx.restore();
+}
+function decorCoral(fx, flip){
+ctx.save(); ctx.lineCap = "round";
+function branch(x,y,len,ang,wid,depth){
+if (depth<=0 || len<7*u){
+ctx.fillStyle = depth%2 ? "#ffd6e8" : "#ff8fab";
+ell(x,y,5.2*u,5.2*u); ctx.fill();
+ctx.fillStyle = "rgba(255,255,255,.8)"; ell(x-1.6*u,y-1.6*u,1.7*u,1.7*u); ctx.fill();
+return;
+}
+var nx = x+Math.cos(ang)*len, ny = y+Math.sin(ang)*len;
+ctx.strokeStyle = depth>2 ? "#e56b9f" : "#ff8fab";
+ctx.lineWidth = wid;
+ctx.beginPath(); ctx.moveTo(x,y);
+ctx.quadraticCurveTo(x+Math.cos(ang)*len*0.5+Math.sin(t*1.3+fx*30+depth)*3*u,
+y+Math.sin(ang)*len*0.5,nx,ny); ctx.stroke();
+branch(nx,ny,len*0.72,ang-0.42*flip,wid*0.72,depth-1);
+branch(nx,ny,len*0.66,ang+0.3*flip,wid*0.68,depth-1);
+}
+branch(w*fx,h*0.99,h*0.17,-Math.PI/2+0.18*flip,9*u,4);
+branch(w*fx+flip*26*u,h*0.99,h*0.12,-Math.PI/2-0.3*flip,7*u,3);
+ctx.restore();
+}
+/* 泡泡糖水蘊草：粉紫／淡藍半透明圓葉，頂端冒亮晶晶小氣泡 */
+function decorBubblegum(fx, heightFrac){
+ctx.save(); ctx.lineCap = "round";
+var leafCols = ["rgba(255,158,210,.74)","rgba(199,125,255,.66)","rgba(140,210,255,.68)","rgba(255,194,232,.74)"];
+for (var i=0;i<5;i++){
+var bx = w*fx + (i-2)*13*u;
+var bh = h*heightFrac*(0.72+sr(fx*77+i*3)*0.5);
+var sway = Math.sin(t*1.5+fx*22+i*1.4)*11*u;
+ctx.strokeStyle = "rgba(180,140,230,.75)";
+ctx.lineWidth = Math.max(2.2,4.5*u);
+ctx.beginPath(); ctx.moveTo(bx,h*0.995);
+ctx.quadraticCurveTo(bx+sway*0.35,h*0.995-bh*0.55,bx+sway,h*0.995-bh);
+ctx.stroke();
+for (var j=0;j<4;j++){
+var p = 0.3+j*0.23;
+var lx = bx+sway*p*p+(j%2?1:-1)*10*u;
+var ly = h*0.995-bh*p;
+var lr = (15-j*1.6)*u*(0.85+sr(i*9+j)*0.35);
+ctx.fillStyle = leafCols[(i+j)%4];
+ell(lx,ly,lr,lr*0.72,(j%2?1:-1)*0.55); ctx.fill();
+ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = Math.max(1,1.3*u);
+ell(lx,ly,lr,lr*0.72,(j%2?1:-1)*0.55); ctx.stroke();
+ctx.fillStyle = "rgba(255,255,255,.75)";
+ell(lx-lr*0.34,ly-lr*0.3,lr*0.26,lr*0.15,-0.5); ctx.fill();
+}
+/* 頂端小氣泡，緩緩上升像蘇打汽水 */
+var tipX = bx+sway, tipY = h*0.995-bh;
+for (var k=0;k<3;k++){
+var ph = (t*0.32+sr(i*13+k*7)+k/3)%1;
+var bubX = tipX+Math.sin(t*2.4+i*2+k*2.1)*6*u;
+var bubY = tipY-ph*h*0.17;
+var bubR = (2.6+ph*3.4)*u;
+ctx.globalAlpha = (1-ph)*0.95;
+ctx.strokeStyle = "#ffffff"; ctx.lineWidth = Math.max(1,1.4*u);
+ell(bubX,bubY,bubR,bubR); ctx.stroke();
+ctx.fillStyle = "rgba(255,220,245,.85)";
+ell(bubX-bubR*0.34,bubY-bubR*0.36,bubR*0.3,bubR*0.3); ctx.fill();
+ctx.globalAlpha = 1;
+}
+}
+ctx.restore();
+}
+/* 琉璃心葉：薄如蟬翼的心形葉，藍綠寶石光澤 */
+function heartLeaf(x,y,s,rot,color){
+ctx.save(); ctx.translate(x,y); ctx.rotate(rot);
+ctx.fillStyle = color;
+ctx.beginPath();
+ctx.moveTo(0,s*0.46);
+ctx.bezierCurveTo(-s*0.66,s*0.04,-s*0.5,-s*0.56,0,-s*0.2);
+ctx.bezierCurveTo(s*0.5,-s*0.56,s*0.66,s*0.04,0,s*0.46);
+ctx.closePath(); ctx.fill();
+ctx.strokeStyle = "rgba(255,255,255,.7)"; ctx.lineWidth = Math.max(1,1.4*u); ctx.stroke();
+ctx.strokeStyle = "rgba(255,255,255,.55)";
+ctx.beginPath(); ctx.moveTo(0,-s*0.18);
+ctx.quadraticCurveTo(s*0.06,s*0.1,0,s*0.42); ctx.stroke();
+ctx.fillStyle = "rgba(255,255,255,.8)";
+ell(-s*0.26,-s*0.24,s*0.13,s*0.08,-0.6); ctx.fill();
+ctx.restore();
+}
+function decorHeartLeaves(fx, heightFrac, flip){
+ctx.save(); ctx.lineCap = "round";
+var cols = ["rgba(64,224,208,.6)","rgba(72,202,228,.6)","rgba(87,204,153,.56)","rgba(116,192,252,.58)"];
+for (var i=0;i<4;i++){
+var bx = w*fx + (i-1.5)*15*u;
+var bh = h*heightFrac*(0.7+sr(fx*63+i*5)*0.55);
+var sway = Math.sin(t*1.4+fx*26+i*1.6)*10*u;
+ctx.strokeStyle = "rgba(46,180,170,.8)";
+ctx.lineWidth = Math.max(2,4*u);
+ctx.beginPath(); ctx.moveTo(bx,h*0.995);
+ctx.quadraticCurveTo(bx+sway*0.35,h*0.995-bh*0.55,bx+sway,h*0.995-bh);
+ctx.stroke();
+for (var j=0;j<4;j++){
+var p = 0.34+j*0.22;
+var side = (j%2?1:-1)*flip;
+var lx = bx+sway*p*p+side*13*u;
+var ly = h*0.995-bh*p;
+var ls = (30-j*3.4)*u*(0.85+sr(i*7+j*3)*0.3);
+heartLeaf(lx,ly,ls,side*0.38+Math.sin(t*1.6+i+j)*0.07,cols[(i+j)%4]);
+}
+sparkle(bx+sway,h*0.995-bh-8*u,6*u,"#b8f1e4",0.3+0.45*Math.abs(Math.sin(t*2.2+i*1.8)));
+}
+ctx.restore();
+}
+/* 海妖紗：冰藍／銀灰絲綢寬葉，隨水流漂浮如人魚裙擺 */
+function decorSirenVeil(fx, flip){
+ctx.save();
+for (var i=0;i<4;i++){
+var bx = w*fx + (i-1.5)*17*u;
+var bh = h*(0.5+sr(fx*51+i*4)*0.26);
+var rw = (34-i*3)*u;
+var drift = flip*(16+i*9)*u+Math.sin(t*0.85+fx*30+i*1.5)*15*u;
+var topX = bx+drift, baseY = h*0.995, topY = baseY-bh;
+var vg = ctx.createLinearGradient(0,topY,0,baseY);
+if (i%2){
+vg.addColorStop(0,"rgba(205,218,235,.52)");
+vg.addColorStop(0.6,"rgba(168,198,228,.34)");
+vg.addColorStop(1,"rgba(150,175,205,.16)");
+} else {
+vg.addColorStop(0,"rgba(168,226,255,.55)");
+vg.addColorStop(0.6,"rgba(140,205,245,.36)");
+vg.addColorStop(1,"rgba(120,185,230,.16)");
+}
+ctx.fillStyle = vg;
+ctx.beginPath();
+ctx.moveTo(bx-rw/2,baseY);
+ctx.quadraticCurveTo(bx-rw/2+drift*0.3+Math.sin(t*1.1+i*2)*8*u,baseY-bh*0.55,topX-rw*0.34,topY);
+ctx.quadraticCurveTo(topX,topY-13*u,topX+rw*0.34,topY);
+ctx.quadraticCurveTo(bx+rw/2+drift*0.45+Math.sin(t*1.1+i*2+1.4)*8*u,baseY-bh*0.5,bx+rw/2,baseY);
+ctx.closePath(); ctx.fill();
+ctx.strokeStyle = "rgba(225,245,255,.5)"; ctx.lineWidth = Math.max(1,1.4*u); ctx.stroke();
+/* 絲綢摺痕 */
+ctx.strokeStyle = "rgba(255,255,255,.34)";
+ctx.beginPath(); ctx.moveTo(bx,baseY);
+ctx.quadraticCurveTo(bx+drift*0.4,baseY-bh*0.55,topX,topY+4*u); ctx.stroke();
+}
+ctx.restore();
+}
+/* 貝殼：星海螺／琉璃扇貝／玫瑰露貝／松果小螺／楓糖扇貝／月霜蜆 */
+function decorShells(kind){
+/* 嬌小的玫瑰露貝／松果小螺散落五顆，其餘三顆大貝殼 */
+var spots = (kind==="rose" || kind==="pine")
+? [[0.27,1,1],[0.73,1,-1],[0.5,0.78,1],[0.39,0.58,-1],[0.62,0.58,1]]
+: [[0.31,1,1],[0.69,1,-1],[0.5,0.6,1]];
+spots.forEach(function(sp2,si){
+var cx = w*sp2[0], sc = sp2[1], flip = sp2[2];
+if (kind==="conch"){
+var s = 36*u*sc;
+ctx.save(); ctx.translate(cx,h*0.952); ctx.scale(flip,1); ctx.rotate(-0.16);
+ctx.fillStyle = "rgba(10,10,50,.28)"; ell(0,s*0.72,s*1.05,s*0.24); ctx.fill();
+/* 尖端螺塔 */
+var tg = ctx.createLinearGradient(0,-s,0,s);
+tg.addColorStop(0,"#3a3fa8"); tg.addColorStop(1,"#14164d");
+ctx.fillStyle = tg;
+ctx.beginPath();
+ctx.moveTo(s*0.1,-s*0.72); ctx.quadraticCurveTo(s*1.05,-s*0.62,s*1.38,-s*0.08);
+ctx.quadraticCurveTo(s*1.0,s*0.3,s*0.25,s*0.62); ctx.closePath(); ctx.fill();
+/* 主螺體 */
+var bg3 = ctx.createRadialGradient(-s*0.35,-s*0.4,s*0.15,0,0,s*1.25);
+bg3.addColorStop(0,"#565bd8"); bg3.addColorStop(0.55,"#2b2d8f"); bg3.addColorStop(1,"#10123f");
+ctx.fillStyle = bg3; ell(-s*0.12,0,s*0.92,s*0.8); ctx.fill();
+ctx.strokeStyle = "rgba(170,195,255,.65)"; ctx.lineWidth = Math.max(1,1.5*u);
+ell(-s*0.12,0,s*0.92,s*0.8); ctx.stroke();
+/* 螺旋紋理 */
+[0.72,0.52,0.34,0.18].forEach(function(f){
+ctx.strokeStyle = "rgba(175,200,255,.6)";
+ctx.beginPath(); ctx.ellipse(-s*0.3,-s*0.14,s*f,s*f*0.86,0,Math.PI*0.15,Math.PI*1.85); ctx.stroke();
+});
+/* 螺旋上的銀白星點 */
+for (var di=0;di<26;di++){
+var ang = di*0.62, rad = s*(0.82-di*0.026);
+var dx = -s*0.3+Math.cos(ang)*rad, dy = -s*0.14+Math.sin(ang)*rad*0.86;
+ctx.globalAlpha = 0.45+0.55*Math.abs(Math.sin(t*2.3+di*1.35+si*2));
+ctx.fillStyle = di%4===0 ? "#ffe9a8" : "#ffffff";
+ell(dx,dy,(di%4===0?2.5:1.8)*u*sc,(di%4===0?2.5:1.8)*u*sc); ctx.fill();
+}
+ctx.globalAlpha = 1;
+/* 螺口 */
+ctx.fillStyle = "rgba(195,215,255,.9)";
+ell(s*0.42,s*0.44,s*0.44,s*0.2,0.5); ctx.fill();
+ctx.fillStyle = "rgba(38,42,110,.85)";
+ell(s*0.42,s*0.44,s*0.3,s*0.12,0.5); ctx.fill();
+ctx.fillStyle = "rgba(255,255,255,.75)";
+ell(-s*0.55,-s*0.48,s*0.3,s*0.13,-0.55); ctx.fill();
+ctx.restore();
+sparkle(cx-14*u,h*0.9,6.5*u,"#ffffff",0.35+0.45*Math.abs(Math.sin(t*2.5+si*1.9)));
+} else if (kind==="scallop") {
+var R = 42*u*sc;
+ctx.save(); ctx.translate(cx,h*0.99); ctx.rotate(flip*0.1+Math.sin(t*1.2+si*2)*0.02);
+ctx.fillStyle = "rgba(60,50,140,.25)"; ell(0,2*u,R*0.95,R*0.2); ctx.fill();
+/* 扇面 */
+var fg = ctx.createLinearGradient(0,-R,0,0);
+fg.addColorStop(0,"rgba(165,195,255,.62)");
+fg.addColorStop(0.55,"rgba(150,150,250,.5)");
+fg.addColorStop(1,"rgba(199,125,255,.55)");
+ctx.fillStyle = fg;
+ctx.beginPath(); ctx.moveTo(0,0);
+ctx.arc(0,0,R,-Math.PI*0.92,-Math.PI*0.08); ctx.closePath(); ctx.fill();
+ctx.strokeStyle = "rgba(255,255,255,.8)"; ctx.lineWidth = Math.max(1.1,1.6*u); ctx.stroke();
+/* 扇緣波浪 */
+for (var bi=0;bi<=8;bi++){
+var ba = -Math.PI*0.92+bi*(Math.PI*0.84/8);
+ctx.fillStyle = bi%2 ? "rgba(190,170,255,.65)" : "rgba(165,205,255,.65)";
+ell(Math.cos(ba)*R,Math.sin(ba)*R,R*0.115,R*0.115); ctx.fill();
+ctx.strokeStyle = "rgba(255,255,255,.65)"; ctx.lineWidth = Math.max(1,1.2*u);
+ell(Math.cos(ba)*R,Math.sin(ba)*R,R*0.115,R*0.115); ctx.stroke();
+}
+/* 放射狀紋路 */
+for (var ri2=0;ri2<=8;ri2++){
+var ra = -Math.PI*0.9+ri2*(Math.PI*0.8/8);
+ctx.strokeStyle = ri2%2 ? "rgba(140,120,255,.65)" : "rgba(255,255,255,.8)";
+ctx.lineWidth = Math.max(1.1,1.7*u);
+ctx.beginPath(); ctx.moveTo(0,-2*u);
+ctx.lineTo(Math.cos(ra)*R*0.97,Math.sin(ra)*R*0.97); ctx.stroke();
+}
+/* 同心弧紋 */
+[0.68,0.44].forEach(function(f){
+ctx.strokeStyle = "rgba(255,255,255,.42)"; ctx.lineWidth = Math.max(1,1.3*u);
+ctx.beginPath(); ctx.arc(0,0,R*f,-Math.PI*0.9,-Math.PI*0.1); ctx.stroke();
+});
+/* 鉸合部小耳 */
+ctx.fillStyle = "rgba(170,160,255,.8)";
+ell(-R*0.3,-R*0.06,R*0.18,R*0.1,-0.4); ctx.fill();
+ell(R*0.3,-R*0.06,R*0.18,R*0.1,0.4); ctx.fill();
+ctx.fillStyle = "rgba(255,255,255,.85)";
+ell(-R*0.34,-R*0.66,R*0.2,R*0.09,-0.7); ctx.fill();
+ctx.restore();
+sparkle(cx+12*u,h*0.895,6*u,"#e7c6ff",0.35+0.45*Math.abs(Math.sin(t*2.7+si*2.2)));
+} else if (kind==="rose"){
+/* 玫瑰露貝：嬌小圓潤粉紫貝，珍珠光暈＋頂端一滴清晨露珠 */
+var rs = 27*u*sc;
+ctx.save(); ctx.translate(cx,h*0.962); ctx.rotate(flip*0.12);
+ctx.fillStyle = "rgba(90,40,90,.24)"; ell(0,rs*0.74,rs*1.02,rs*0.22); ctx.fill();
+var rg = ctx.createRadialGradient(-rs*0.34,-rs*0.42,rs*0.12,0,0,rs*1.3);
+rg.addColorStop(0,"#fff0f7"); rg.addColorStop(0.42,"#f9b8d4");
+rg.addColorStop(0.78,"#e58ac0"); rg.addColorStop(1,"#a86bc4");
+ctx.fillStyle = rg; ell(0,0,rs,rs*0.82); ctx.fill();
+ctx.strokeStyle = "rgba(255,240,250,.85)"; ctx.lineWidth = Math.max(1,1.5*u);
+ell(0,0,rs,rs*0.82); ctx.stroke();
+/* 生長紋：同心弧 */
+[0.76,0.54,0.34].forEach(function(f){
+ctx.strokeStyle = "rgba(190,105,175,.5)"; ctx.lineWidth = Math.max(1,1.3*u);
+ctx.beginPath(); ctx.ellipse(0,rs*0.1,rs*f,rs*0.82*f,0,Math.PI*1.05,Math.PI*1.95); ctx.stroke();
+});
+/* 水潤珍珠光暈，隨水波微微流轉 */
+var halo = ctx.createRadialGradient(-rs*0.3,-rs*0.38,2,-rs*0.3,-rs*0.38,rs*1.05);
+halo.addColorStop(0,"rgba(255,255,255,"+(0.5+0.22*Math.sin(t*2.1+si*1.8))+")");
+halo.addColorStop(0.55,"rgba(255,214,240,.28)"); halo.addColorStop(1,"rgba(199,160,255,0)");
+ctx.fillStyle = halo; ell(0,0,rs,rs*0.82); ctx.fill();
+ctx.fillStyle = "rgba(255,255,255,.9)";
+ell(-rs*0.42,-rs*0.46,rs*0.3,rs*0.14,-0.5); ctx.fill();
+/* 頂端露珠 */
+var dx2 = rs*0.34, dy2 = -rs*0.78, dr = rs*0.2;
+ctx.fillStyle = "rgba(205,240,255,.82)";
+ctx.beginPath();
+ctx.moveTo(dx2,dy2-dr*1.5);
+ctx.quadraticCurveTo(dx2+dr,dy2-dr*0.2,dx2+dr*0.82,dy2+dr*0.55);
+ctx.quadraticCurveTo(dx2,dy2+dr*1.05,dx2-dr*0.82,dy2+dr*0.55);
+ctx.quadraticCurveTo(dx2-dr,dy2-dr*0.2,dx2,dy2-dr*1.5);
+ctx.closePath(); ctx.fill();
+ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = Math.max(1,1.2*u); ctx.stroke();
+ctx.fillStyle = "rgba(255,255,255,.95)";
+ell(dx2-dr*0.32,dy2-dr*0.1,dr*0.3,dr*0.42,-0.3); ctx.fill();
+/* 旁邊一顆小珍珠 */
+var pg = ctx.createRadialGradient(rs*0.78,rs*0.52,1,rs*0.86,rs*0.62,rs*0.3);
+pg.addColorStop(0,"#ffffff"); pg.addColorStop(1,"#e8b7d9");
+ctx.fillStyle = pg; ell(rs*0.86,rs*0.62,rs*0.24,rs*0.24); ctx.fill();
+ctx.restore();
+sparkle(cx-10*u,h*0.905,6*u,"#ffd6ec",0.35+0.45*Math.abs(Math.sin(t*2.6+si*2.1)));
+} else if (kind==="pine"){
+/* 松果小螺：淺茶木紋螺旋殼，一層層鱗片像迷你秋日松果 */
+var ps = 25*u*sc;
+ctx.save(); ctx.translate(cx,h*0.988); ctx.rotate(flip*0.16);
+ctx.fillStyle = "rgba(70,45,20,.26)"; ell(0,2*u,ps*1.02,ps*0.2); ctx.fill();
+var teaCols = ["#d9b083","#c89b6a","#b07f4e","#96683c"];
+for (var row=0;row<6;row++){
+var ry = -row*ps*0.3;
+var rw2 = ps*(1-row*0.125);
+var n = 5-Math.floor(row/2);
+for (var ci2=0;ci2<n;ci2++){
+var px = n===1 ? 0 : -rw2+(2*rw2)*(ci2/(n-1));
+var pr = ps*0.34*(1-row*0.07);
+var pgr = ctx.createRadialGradient(px-pr*0.3,ry-pr*0.5,1,px,ry,pr*1.25);
+pgr.addColorStop(0,teaCols[(row+ci2)%2]);
+pgr.addColorStop(1,teaCols[2+((row+ci2)%2)]);
+ctx.fillStyle = pgr;
+ell(px,ry-pr*0.42,pr,pr*0.92); ctx.fill();
+ctx.strokeStyle = "rgba(95,62,32,.75)"; ctx.lineWidth = Math.max(1,1.3*u);
+ell(px,ry-pr*0.42,pr,pr*0.92); ctx.stroke();
+/* 木質紋理弧 */
+ctx.strokeStyle = "rgba(122,82,44,.55)"; ctx.lineWidth = Math.max(1,1.1*u);
+ctx.beginPath(); ctx.ellipse(px,ry-pr*0.42,pr*0.58,pr*0.52,0,Math.PI*0.15,Math.PI*0.85); ctx.stroke();
+}
+}
+/* 殼口 */
+ctx.fillStyle = "#6f4a2f"; ell(0,-ps*0.08,ps*0.52,ps*0.2); ctx.fill();
+ctx.fillStyle = "#8a5f3c"; ell(0,-ps*0.13,ps*0.4,ps*0.14); ctx.fill();
+/* 尖端小捲 */
+ctx.strokeStyle = "#a97c50"; ctx.lineWidth = Math.max(1.4,2.2*u); ctx.lineCap = "round";
+ctx.beginPath(); ctx.arc(flip*ps*0.14,-ps*1.78,ps*0.2,Math.PI*0.2,Math.PI*1.9); ctx.stroke();
+ctx.fillStyle = "rgba(255,240,214,.65)";
+ell(-ps*0.42,-ps*1.05,ps*0.26,ps*0.12,-0.55); ctx.fill();
+ctx.restore();
+sparkle(cx+11*u,h*0.915,5*u,"#ffe2b8",0.3+0.4*Math.abs(Math.sin(t*2.3+si*1.7)));
+} else if (kind==="maple"){
+/* 楓糖扇貝：焦糖橘漸層至楓葉紅，放射紋如飄落水底的秋楓 */
+var MR = 42*u*sc;
+ctx.save(); ctx.translate(cx,h*0.99); ctx.rotate(flip*0.1+Math.sin(t*1.2+si*2)*0.02);
+/* 溫暖光暈 */
+var glow = ctx.createRadialGradient(0,-MR*0.5,2,0,-MR*0.5,MR*1.5);
+glow.addColorStop(0,"rgba(255,176,102,"+(0.32+0.12*Math.sin(t*1.9+si*1.6))+")");
+glow.addColorStop(1,"rgba(255,140,66,0)");
+ctx.fillStyle = glow; ell(0,-MR*0.5,MR*1.5,MR*1.5); ctx.fill();
+ctx.fillStyle = "rgba(90,35,15,.26)"; ell(0,2*u,MR*0.95,MR*0.2); ctx.fill();
+var mg = ctx.createLinearGradient(0,0,0,-MR);
+mg.addColorStop(0,"#f6b26b"); mg.addColorStop(0.45,"#ee7b3f");
+mg.addColorStop(0.8,"#d94f30"); mg.addColorStop(1,"#b23a2e");
+ctx.fillStyle = mg;
+ctx.beginPath(); ctx.moveTo(0,0);
+ctx.arc(0,0,MR,-Math.PI*0.92,-Math.PI*0.08); ctx.closePath(); ctx.fill();
+ctx.strokeStyle = "rgba(255,226,184,.9)"; ctx.lineWidth = Math.max(1.1,1.6*u); ctx.stroke();
+/* 扇緣波浪 */
+for (var mbi=0;mbi<=8;mbi++){
+var mba = -Math.PI*0.92+mbi*(Math.PI*0.84/8);
+ctx.fillStyle = mbi%2 ? "#c1442e" : "#e86a3a";
+ell(Math.cos(mba)*MR,Math.sin(mba)*MR,MR*0.115,MR*0.115); ctx.fill();
+ctx.strokeStyle = "rgba(255,226,184,.7)"; ctx.lineWidth = Math.max(1,1.2*u);
+ell(Math.cos(mba)*MR,Math.sin(mba)*MR,MR*0.115,MR*0.115); ctx.stroke();
+}
+/* 放射狀紋理 */
+for (var mri=0;mri<=8;mri++){
+var mra = -Math.PI*0.9+mri*(Math.PI*0.8/8);
+ctx.strokeStyle = mri%2 ? "rgba(146,52,32,.65)" : "rgba(255,214,150,.85)";
+ctx.lineWidth = Math.max(1.1,1.7*u);
+ctx.beginPath(); ctx.moveTo(0,-2*u);
+ctx.lineTo(Math.cos(mra)*MR*0.97,Math.sin(mra)*MR*0.97); ctx.stroke();
+}
+/* 同心弧紋 */
+[0.68,0.44].forEach(function(f){
+ctx.strokeStyle = "rgba(255,226,184,.45)"; ctx.lineWidth = Math.max(1,1.3*u);
+ctx.beginPath(); ctx.arc(0,0,MR*f,-Math.PI*0.9,-Math.PI*0.1); ctx.stroke();
+});
+/* 扇心一小片金色楓葉 */
+ctx.save(); ctx.translate(0,-MR*0.56); ctx.rotate(flip*0.14);
+ctx.fillStyle = "rgba(255,209,102,.9)";
+ctx.beginPath();
+for (var li=0;li<10;li++){
+var la = -Math.PI/2+li*Math.PI/5;
+var lr2 = (li%2 ? MR*0.07 : MR*0.17);
+var lx2 = Math.cos(la)*lr2, ly2 = Math.sin(la)*lr2;
+if (li===0) ctx.moveTo(lx2,ly2); else ctx.lineTo(lx2,ly2);
+}
+ctx.closePath(); ctx.fill();
+ctx.strokeStyle = "rgba(146,52,32,.7)"; ctx.lineWidth = Math.max(1,1.3*u); ctx.lineCap = "round";
+ctx.beginPath(); ctx.moveTo(0,MR*0.1); ctx.lineTo(0,MR*0.2); ctx.stroke();
+ctx.restore();
+/* 鉸合部小耳 */
+ctx.fillStyle = "#e88a4a";
+ell(-MR*0.3,-MR*0.06,MR*0.18,MR*0.1,-0.4); ctx.fill();
+ell(MR*0.3,-MR*0.06,MR*0.18,MR*0.1,0.4); ctx.fill();
+ctx.fillStyle = "rgba(255,240,214,.85)";
+ell(-MR*0.34,-MR*0.66,MR*0.2,MR*0.09,-0.7); ctx.fill();
+ctx.restore();
+sparkle(cx+13*u,h*0.89,6*u,"#ffd166",0.35+0.45*Math.abs(Math.sin(t*2.5+si*2)));
+} else if (kind==="frost"){
+/* 月霜蜆：乳白殼面覆珍珠銀輝，清冷如雪地月光 */
+var fs = 34*u*sc;
+ctx.save(); ctx.translate(cx,h*0.968); ctx.rotate(flip*0.06);
+/* 清冷月光暈 */
+var mglow = ctx.createRadialGradient(0,-fs*0.3,2,0,-fs*0.3,fs*1.7);
+mglow.addColorStop(0,"rgba(214,232,255,"+(0.34+0.12*Math.sin(t*1.7+si*1.9))+")");
+mglow.addColorStop(1,"rgba(180,205,240,0)");
+ctx.fillStyle = mglow; ell(0,-fs*0.3,fs*1.7,fs*1.25); ctx.fill();
+ctx.fillStyle = "rgba(50,70,110,.24)"; ell(0,fs*0.66,fs*1.08,fs*0.2); ctx.fill();
+var fg2 = ctx.createRadialGradient(-fs*0.36,-fs*0.44,fs*0.12,0,0,fs*1.35);
+fg2.addColorStop(0,"#ffffff"); fg2.addColorStop(0.45,"#f2f5fa");
+fg2.addColorStop(0.8,"#d7e1ee"); fg2.addColorStop(1,"#a9bcd4");
+ctx.fillStyle = fg2; ell(0,0,fs*1.08,fs*0.74); ctx.fill();
+ctx.strokeStyle = "rgba(255,255,255,.92)"; ctx.lineWidth = Math.max(1.1,1.6*u);
+ell(0,0,fs*1.08,fs*0.74); ctx.stroke();
+/* 珍珠虹彩弧：銀藍與淡粉交替 */
+[0.82,0.64,0.46].forEach(function(f,fi){
+ctx.globalAlpha = 0.4+0.3*Math.abs(Math.sin(t*1.8+si*1.6+fi*0.9));
+ctx.strokeStyle = fi%2 ? "#f3c6e3" : "#a8d8f0";
+ctx.lineWidth = Math.max(1.3,2.2*u);
+ctx.beginPath();
+ctx.ellipse(0,fs*0.08,fs*1.08*f,fs*0.74*f,0,Math.PI*1.06,Math.PI*1.94);
+ctx.stroke();
+});
+ctx.globalAlpha = 1;
+/* 殼縫 */
+ctx.strokeStyle = "rgba(140,165,195,.75)"; ctx.lineWidth = Math.max(1,1.5*u); ctx.lineCap = "round";
+ctx.beginPath();
+ctx.moveTo(-fs*0.98,fs*0.14);
+ctx.quadraticCurveTo(0,fs*0.44,fs*0.98,fs*0.14);
+ctx.stroke();
+/* 銀輝光帶 */
+ctx.save();
+ctx.beginPath(); ctx.ellipse(0,0,fs*1.08,fs*0.74,0,0,Math.PI*2); ctx.clip();
+var band = ctx.createLinearGradient(-fs,-fs*0.6,fs,fs*0.6);
+band.addColorStop(0,"rgba(255,255,255,0)");
+band.addColorStop(0.5,"rgba(255,255,255,"+(0.34+0.16*Math.sin(t*2+si*2.2))+")");
+band.addColorStop(1,"rgba(255,255,255,0)");
+ctx.fillStyle = band; ctx.fillRect(-fs*1.1,-fs*0.8,fs*2.2,fs*1.6);
+ctx.restore();
+ctx.fillStyle = "rgba(255,255,255,.95)";
+ell(-fs*0.46,-fs*0.42,fs*0.34,fs*0.15,-0.45); ctx.fill();
+/* 前方一顆銀白珍珠 */
+var spg = ctx.createRadialGradient(fs*0.62,fs*0.5,1,fs*0.72,fs*0.62,fs*0.34);
+spg.addColorStop(0,"#ffffff"); spg.addColorStop(0.6,"#e6edf7"); spg.addColorStop(1,"#b3c3da");
+ctx.fillStyle = spg; ell(fs*0.72,fs*0.62,fs*0.26,fs*0.26); ctx.fill();
+ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.lineWidth = Math.max(1,1.2*u);
+ell(fs*0.72,fs*0.62,fs*0.26,fs*0.26); ctx.stroke();
+ctx.restore();
+sparkle(cx-16*u,h*0.895,7*u,"#eaf4ff",0.4+0.5*Math.abs(Math.sin(t*2.4+si*1.8)));
+sparkle(cx+18*u,h*0.925,5.5*u,"#ffffff",0.4+0.5*Math.abs(Math.sin(t*2.9+si)));
+}
+});
+}
+function decorStones(kind){
+var spots = [[0.13,1],[0.87,1],[0.24,0.62],[0.76,0.62]];
+spots.forEach(function(sp2,si){
+var cx = w*sp2[0], sc = sp2[1];
+if (kind==="crystal"){
+ctx.save();
+[[-24,44,-0.22],[0,64,0.05],[24,40,0.26],[-9,30,-0.4]].forEach(function(cr,ci){
+var bx = cx+cr[0]*u*sc, bh = cr[1]*u*sc, bw2 = 13*u*sc;
+ctx.save(); ctx.translate(bx,h*0.985); ctx.rotate(cr[2]);
+var cg = ctx.createLinearGradient(0,-bh,0,0);
+cg.addColorStop(0, ci%2 ? "#e0aaff" : "#c77dff");
+cg.addColorStop(1, "#5a189a");
+ctx.fillStyle = cg;
+ctx.beginPath();
+ctx.moveTo(-bw2,0); ctx.lineTo(-bw2*0.55,-bh*0.72); ctx.lineTo(0,-bh);
+ctx.lineTo(bw2*0.55,-bh*0.72); ctx.lineTo(bw2,0); ctx.closePath(); ctx.fill();
+ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = Math.max(1,1.4*u);
+ctx.beginPath(); ctx.moveTo(0,-bh); ctx.lineTo(0,0); ctx.stroke();
+ctx.restore();
+});
+sparkle(cx,h*0.9,8*u,"#e7c6ff",0.45+0.45*Math.abs(Math.sin(t*2.3+si*1.7)));
+ctx.restore();
+} else if (kind==="dew" || kind==="abyss"){
+ctx.save();
+[[0,0,33],[30,7,23],[-30,8,20]].forEach(function(o,oi){
+var x = cx+o[0]*u*sc, y = h*0.97+o[1]*u*sc, r = o[2]*u*sc;
+if (kind==="dew"){
+/* 朝露卵石：晶瑩剔透的晨露，映出七彩微光 */
+ctx.fillStyle = "rgba(160,230,255,.3)";
+ell(x,y+r*0.5,r*1.05,r*0.3); ctx.fill();
+var dg = ctx.createRadialGradient(x-r*0.38,y-r*0.42,r*0.12,x,y,r*1.25);
+dg.addColorStop(0,"rgba(255,255,255,.92)");
+dg.addColorStop(0.45,"rgba(205,240,255,.62)");
+dg.addColorStop(1,"rgba(140,200,240,.42)");
+ctx.fillStyle = dg; ell(x,y,r,r*0.64); ctx.fill();
+ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.lineWidth = Math.max(1,1.5*u);
+ell(x,y,r,r*0.64); ctx.stroke();
+ctx.fillStyle = "rgba(255,255,255,.9)";
+ell(x-r*0.4,y-r*0.36,r*0.3,r*0.14,-0.45); ctx.fill();
+/* 七彩微光弧，隨水波晃動流轉 */
+var rainbow = ["#ff8fab","#ffb26b","#ffe29a","#8be9e2","#74c0fc","#c77dff"];
+for (var qi=0;qi<3;qi++){
+ctx.globalAlpha = 0.32+0.3*Math.abs(Math.sin(t*1.9+si*1.7+oi+qi*0.9));
+ctx.strokeStyle = rainbow[(qi+oi+Math.floor(t*1.4))%6];
+ctx.lineWidth = Math.max(1.4,2.4*u);
+ctx.beginPath();
+ctx.ellipse(x,y,r*(0.78-qi*0.17),r*0.64*(0.78-qi*0.17),0,Math.PI*1.08,Math.PI*1.72);
+ctx.stroke();
+}
+ctx.globalAlpha = 1;
+} else {
+/* 深淵星核：墨藍石心透出螢光藍星點 */
+var ag = ctx.createRadialGradient(x-r*0.3,y-r*0.36,r*0.12,x,y,r*1.3);
+ag.addColorStop(0,"#2c3e8f"); ag.addColorStop(0.55,"#141c4d"); ag.addColorStop(1,"#050914");
+ctx.fillStyle = ag; ell(x,y,r,r*0.64); ctx.fill();
+ctx.strokeStyle = "rgba(110,160,255,.55)"; ctx.lineWidth = Math.max(1,1.4*u);
+ell(x,y,r,r*0.64); ctx.stroke();
+ctx.fillStyle = "rgba(160,200,255,.35)";
+ell(x-r*0.36,y-r*0.34,r*0.32,r*0.14,-0.45); ctx.fill();
+ctx.save(); ctx.shadowColor = "#57f7ff"; ctx.shadowBlur = 9*u;
+for (var gi=0;gi<11;gi++){
+var gx2 = x+(sr(si*31+oi*13+gi*3)-0.5)*r*1.55;
+var gy2 = y+(sr(si*17+oi*7+gi*5)-0.5)*r*0.85;
+ctx.globalAlpha = 0.35+0.65*Math.abs(Math.sin(t*2.1+gi*1.45+si+oi));
+ctx.fillStyle = gi%4===0 ? "#b8fbff" : "#57f7ff";
+var gr = (gi%4===0?2.6:1.9)*u*sc;
+ell(gx2,gy2,gr,gr); ctx.fill();
+}
+ctx.restore(); ctx.globalAlpha = 1;
+}
+});
+if (kind==="dew"){
+sparkle(cx-18*u,h*0.905,7*u,"#ffffff",0.4+0.5*Math.abs(Math.sin(t*2.6+si*2)));
+sparkle(cx+22*u,h*0.93,5.5*u,"#ffd6ff",0.4+0.5*Math.abs(Math.sin(t*2.2+si)));
+} else {
+sparkle(cx,h*0.9,7.5*u,"#8be9ff",0.4+0.5*Math.abs(Math.sin(t*2.4+si*1.8)));
+}
+ctx.restore();
+} else {
+ctx.save();
+[[0,0,34],[30,6,24],[-30,7,21]].forEach(function(o,oi){
+var x = cx+o[0]*u*sc, y = h*0.972+o[1]*u*sc, r = o[2]*u*sc;
+ctx.fillStyle = kind==="white" ? (oi%2?"#f4f1ea":"#ffffff") : (oi%2?"#7d8b84":"#93a29a");
+ell(x,y,r,r*0.62); ctx.fill();
+ctx.fillStyle = "rgba(255,255,255,.5)";
+ell(x-r*0.32,y-r*0.3,r*0.4,r*0.18,-0.4); ctx.fill();
+if (kind==="moss"){
+ctx.fillStyle = oi%2 ? "#57a773" : "#2e9e6b";
+ell(x-r*0.18,y-r*0.42,r*0.52,r*0.24,-0.25); ctx.fill();
+ell(x+r*0.34,y-r*0.28,r*0.34,r*0.17,0.3); ctx.fill();
+}
+});
+if (kind==="white"){
+sparkle(cx-16*u,h*0.915,7*u,"#ffffff",0.4+0.5*Math.abs(Math.sin(t*2.6+si*2)));
+sparkle(cx+20*u,h*0.94,5.5*u,"#ffe29a",0.4+0.5*Math.abs(Math.sin(t*2.1+si)));
+}
+ctx.restore();
+}
+});
+}
+function miniLantern(x,y,sz,color){
+ctx.save();
+var lg = ctx.createRadialGradient(x,y,2,x,y,sz*2.7);
+lg.addColorStop(0,"rgba(255,196,96,.5)"); lg.addColorStop(1,"rgba(255,196,96,0)");
+ctx.fillStyle = lg; ell(x,y,sz*2.7,sz*2.7); ctx.fill();
+ctx.fillStyle = color; ell(x,y,sz*0.9,sz*1.08); ctx.fill();
+ctx.strokeStyle = "rgba(120,40,20,.45)"; ctx.lineWidth = Math.max(1,1.3*u);
+[-0.55,0,0.55].forEach(function(f){
+ctx.beginPath(); ctx.ellipse(x,y,sz*0.9*Math.sqrt(Math.max(0.1,1-f*f*0.7)),sz*1.08,0,0,Math.PI*2); ctx.stroke();
+});
+ctx.fillStyle = "#ffd166";
+ctx.fillRect(x-sz*0.32,y-sz*1.24,sz*0.64,sz*0.18);
+ctx.fillRect(x-sz*0.32,y+sz*1.06,sz*0.64,sz*0.18);
+ctx.strokeStyle = "#e4572e"; ctx.lineWidth = Math.max(1.3,2*u); ctx.lineCap = "round";
+ctx.beginPath(); ctx.moveTo(x,y+sz*1.24); ctx.lineTo(x+Math.sin(t*2+x)*2*u,y+sz*1.72); ctx.stroke();
+ctx.restore();
+}
+function goldfishLantern(x,y,sz,flip,color){
+ctx.save(); ctx.translate(x,y); ctx.scale(flip,1);
+var lg = ctx.createRadialGradient(0,0,2,0,0,sz*2.5);
+lg.addColorStop(0,"rgba(255,205,110,.55)"); lg.addColorStop(1,"rgba(255,205,110,0)");
+ctx.fillStyle = lg; ell(0,0,sz*2.5,sz*2.5); ctx.fill();
+ctx.strokeStyle = "rgba(90,50,20,.8)"; ctx.lineWidth = Math.max(1.3,1.8*u);
+ctx.beginPath(); ctx.moveTo(0,-y); ctx.lineTo(0,-sz*0.92); ctx.stroke();
+ctx.fillStyle = color;
+ctx.beginPath();
+ctx.moveTo(-sz*0.72,0); ctx.lineTo(-sz*1.42,-sz*0.72);
+ctx.quadraticCurveTo(-sz*1.15,0,-sz*1.42,sz*0.72); ctx.closePath(); ctx.fill();
+ell(0,0,sz,sz*0.82); ctx.fill();
+ctx.strokeStyle = "rgba(150,60,20,.4)"; ctx.lineWidth = Math.max(1,1.4*u);
+[-0.45,0,0.45].forEach(function(f){
+ctx.beginPath(); ctx.ellipse(f*sz,0,sz*0.3,sz*0.8,0,0,Math.PI*2); ctx.stroke();
+});
+ctx.fillStyle = "#fff"; ell(sz*0.58,-sz*0.22,sz*0.17,sz*0.17); ctx.fill();
+ctx.fillStyle = "#33241a"; ell(sz*0.62,-sz*0.22,sz*0.09,sz*0.09); ctx.fill();
+ctx.strokeStyle = "#a4161a"; ctx.lineWidth = Math.max(1.4,2*u); ctx.lineCap = "round";
+ctx.beginPath(); ctx.arc(sz*0.88,sz*0.08,sz*0.14,-0.7,0.9); ctx.stroke();
+ctx.fillStyle = "#ffd166"; ctx.fillRect(-sz*0.2,-sz*1.02,sz*0.4,sz*0.18);
+ctx.restore();
+}
+/* 月魄琉璃燈：乳白琉璃滿月，溫潤清冷的銀白微光 */
+function moonLantern(x,y,sz){
+ctx.save();
+var sway = Math.sin(t*1.1)*3*u;
+x += sway;
+var pulse = 0.5+0.5*Math.sin(t*1.6);
+var lg = ctx.createRadialGradient(x,y,2,x,y,sz*3.1);
+lg.addColorStop(0,"rgba(225,238,255,"+(0.5+0.14*pulse)+")");
+lg.addColorStop(0.45,"rgba(190,215,255,.22)");
+lg.addColorStop(1,"rgba(190,215,255,0)");
+ctx.fillStyle = lg; ell(x,y,sz*3.1,sz*3.1); ctx.fill();
+/* 吊繩＋銀珠 */
+ctx.strokeStyle = "rgba(120,130,160,.85)"; ctx.lineWidth = Math.max(1.2,1.6*u);
+ctx.beginPath(); ctx.moveTo(x-sway*1.6,0); ctx.lineTo(x,y-sz*1.04); ctx.stroke();
+ctx.fillStyle = "#dfe9ff";
+ell(x,y-sz*1.1,sz*0.11,sz*0.11); ctx.fill();
+/* 乳白琉璃月身 */
+var mg = ctx.createRadialGradient(x-sz*0.34,y-sz*0.38,sz*0.12,x,y,sz*1.15);
+mg.addColorStop(0,"rgba(255,255,255,.98)");
+mg.addColorStop(0.55,"rgba(240,246,255,.94)");
+mg.addColorStop(0.85,"rgba(205,222,248,.9)");
+mg.addColorStop(1,"rgba(170,195,235,.88)");
+ctx.fillStyle = mg; ell(x,y,sz,sz); ctx.fill();
+ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = Math.max(1.2,1.8*u);
+ell(x,y,sz,sz); ctx.stroke();
+/* 月面淡淡的雲影與環形山 */
+ctx.fillStyle = "rgba(175,198,232,.35)";
+[[-0.32,-0.18,0.2],[0.28,0.3,0.24],[0.42,-0.34,0.13],[-0.05,0.52,0.15],[-0.52,0.34,0.12]].forEach(function(c){
+ell(x+c[0]*sz,y+c[1]*sz,c[2]*sz,c[2]*sz*0.82); ctx.fill();
+});
+ctx.strokeStyle = "rgba(160,185,225,.4)"; ctx.lineWidth = Math.max(1,1.3*u);
+ell(x+sz*0.18,y-sz*0.08,sz*0.16,sz*0.13); ctx.stroke();
+ell(x-sz*0.44,y+sz*0.05,sz*0.11,sz*0.09); ctx.stroke();
+/* 高光 */
+ctx.fillStyle = "rgba(255,255,255,.95)";
+ell(x-sz*0.38,y-sz*0.44,sz*0.2,sz*0.11,-0.6); ctx.fill();
+/* 銀白流蘇 */
+ctx.strokeStyle = "rgba(205,222,255,.9)"; ctx.lineWidth = Math.max(1.2,1.8*u); ctx.lineCap = "round";
+for (var ti=-2;ti<=2;ti++){
+ctx.beginPath();
+ctx.moveTo(x+ti*sz*0.09,y+sz*0.99);
+ctx.quadraticCurveTo(x+ti*sz*0.13+Math.sin(t*2+ti)*2.5*u,y+sz*1.22,
+x+ti*sz*0.16+Math.sin(t*2+ti*1.3)*3.5*u,y+sz*1.42);
+ctx.stroke();
+}
+ctx.fillStyle = "#eaf2ff";
+ell(x,y+sz*1.02,sz*0.13,sz*0.1); ctx.fill();
+/* 繞著明月的星塵 */
+for (var si2=0;si2<7;si2++){
+var sa = si2*0.9+t*0.25;
+sparkle(x+Math.cos(sa)*sz*1.45,y+Math.sin(sa)*sz*1.3,(3.5+sr(si2*3.3)*3.5)*u,
+"#eaf2ff",0.3+0.5*Math.abs(Math.sin(t*2.2+si2*1.7)));
+}
+ctx.restore();
+}
+/* 海螢竹影燈：鏤空竹編格柵，冰藍螢光 */
+function bambooLantern(x,y,sz,flip){
+ctx.save();
+var sway = Math.sin(t*1.3+x*0.01)*2.5*u;
+x += sway;
+var lg = ctx.createRadialGradient(x,y,2,x,y,sz*2.8);
+lg.addColorStop(0,"rgba(120,220,255,.5)");
+lg.addColorStop(0.5,"rgba(90,180,255,.18)");
+lg.addColorStop(1,"rgba(90,180,255,0)");
+ctx.fillStyle = lg; ell(x,y,sz*2.8,sz*2.8); ctx.fill();
+ctx.strokeStyle = "rgba(90,70,40,.85)"; ctx.lineWidth = Math.max(1.2,1.6*u);
+ctx.beginPath(); ctx.moveTo(x-sway*1.6,0); ctx.lineTo(x,y-sz*1.18); ctx.stroke();
+/* 內部冰藍螢光芯 */
+var cg = ctx.createRadialGradient(x,y,2,x,y,sz*1.05);
+cg.addColorStop(0,"rgba(220,250,255,.95)");
+cg.addColorStop(0.55,"rgba(140,225,255,.75)");
+cg.addColorStop(1,"rgba(70,160,240,.35)");
+ctx.fillStyle = cg; ell(x,y,sz*0.82,sz*1.02); ctx.fill();
+/* 流螢光點在燈內聚集閃爍 */
+for (var fi=0;fi<14;fi++){
+var fx2 = x+(sr(fi*7.7+flip)-0.5)*sz*1.25+Math.sin(t*1.8+fi*2.1)*3*u;
+var fy2 = y+(sr(fi*5.1+flip*3)-0.5)*sz*1.6+Math.cos(t*1.5+fi*1.7)*3*u;
+ctx.globalAlpha = 0.35+0.65*Math.abs(Math.sin(t*2.6+fi*1.9));
+ctx.fillStyle = fi%3 ? "#bdf3ff" : "#ffffff";
+ell(fx2,fy2,2.2*u,2.2*u); ctx.fill();
+}
+ctx.globalAlpha = 1;
+/* 竹編直條格柵 */
+ctx.strokeStyle = "rgba(146,110,62,.95)"; ctx.lineCap = "round";
+for (var bi=-3;bi<=3;bi++){
+var f2 = bi/3;
+ctx.lineWidth = Math.max(1.6,2.6*u);
+ctx.beginPath();
+ctx.moveTo(x+f2*sz*0.42,y-sz*1.08);
+ctx.quadraticCurveTo(x+f2*sz*1.22,y,x+f2*sz*0.42,y+sz*1.08);
+ctx.stroke();
+}
+/* 竹編橫環 */
+[-0.72,-0.36,0,0.36,0.72].forEach(function(f3){
+var rw = sz*0.86*Math.sqrt(Math.max(0.12,1-f3*f3*0.72));
+ctx.lineWidth = Math.max(1.3,2*u);
+ctx.strokeStyle = "rgba(122,90,48,.9)";
+ctx.beginPath(); ctx.ellipse(x,y+f3*sz*1.02,rw,sz*0.13,0,0,Math.PI*2); ctx.stroke();
+});
+/* 上下竹節蓋 */
+ctx.fillStyle = "#a87f45";
+ell(x,y-sz*1.12,sz*0.46,sz*0.13); ctx.fill();
+ell(x,y+sz*1.12,sz*0.46,sz*0.13); ctx.fill();
+ctx.fillStyle = "#8a6535";
+ctx.fillRect(x-sz*0.46,y-sz*1.16,sz*0.92,sz*0.07);
+ctx.fillRect(x-sz*0.46,y+sz*1.09,sz*0.92,sz*0.07);
+/* 冰藍流蘇 */
+ctx.strokeStyle = "rgba(150,225,255,.9)"; ctx.lineWidth = Math.max(1.2,1.8*u);
+for (var tj=-2;tj<=2;tj++){
+ctx.beginPath();
+ctx.moveTo(x+tj*sz*0.1,y+sz*1.2);
+ctx.quadraticCurveTo(x+tj*sz*0.14+Math.sin(t*2.2+tj)*2.5*u,y+sz*1.42,
+x+tj*sz*0.17+Math.sin(t*2.2+tj*1.4)*3.5*u,y+sz*1.6);
+ctx.stroke();
+}
+ctx.restore();
+}
+/* 櫻霞紙傘燈：倒掛微縮和傘，粉紫光暈 */
+function sakuraUmbrellaLantern(x,y,sz,flip){
+ctx.save();
+var sway = Math.sin(t*1.2+x*0.01)*2.5*u;
+x += sway;
+ctx.translate(x,y); ctx.rotate(flip*0.07+Math.sin(t*1.2)*0.02);
+var lg = ctx.createRadialGradient(0,sz*0.15,2,0,sz*0.15,sz*2.6);
+lg.addColorStop(0,"rgba(255,183,213,.55)");
+lg.addColorStop(0.5,"rgba(220,160,255,.2)");
+lg.addColorStop(1,"rgba(220,160,255,0)");
+ctx.fillStyle = lg; ell(0,sz*0.15,sz*2.6,sz*2.6); ctx.fill();
+/* 吊繩 */
+ctx.strokeStyle = "rgba(140,90,110,.85)"; ctx.lineWidth = Math.max(1.2,1.6*u);
+ctx.beginPath(); ctx.moveTo(-sway*1.6,-y); ctx.lineTo(0,-sz*0.62); ctx.stroke();
+/* 傘面：薄如蟬翼的淡粉色，邊緣波浪 */
+var ug = ctx.createRadialGradient(0,-sz*0.08,sz*0.1,0,sz*0.05,sz*1.15);
+ug.addColorStop(0,"rgba(255,240,247,.97)");
+ug.addColorStop(0.55,"rgba(255,199,222,.94)");
+ug.addColorStop(1,"rgba(247,143,184,.92)");
+ctx.fillStyle = ug;
+ctx.beginPath();
+ctx.moveTo(-sz,sz*0.16);
+ctx.quadraticCurveTo(-sz*0.55,-sz*0.62,0,-sz*0.66);
+ctx.quadraticCurveTo(sz*0.55,-sz*0.62,sz,sz*0.16);
+for (var wi=0;wi<6;wi++){
+var wx0 = sz-wi*sz/3, wx1 = sz-(wi+1)*sz/3;
+ctx.quadraticCurveTo((wx0+wx1)/2,-sz*0.04,wx1,sz*0.16);
+}
+ctx.closePath(); ctx.fill();
+ctx.strokeStyle = "rgba(214,110,155,.65)"; ctx.lineWidth = Math.max(1.1,1.6*u);
+ctx.stroke();
+/* 傘骨 */
+ctx.strokeStyle = "rgba(200,110,150,.55)"; ctx.lineWidth = Math.max(1,1.4*u);
+for (var ri=-3;ri<=3;ri++){
+ctx.beginPath();
+ctx.moveTo(0,-sz*0.62);
+ctx.quadraticCurveTo(ri*sz*0.19,-sz*0.3,ri*sz/3,sz*0.13);
+ctx.stroke();
+}
+/* 傘面小櫻花 */
+[[-0.52,-0.22,0.13],[0.34,-0.34,0.16],[0.62,0.0,0.11],[-0.18,-0.42,0.1]].forEach(function(fl){
+for (var pi=0;pi<5;pi++){
+var pa = pi*Math.PI*2/5-Math.PI/2;
+ctx.fillStyle = "rgba(255,255,255,.85)";
+ell(fl[0]*sz+Math.cos(pa)*fl[2]*sz*0.62,fl[1]*sz+Math.sin(pa)*fl[2]*sz*0.62,
+fl[2]*sz*0.55,fl[2]*sz*0.55); ctx.fill();
+}
+ctx.fillStyle = "#ffc93c";
+ell(fl[0]*sz,fl[1]*sz,fl[2]*sz*0.3,fl[2]*sz*0.3); ctx.fill();
+});
+/* 傘頂金珠 */
+ctx.fillStyle = "#ffd166";
+ell(0,-sz*0.68,sz*0.09,sz*0.09); ctx.fill();
+/* 傘下燈芯粉紫光 */
+var bg4 = ctx.createRadialGradient(0,sz*0.2,1,0,sz*0.2,sz*0.5);
+bg4.addColorStop(0,"rgba(255,255,255,.95)");
+bg4.addColorStop(0.5,"rgba(255,183,230,.75)");
+bg4.addColorStop(1,"rgba(220,140,255,0)");
+ctx.fillStyle = bg4; ell(0,sz*0.2,sz*0.5,sz*0.5); ctx.fill();
+/* 傘柄與彎鉤 */
+ctx.strokeStyle = "#8a5a3b"; ctx.lineWidth = Math.max(1.8,3*u); ctx.lineCap = "round";
+ctx.beginPath();
+ctx.moveTo(0,sz*0.05); ctx.lineTo(0,sz*0.92);
+ctx.quadraticCurveTo(0,sz*1.18,sz*0.24,sz*1.14);
+ctx.stroke();
+/* 傘緣垂珠 */
+ctx.fillStyle = "rgba(255,214,235,.95)";
+for (var di2=-3;di2<=3;di2++){
+if (!di2) continue;
+ctx.strokeStyle = "rgba(214,110,155,.6)"; ctx.lineWidth = Math.max(1,1.2*u);
+ctx.beginPath(); ctx.moveTo(di2*sz/3,sz*0.16); ctx.lineTo(di2*sz/3,sz*0.3); ctx.stroke();
+ell(di2*sz/3,sz*0.36,sz*0.05,sz*0.05); ctx.fill();
+}
+/* 緩緩飄落的櫻瓣 */
+for (var ppi=0;ppi<5;ppi++){
+var ppx = (sr(ppi*6.7+flip)-0.5)*sz*2.7+Math.sin(t*1.4+ppi*2.2)*8*u;
+var ppy = -sz*0.1+((sr(ppi*3.9)*sz*2.1+t*13*u)%(sz*2.1));
+ctx.save();
+ctx.translate(ppx,ppy); ctx.rotate(t*1.1+ppi*1.7);
+ctx.globalAlpha = 0.75;
+ctx.fillStyle = ppi%2 ? "#ffc8dd" : "#ffafcc";
+ell(0,0,5.5*u,3.4*u); ctx.fill();
+ctx.restore();
+}
+ctx.restore();
+}
+/* 潮音貝殼燈：螺旋海螺與扇貝交織，縫隙透光 */
+function shellLantern(x,y,sz,flip){
+ctx.save();
+var sway = Math.sin(t*1.15+x*0.01)*2.5*u;
+x += sway;
+var pulse = 0.5+0.5*Math.sin(t*1.9+x*0.02);
+var lg = ctx.createRadialGradient(x,y,2,x,y,sz*2.8);
+lg.addColorStop(0,"rgba(255,226,190,"+(0.5+0.12*pulse)+")");
+lg.addColorStop(0.5,"rgba(255,190,200,.2)");
+lg.addColorStop(1,"rgba(255,190,200,0)");
+ctx.fillStyle = lg; ell(x,y,sz*2.8,sz*2.8); ctx.fill();
+/* 珍珠吊繩 */
+for (var bi2=0;bi2<6;bi2++){
+var bf = bi2/5;
+var bx2 = (x-sway*1.6)*(1-bf)+x*bf;
+var by2 = (y-sz*0.95)*bf;
+ctx.fillStyle = bi2%2 ? "#ffe9f2" : "#fff6e8";
+ell(bx2,by2,3.2*u,3.2*u); ctx.fill();
+ctx.strokeStyle = "rgba(190,150,140,.5)"; ctx.lineWidth = Math.max(1,1.1*u);
+ell(bx2,by2,3.2*u,3.2*u); ctx.stroke();
+}
+ctx.translate(x,y); ctx.scale(flip,1); ctx.rotate(Math.sin(t*1.15)*0.03);
+/* 扇貝：半透明粉紫扇面，放射紋縫隙透光 */
+var hx = sz*0.22, hy = sz*0.58, fr = sz*1.08;
+var fg = ctx.createRadialGradient(hx,hy,sz*0.1,hx,hy,fr);
+fg.addColorStop(0,"rgba(255,240,220,.95)");
+fg.addColorStop(0.55,"rgba(255,205,228,.9)");
+fg.addColorStop(1,"rgba(196,165,255,.85)");
+ctx.fillStyle = fg;
+ctx.beginPath();
+ctx.moveTo(hx,hy);
+ctx.arc(hx,hy,fr,Math.PI*1.06,Math.PI*1.94);
+ctx.closePath(); ctx.fill();
+ctx.strokeStyle = "rgba(255,255,255,.75)"; ctx.lineWidth = Math.max(1.1,1.6*u);
+ctx.stroke();
+for (var ri2=0;ri2<=8;ri2++){
+var ra = Math.PI*(1.08+ri2*0.105);
+ctx.strokeStyle = "rgba(255,244,205,"+(0.45+0.35*pulse)+")";
+ctx.lineWidth = Math.max(1.4,2.4*u); ctx.lineCap = "round";
+ctx.beginPath();
+ctx.moveTo(hx+Math.cos(ra)*sz*0.14,hy+Math.sin(ra)*sz*0.14);
+ctx.lineTo(hx+Math.cos(ra)*fr*0.96,hy+Math.sin(ra)*fr*0.96);
+ctx.stroke();
+ctx.strokeStyle = "rgba(190,140,200,.45)";
+ctx.lineWidth = Math.max(1,1.3*u);
+ctx.beginPath();
+ctx.moveTo(hx+Math.cos(ra)*sz*0.14,hy+Math.sin(ra)*sz*0.14);
+ctx.lineTo(hx+Math.cos(ra)*fr*0.96,hy+Math.sin(ra)*fr*0.96);
+ctx.stroke();
+}
+/* 海螺：螺旋螺體與尖端螺塔 */
+var cx2 = -sz*0.3, cy2 = sz*0.3;
+var tg2 = ctx.createLinearGradient(cx2-sz,cy2-sz,cx2+sz*0.6,cy2+sz*0.8);
+tg2.addColorStop(0,"#fff3e0");
+tg2.addColorStop(0.55,"#ffd9c2");
+tg2.addColorStop(1,"#f2a7bb");
+ctx.fillStyle = tg2;
+ctx.beginPath();
+ctx.moveTo(cx2-sz*0.15,cy2-sz*0.55);
+ctx.quadraticCurveTo(cx2-sz*1.05,cy2-sz*0.75,cx2-sz*1.22,cy2-sz*0.05);
+ctx.quadraticCurveTo(cx2-sz*0.85,cy2+sz*0.35,cx2-sz*0.2,cy2+sz*0.55);
+ctx.closePath(); ctx.fill();
+ctx.strokeStyle = "rgba(200,130,130,.55)"; ctx.lineWidth = Math.max(1,1.4*u);
+ctx.stroke();
+var cg2 = ctx.createRadialGradient(cx2-sz*0.25,cy2-sz*0.3,sz*0.1,cx2,cy2,sz*0.95);
+cg2.addColorStop(0,"rgba(255,248,235,.97)");
+cg2.addColorStop(0.6,"rgba(255,220,200,.94)");
+cg2.addColorStop(1,"rgba(240,165,180,.92)");
+ctx.fillStyle = cg2; ell(cx2,cy2,sz*0.72,sz*0.62,-0.35); ctx.fill();
+ctx.strokeStyle = "rgba(255,255,255,.8)"; ctx.lineWidth = Math.max(1.1,1.6*u);
+ell(cx2,cy2,sz*0.72,sz*0.62,-0.35); ctx.stroke();
+/* 螺旋紋理，縫隙透出暖光 */
+[0.55,0.4,0.26,0.14].forEach(function(f4,idx2){
+ctx.strokeStyle = "rgba(255,230,180,"+(0.55+0.35*pulse)+")";
+ctx.lineWidth = Math.max(1.6,2.8*u); ctx.lineCap = "round";
+ctx.beginPath();
+ctx.ellipse(cx2-sz*0.16,cy2-sz*0.1,sz*f4,sz*f4*0.86,-0.35,Math.PI*0.1,Math.PI*1.9);
+ctx.stroke();
+ctx.strokeStyle = "rgba(196,120,130,.5)";
+ctx.lineWidth = Math.max(1,1.3*u);
+ctx.beginPath();
+ctx.ellipse(cx2-sz*0.16,cy2-sz*0.1,sz*f4,sz*f4*0.86,-0.35,Math.PI*0.1,Math.PI*1.9);
+ctx.stroke();
+});
+/* 螺口透出的引路光 */
+var ag2 = ctx.createRadialGradient(cx2+sz*0.42,cy2+sz*0.18,1,cx2+sz*0.42,cy2+sz*0.18,sz*0.42);
+ag2.addColorStop(0,"rgba(255,255,240,.98)");
+ag2.addColorStop(0.55,"rgba(255,226,160,.8)");
+ag2.addColorStop(1,"rgba(255,200,140,0)");
+ctx.fillStyle = ag2; ell(cx2+sz*0.42,cy2+sz*0.18,sz*0.42,sz*0.42); ctx.fill();
+/* 垂下的珍珠 */
+ctx.strokeStyle = "rgba(190,150,140,.7)"; ctx.lineWidth = Math.max(1,1.3*u);
+ctx.beginPath(); ctx.moveTo(sz*0.05,sz*0.82); ctx.lineTo(sz*0.05,sz*1.05); ctx.stroke();
+ctx.fillStyle = "#fff6e8";
+ell(sz*0.05,sz*1.14,sz*0.1,sz*0.1); ctx.fill();
+ctx.fillStyle = "rgba(255,255,255,.95)";
+ell(sz*0.02,sz*1.1,sz*0.035,sz*0.035); ctx.fill();
+/* 從貝殼縫隙冒出的小氣泡 */
+for (var bbi=0;bbi<4;bbi++){
+var bby = sz*0.5-((sr(bbi*5.3+flip)*sz*1.6+t*16*u)%(sz*1.6));
+var bbx = sz*0.35+Math.sin(t*2.2+bbi*2.4)*5*u+(sr(bbi*7.9)-0.5)*sz*0.5;
+ctx.globalAlpha = 0.7;
+ctx.strokeStyle = "#ffffff"; ctx.lineWidth = Math.max(1,1.4*u);
+ell(bbx,bby,(2.6+sr(bbi*3.1)*2.6)*u,(2.6+sr(bbi*3.1)*2.6)*u); ctx.stroke();
+}
+ctx.globalAlpha = 1;
+ctx.restore();
+}
+function drawDecorBack(){
+var plant = decorSel.plant, stone = decorSel.stone, shell = decorSel.shell, lant = decorSel.lantern;
+if (plant==="plant1"){
+decorBladeCluster(0.075,0.52,["#1f9d63","#57cc99","#2e9e6b"],null);
+decorBladeCluster(0.925,0.52,["#2e9e6b","#1f9d63","#7bc96f"],null);
+decorBladeCluster(0.19,0.3,["#57cc99","#1f9d63"],null);
+decorBladeCluster(0.81,0.3,["#1f9d63","#57cc99"],null);
+} else if (plant==="plant2"){
+decorBladeCluster(0.075,0.55,["#2ec4b6","#4cc9f0","#9d4edd"],"#a7f3ea");
+decorBladeCluster(0.925,0.55,["#9d4edd","#2ec4b6","#4cc9f0"],"#e7c6ff");
+decorBladeCluster(0.19,0.32,["#4cc9f0","#2ec4b6"],"#a7f3ea");
+decorBladeCluster(0.81,0.32,["#2ec4b6","#9d4edd"],"#ffd6ff");
+} else if (plant==="plant3"){
+decorCoral(0.09,1); decorCoral(0.91,-1);
+decorBladeCluster(0.21,0.24,["#ffafcc","#ff8fab"],null);
+decorBladeCluster(0.79,0.24,["#ff8fab","#ffc8dd"],null);
+} else if (plant==="plant4"){
+decorBubblegum(0.085,0.52);
+decorBubblegum(0.915,0.52);
+decorBubblegum(0.2,0.3);
+decorBubblegum(0.8,0.3);
+} else if (plant==="plant5"){
+decorHeartLeaves(0.085,0.5,1);
+decorHeartLeaves(0.915,0.5,-1);
+decorHeartLeaves(0.2,0.3,1);
+decorHeartLeaves(0.8,0.3,-1);
+} else if (plant==="plant6"){
+decorSirenVeil(0.09,1);
+decorSirenVeil(0.91,-1);
+decorSirenVeil(0.21,1);
+decorSirenVeil(0.79,-1);
+}
+if (stone==="stone1") decorStones("moss");
+else if (stone==="stone2") decorStones("white");
+else if (stone==="stone3") decorStones("crystal");
+else if (stone==="stone4") decorStones("dew");
+else if (stone==="stone5") decorStones("abyss");
+if (shell==="shell1") decorShells("conch");
+else if (shell==="shell2") decorShells("scallop");
+else if (shell==="shell3") decorShells("rose");
+else if (shell==="shell4") decorShells("pine");
+else if (shell==="shell5") decorShells("maple");
+else if (shell==="shell6") decorShells("frost");
+if (lant==="lantern1" || lant==="lantern3"){
+var cols = lant==="lantern1"
+? ["#e63946","#ff8c42","#e63946","#ffb703","#e63946","#ff8c42","#e63946"]
+: ["#ff5964","#ff9f1c","#ffd166","#57cc99","#4cc9f0","#9d4edd","#ff70a6"];
+ctx.save();
+ctx.strokeStyle = "rgba(70,40,16,.75)"; ctx.lineWidth = Math.max(1.2,1.8*u);
+ctx.beginPath(); ctx.moveTo(w*0.03,-2);
+ctx.quadraticCurveTo(w*0.5,h*0.17,w*0.97,-2); ctx.stroke();
+cols.forEach(function(c,i){
+var pp = (i+0.5)/cols.length;
+var lx = w*(0.03+0.94*pp);
+var ly = 2*(1-pp)*pp*h*0.17 + 30*u + Math.sin(t*1.8+i*1.4)*2.5*u;
+ctx.strokeStyle = "rgba(70,40,16,.7)"; ctx.lineWidth = Math.max(1,1.4*u);
+ctx.beginPath(); ctx.moveTo(lx,ly-30*u); ctx.lineTo(lx,ly-16*u); ctx.stroke();
+miniLantern(lx,ly,(lant==="lantern1"?17:15.5)*u,c);
+});
+ctx.restore();
+} else if (lant==="lantern2"){
+goldfishLantern(w*0.13,h*0.2,30*u,1,"#ffb703");
+goldfishLantern(w*0.87,h*0.2,30*u,-1,"#ff8fab");
+} else if (lant==="lantern4"){
+moonLantern(w*0.5,h*0.27,36*u);
+} else if (lant==="lantern5"){
+bambooLantern(w*0.14,h*0.24,27*u,1);
+bambooLantern(w*0.86,h*0.24,27*u,-1);
+/* 燈外漂浮的水底流螢 */
+for (var ffi=0;ffi<10;ffi++){
+var ffx = w*(0.2+sr(ffi*6.1)*0.6)+Math.sin(t*0.9+ffi*2.3)*14*u;
+var ffy = h*(0.14+sr(ffi*4.3)*0.34)+Math.cos(t*1.1+ffi*1.9)*10*u;
+ctx.save();
+ctx.globalAlpha = 0.25+0.6*Math.abs(Math.sin(t*2.4+ffi*2.1));
+ctx.fillStyle = "#aee9ff"; ell(ffx,ffy,2.4*u,2.4*u); ctx.fill();
+ctx.restore();
+}
+} else if (lant==="lantern6"){
+sakuraUmbrellaLantern(w*0.17,h*0.22,36*u,1);
+sakuraUmbrellaLantern(w*0.83,h*0.22,36*u,-1);
+} else if (lant==="lantern7"){
+shellLantern(w*0.15,h*0.27,30*u,1);
+shellLantern(w*0.85,h*0.27,30*u,-1);
+}
+}
+/* ---- 玩家裝潢：氣泡特效（魚前面） ---- */
+function drawDecorBubbles(){
+var bub = decorSel.bubble;
+if (!bub) return;
+ctx.save();
+if (bub==="bubble1"){
+[0.1,0.9].forEach(function(fx,ci){
+for (var i=0;i<11;i++){
+var sp3 = 26+sr(i*3+ci)*30;
+var yy = h*0.96-((sr(i*7.1+ci*5)*h*0.86+t*sp3*u)%(h*0.86));
+var xx = w*fx+Math.sin(t*2+i*1.9+ci*3)*9*u+(sr(i*5.3)-0.5)*16*u;
+var rr2 = (3+sr(i*4.7)*5.5)*u;
+ctx.globalAlpha = 0.75;
+ctx.strokeStyle = "#ffffff"; ctx.lineWidth = Math.max(1.1,1.6*u);
+ell(xx,yy,rr2,rr2); ctx.stroke();
+ctx.fillStyle = "rgba(255,240,246,.9)";
+ell(xx-rr2*0.34,yy-rr2*0.36,rr2*0.3,rr2*0.3); ctx.fill();
+}
+});
+} else if (bub==="bubble2"){
+for (var i2=0;i2<18;i2++){
+var sp4 = 15+sr(i2*3.7)*22;
+var yy2 = h*0.95-((sr(i2*6.3)*h*0.88+t*sp4*u)%(h*0.88));
+var xx2 = sr(i2*9.4)*w+Math.sin(t*1.7+i2*2.2)*10*u;
+sparkle(xx2,yy2,(5+sr(i2*4.1)*7)*u,i2%3?"#ffe29a":"#ffffff",
+0.35+0.55*Math.abs(Math.sin(t*2.4+i2*1.6)));
+}
+} else if (bub==="bubble3"){
+var hueCols = ["#ff8fab","#ffb26b","#ffe29a","#8be9e2","#74c0fc","#c77dff"];
+for (var i3=0;i3<12;i3++){
+var sp5 = 13+sr(i3*2.9)*18;
+var yy3 = h*0.96-((sr(i3*8.7)*h*0.9+t*sp5*u)%(h*0.9));
+var xx3 = sr(i3*11.3)*w+Math.sin(t*1.5+i3*2.6)*12*u;
+var rr3 = (8+sr(i3*5.9)*13)*u;
+ctx.globalAlpha = 0.85;
+ctx.strokeStyle = hueCols[i3%6]; ctx.lineWidth = Math.max(1.6,2.4*u);
+ell(xx3,yy3,rr3,rr3); ctx.stroke();
+ctx.strokeStyle = hueCols[(i3+3)%6]; ctx.lineWidth = Math.max(1.2,1.8*u);
+ctx.beginPath(); ctx.arc(xx3,yy3,rr3*0.78,Math.PI*0.9,Math.PI*1.55); ctx.stroke();
+ctx.fillStyle = "rgba(255,255,255,.9)";
+ell(xx3-rr3*0.36,yy3-rr3*0.38,rr3*0.16,rr3*0.16); ctx.fill();
+}
+} else if (bub==="bubble4"){
+/* 玫瑰氣泡酒：粉紅香檳底色＋石縫間歡快竄升的玫瑰金／粉紫微泡 */
+var champagne = ctx.createLinearGradient(0,0,0,h);
+champagne.addColorStop(0,"rgba(255,183,197,.14)");
+champagne.addColorStop(0.6,"rgba(244,143,177,.1)");
+champagne.addColorStop(1,"rgba(199,125,255,.16)");
+ctx.fillStyle = champagne; ctx.fillRect(0,0,w,h);
+var roseCols = ["#f7c8a0","#ffb3c7","#f78fb3","#e7c6ff","#ffd6a5"];
+[0.14,0.3,0.47,0.63,0.8,0.92].forEach(function(fx,ci){
+for (var i4=0;i4<14;i4++){
+var sp6 = 42+sr(i4*3.1+ci*7)*46;
+var yy4 = h*0.98-((sr(i4*6.7+ci*3.3)*h*0.94+t*sp6*u)%(h*0.94));
+var xx4 = w*fx+Math.sin(t*3.2+i4*2.4+ci)*7*u+(sr(i4*4.9+ci)-0.5)*20*u;
+var rr4 = (1.4+sr(i4*5.7+ci*2)*3.2)*u;
+ctx.globalAlpha = 0.55+0.4*sr(i4*8.3+ci);
+ctx.strokeStyle = roseCols[(i4+ci)%roseCols.length];
+ctx.lineWidth = Math.max(1,1.4*u);
+ell(xx4,yy4,rr4,rr4); ctx.stroke();
+ctx.fillStyle = "rgba(255,246,250,.95)";
+ell(xx4-rr4*0.34,yy4-rr4*0.36,rr4*0.3,rr4*0.3); ctx.fill();
+}
+});
+} else if (bub==="bubble5"){
+/* 暮光泡泡：黃昏濾鏡＋蜜桃粉→丁香紫漸層的圓潤虹彩氣泡 */
+var dusk = ctx.createLinearGradient(0,0,0,h);
+dusk.addColorStop(0,"rgba(255,183,165,.16)");
+dusk.addColorStop(0.55,"rgba(255,143,171,.1)");
+dusk.addColorStop(1,"rgba(157,110,221,.17)");
+ctx.fillStyle = dusk; ctx.fillRect(0,0,w,h);
+for (var i5=0;i5<15;i5++){
+var sp7 = 16+sr(i5*3.9)*20;
+var yy5 = h*0.96-((sr(i5*7.9)*h*0.9+t*sp7*u)%(h*0.9));
+var xx5 = (0.06+sr(i5*10.7)*0.88)*w+Math.sin(t*1.6+i5*2.8)*11*u;
+var rr5 = (7+sr(i5*5.3)*11)*u;
+var bgd = ctx.createRadialGradient(xx5-rr5*0.35,yy5-rr5*0.4,rr5*0.1,xx5,yy5,rr5);
+bgd.addColorStop(0,"rgba(255,224,214,.5)");
+bgd.addColorStop(0.55,"rgba(255,171,196,.28)");
+bgd.addColorStop(1,"rgba(183,148,246,.42)");
+ctx.globalAlpha = 0.92;
+ctx.fillStyle = bgd; ell(xx5,yy5,rr5,rr5); ctx.fill();
+ctx.strokeStyle = "rgba(255,205,226,.85)"; ctx.lineWidth = Math.max(1.2,1.8*u);
+ell(xx5,yy5,rr5,rr5); ctx.stroke();
+ctx.strokeStyle = "rgba(255,240,200,.8)"; ctx.lineWidth = Math.max(1.1,1.6*u);
+ctx.beginPath(); ctx.arc(xx5,yy5,rr5*0.76,Math.PI*(1.05+0.12*Math.sin(t*2+i5)),Math.PI*1.6); ctx.stroke();
+ctx.strokeStyle = "rgba(170,220,255,.65)";
+ctx.beginPath(); ctx.arc(xx5,yy5,rr5*0.76,Math.PI*0.15,Math.PI*0.55); ctx.stroke();
+ctx.fillStyle = "rgba(255,255,255,.92)";
+ell(xx5-rr5*0.38,yy5-rr5*0.42,rr5*0.15,rr5*0.15); ctx.fill();
+}
+} else if (bub==="bubble6"){
+/* 月光泡沫：水面邊緣的銀白蕾絲泡沫，輕輕起伏 */
+var moonHalo = ctx.createLinearGradient(0,0,0,h*0.3);
+moonHalo.addColorStop(0,"rgba(226,238,255,.22)");
+moonHalo.addColorStop(1,"rgba(226,238,255,0)");
+ctx.fillStyle = moonHalo; ctx.fillRect(0,0,w,h*0.3);
+ctx.save();
+ctx.shadowColor = "rgba(220,235,255,.95)"; ctx.shadowBlur = 9*u;
+for (var i6=0;i6<46;i6++){
+var fx6 = i6/45;
+var edge = Math.pow(Math.abs(fx6-0.5)*2,1.6);
+var xx6 = fx6*w+(sr(i6*4.3)-0.5)*10*u;
+var yy6 = h*(0.012+edge*0.045+sr(i6*6.1)*0.028)+Math.sin(t*1.8+i6*1.35)*2.2*u;
+var rr6 = (3.5+sr(i6*5.9)*6.5+edge*4)*u;
+ctx.globalAlpha = 0.5+0.45*sr(i6*7.7);
+ctx.fillStyle = i6%4 ? "rgba(244,248,255,.9)" : "rgba(205,224,255,.9)";
+ell(xx6,yy6,rr6,rr6*0.78); ctx.fill();
+ctx.strokeStyle = "rgba(255,255,255,.75)"; ctx.lineWidth = Math.max(0.9,1.2*u);
+ell(xx6,yy6,rr6,rr6*0.78); ctx.stroke();
+}
+[0.012,0.988].forEach(function(sx,si){
+for (var j6=0;j6<9;j6++){
+var yy6b = h*(0.05+j6*0.045)+Math.sin(t*1.6+j6*1.7+si*3)*2*u;
+var rr6b = (3+sr(j6*5.1+si*9)*5)*u;
+ctx.globalAlpha = 0.65-j6*0.05;
+ctx.fillStyle = "rgba(240,247,255,.9)";
+ell(w*sx+(si?-1:1)*rr6b*0.4,yy6b,rr6b,rr6b*0.8); ctx.fill();
+}
+});
+ctx.restore();
+for (var k6=0;k6<10;k6++){
+sparkle(sr(k6*8.9)*w,h*(0.03+sr(k6*4.7)*0.07),(3.5+sr(k6*3.3)*4)*u,"#ffffff",
+0.3+0.6*Math.abs(Math.sin(t*2.2+k6*1.9)));
+}
+} else if (bub==="bubble7"){
+/* 星塵碎泡：成群緩升的銀白微泡，像逆流而上的銀河星塵 */
+var galaxy = ctx.createLinearGradient(0,h,0,0);
+galaxy.addColorStop(0,"rgba(120,140,255,.1)");
+galaxy.addColorStop(0.6,"rgba(170,190,255,.05)");
+galaxy.addColorStop(1,"rgba(255,255,255,.08)");
+ctx.fillStyle = galaxy; ctx.fillRect(0,0,w,h);
+[0.18,0.38,0.58,0.78].forEach(function(fx,ci){
+for (var i7=0;i7<26;i7++){
+var sp8 = 10+sr(i7*2.7+ci*5)*15;
+var yy7 = h*0.98-((sr(i7*6.9+ci*4.1)*h*0.95+t*sp8*u)%(h*0.95));
+var xx7 = w*fx+Math.sin(t*1.1+i7*1.9+ci*2)*16*u+(sr(i7*9.3+ci)-0.5)*52*u;
+var rr7 = (0.9+sr(i7*4.7+ci)*2.1)*u;
+ctx.globalAlpha = 0.3+0.65*Math.abs(Math.sin(t*2.6+i7*2.3+ci));
+ctx.fillStyle = i7%5 ? "#f4f8ff" : "#ffeecf";
+ell(xx7,yy7,rr7,rr7); ctx.fill();
+}
+});
+for (var k7=0;k7<14;k7++){
+var sp9 = 9+sr(k7*3.7)*12;
+var yy7b = h*0.95-((sr(k7*7.3)*h*0.9+t*sp9*u)%(h*0.9));
+sparkle(sr(k7*11.1)*w+Math.sin(t*1.3+k7*2.6)*9*u,yy7b,(3+sr(k7*5.1)*4.5)*u,
+k7%3 ? "#ffffff" : "#dbeafe",0.3+0.65*Math.abs(Math.sin(t*3+k7*1.7)));
+}
+}
+ctx.restore();
+}
+/* ---- 玩家裝潢：燈光氛圍（蓋在整缸上，低透明度） ---- */
+function drawDecorLight(){
+var li = decorSel.light;
+if (!li) return;
+ctx.save();
+if (li==="light1"){
+var wg = ctx.createLinearGradient(0,0,0,h);
+wg.addColorStop(0,"rgba(255,190,90,.2)"); wg.addColorStop(0.55,"rgba(255,160,60,.07)");
+wg.addColorStop(1,"rgba(255,140,40,0)");
+ctx.fillStyle = wg; ctx.fillRect(0,0,w,h);
+[0.14,0.5,0.86].forEach(function(fx,i){
+var flick = 0.85+0.15*Math.sin(t*7+i*2.4);
+var rg2 = ctx.createRadialGradient(w*fx,h*0.02,4,w*fx,h*0.02,w*0.3);
+rg2.addColorStop(0,"rgba(255,214,130,"+(0.4*flick)+")");
+rg2.addColorStop(1,"rgba(255,214,130,0)");
+ctx.fillStyle = rg2; ctx.fillRect(0,0,w,h*0.75);
+ctx.fillStyle = "#ffe9a8";
+ell(w*fx,h*0.025,7*u,7*u); ctx.fill();
+});
+} else if (li==="light2"){
+var bg2 = ctx.createLinearGradient(0,0,w,h);
+bg2.addColorStop(0,"rgba(90,140,255,.05)"); bg2.addColorStop(1,"rgba(60,90,220,.16)");
+ctx.fillStyle = bg2; ctx.fillRect(0,0,w,h);
+var mg2 = ctx.createRadialGradient(w*0.84,h*0.1,4,w*0.84,h*0.1,w*0.42);
+mg2.addColorStop(0,"rgba(210,230,255,.5)"); mg2.addColorStop(1,"rgba(210,230,255,0)");
+ctx.fillStyle = mg2; ctx.fillRect(0,0,w,h);
+ctx.fillStyle = "#f4f8ff"; ell(w*0.84,h*0.1,17*u,17*u); ctx.fill();
+ctx.fillStyle = "rgba(180,200,235,.6)";
+ell(w*0.84-6*u,h*0.1-4*u,4*u,4*u); ctx.fill();
+ell(w*0.84+5*u,h*0.1+6*u,3*u,3*u); ctx.fill();
+ctx.fillStyle = "rgba(190,220,255,.13)";
+ctx.beginPath();
+ctx.moveTo(w*0.78,0); ctx.lineTo(w*0.92,0); ctx.lineTo(w*0.62,h); ctx.lineTo(w*0.38,h);
+ctx.closePath(); ctx.fill();
+} else if (li==="light3"){
+[["rgba(255,89,180,.34)",0.04,0.3],["rgba(76,201,240,.34)",0.96,0.3],
+ ["rgba(157,78,221,.3)",0.5,1.02]].forEach(function(gl2){
+var ng2 = ctx.createRadialGradient(w*gl2[1],h*gl2[2],4,w*gl2[1],h*gl2[2],w*0.52);
+ng2.addColorStop(0,gl2[0]); ng2.addColorStop(1,"rgba(0,0,0,0)");
+ctx.fillStyle = ng2; ctx.fillRect(0,0,w,h);
+});
+var pulse2 = 0.55+0.3*Math.sin(t*2.6);
+ctx.save();
+ctx.shadowColor = "#ff70a6"; ctx.shadowBlur = 16*u;
+ctx.strokeStyle = "rgba(255,140,200,"+pulse2+")";
+ctx.lineWidth = Math.max(2,3.4*u);
+ctx.strokeRect(3*u,3*u,w-6*u,h-6*u);
+ctx.restore();
+} else if (li==="light4"){
+/* 碎金落日：琥珀橘＋玫瑰金暖光，落日光暈與水面萬點碎金 */
+var sunset = ctx.createLinearGradient(0,0,w,h);
+sunset.addColorStop(0,"rgba(255,159,67,.24)");
+sunset.addColorStop(0.5,"rgba(255,120,110,.13)");
+sunset.addColorStop(1,"rgba(183,84,140,.16)");
+ctx.fillStyle = sunset; ctx.fillRect(0,0,w,h);
+var sunX = w*0.8, sunY = h*0.06;
+var sunGlow = ctx.createRadialGradient(sunX,sunY,4,sunX,sunY,w*0.55);
+sunGlow.addColorStop(0,"rgba(255,214,140,.62)");
+sunGlow.addColorStop(0.35,"rgba(255,160,90,.3)");
+sunGlow.addColorStop(1,"rgba(255,140,90,0)");
+ctx.fillStyle = sunGlow; ctx.fillRect(0,0,w,h);
+ctx.save();
+ctx.shadowColor = "rgba(255,190,90,.95)"; ctx.shadowBlur = 22*u;
+ctx.fillStyle = "#ffd9a0"; ell(sunX,sunY,16*u,16*u); ctx.fill();
+ctx.restore();
+ctx.save();
+ctx.globalCompositeOperation = "lighter";
+for (var i8=0;i8<7;i8++){
+var bandY = h*(0.16+i8*0.12);
+ctx.strokeStyle = "rgba(255,196,110,"+(0.1+0.07*Math.sin(t*1.7+i8*1.6))+")";
+ctx.lineWidth = (5+sr(i8*3.7)*7)*u; ctx.lineCap = "round";
+ctx.beginPath();
+for (var px8=0;px8<=10;px8++){
+var xx8 = w*px8/10;
+var yy8 = bandY+Math.sin(t*2.1+px8*1.15+i8*2.2)*5*u;
+if (px8===0) ctx.moveTo(xx8,yy8); else ctx.lineTo(xx8,yy8);
+}
+ctx.stroke();
+}
+ctx.restore();
+for (var k8=0;k8<34;k8++){
+var gx = sr(k8*7.9)*w, gy = h*(0.08+sr(k8*5.3)*0.86);
+sparkle(gx+Math.sin(t*1.8+k8*2.1)*6*u,gy,(2.8+sr(k8*4.1)*4.6)*u,
+k8%3 ? "#ffd166" : "#ffb3a7",0.25+0.7*Math.abs(Math.sin(t*3.1+k8*1.83)));
+}
+} else if (li==="light5"){
+/* 晨曦微光：香檳金＋蜜桃粉柔光，薄霧緩緩漂移 */
+var dawn = ctx.createLinearGradient(0,0,0,h);
+dawn.addColorStop(0,"rgba(255,231,186,.3)");
+dawn.addColorStop(0.45,"rgba(255,205,190,.14)");
+dawn.addColorStop(1,"rgba(255,183,197,.05)");
+ctx.fillStyle = dawn; ctx.fillRect(0,0,w,h);
+var dawnGlow = ctx.createRadialGradient(w*0.22,h*0.02,4,w*0.22,h*0.02,w*0.6);
+dawnGlow.addColorStop(0,"rgba(255,240,205,.55)");
+dawnGlow.addColorStop(1,"rgba(255,240,205,0)");
+ctx.fillStyle = dawnGlow; ctx.fillRect(0,0,w,h*0.85);
+ctx.save();
+ctx.fillStyle = "rgba(255,244,214,.13)";
+for (var r5=0;r5<4;r5++){
+var rayX = w*(0.1+r5*0.2)+Math.sin(t*0.7+r5*1.8)*8*u;
+ctx.beginPath();
+ctx.moveTo(rayX,0); ctx.lineTo(rayX+w*0.07,0);
+ctx.lineTo(rayX+w*0.2,h); ctx.lineTo(rayX+w*0.05,h);
+ctx.closePath(); ctx.fill();
+}
+ctx.restore();
+for (var m5=0;m5<6;m5++){
+var mistX = ((sr(m5*6.3)+t*0.012*(0.6+sr(m5*3.1)))%1.25-0.12)*w;
+var mistY = h*(0.14+sr(m5*4.9)*0.5);
+var mist = ctx.createRadialGradient(mistX,mistY,2,mistX,mistY,w*0.24);
+mist.addColorStop(0,"rgba(255,248,240,.2)");
+mist.addColorStop(1,"rgba(255,248,240,0)");
+ctx.save();
+ctx.translate(mistX,mistY); ctx.scale(1,0.32); ctx.translate(-mistX,-mistY);
+ctx.fillStyle = mist;
+ctx.beginPath(); ctx.arc(mistX,mistY,w*0.24,0,Math.PI*2); ctx.fill();
+ctx.restore();
+}
+for (var k9=0;k9<16;k9++){
+sparkle(sr(k9*8.7)*w,h*(0.06+sr(k9*5.9)*0.6),(2.6+sr(k9*4.3)*3.8)*u,
+k9%3 ? "#ffe9b8" : "#ffd6e0",0.2+0.55*Math.abs(Math.sin(t*2.3+k9*1.71)));
+}
+} else if (li==="light6"){
+/* 極光幻境：冰藍、淡紫、微綠的流動光幕，北境夜空 */
+var nightSky = ctx.createLinearGradient(0,0,0,h);
+nightSky.addColorStop(0,"rgba(28,42,110,.24)");
+nightSky.addColorStop(0.55,"rgba(64,52,150,.12)");
+nightSky.addColorStop(1,"rgba(10,60,80,.14)");
+ctx.fillStyle = nightSky; ctx.fillRect(0,0,w,h);
+ctx.save();
+ctx.globalCompositeOperation = "lighter";
+var auroraBands = [
+{ col:"rgba(94,234,212,", y:0.14, amp:0.05, ph:0 },
+{ col:"rgba(116,192,252,", y:0.24, amp:0.065, ph:1.7 },
+{ col:"rgba(183,148,246,", y:0.35, amp:0.055, ph:3.4 },
+{ col:"rgba(140,255,190,", y:0.46, amp:0.045, ph:5.1 }
+];
+auroraBands.forEach(function(band,bi){
+var grad = ctx.createLinearGradient(0,h*(band.y-0.04),0,h*(band.y+0.3));
+grad.addColorStop(0,band.col+"0)");
+grad.addColorStop(0.25,band.col+(0.3+0.1*Math.sin(t*0.9+bi*1.6))+")");
+grad.addColorStop(1,band.col+"0)");
+ctx.fillStyle = grad;
+ctx.beginPath();
+for (var px9=0;px9<=16;px9++){
+var fx9 = px9/16;
+var yy9 = h*(band.y+band.amp*Math.sin(fx9*5.2+t*0.85+band.ph)
++0.02*Math.sin(fx9*11-t*1.3+band.ph));
+if (px9===0) ctx.moveTo(fx9*w,yy9); else ctx.lineTo(fx9*w,yy9);
+}
+for (var px9b=16;px9b>=0;px9b--){
+var fx9b = px9b/16;
+var yy9b = h*(band.y+0.26+band.amp*Math.sin(fx9b*5.2+t*0.85+band.ph)
++0.03*Math.sin(fx9b*9-t*1.1+band.ph));
+ctx.lineTo(fx9b*w,yy9b);
+}
+ctx.closePath(); ctx.fill();
+});
+ctx.restore();
+for (var k10=0;k10<26;k10++){
+sparkle(sr(k10*7.1)*w,h*(0.04+sr(k10*5.7)*0.62),(2.4+sr(k10*4.9)*4)*u,
+k10%4 ? "#eaf6ff" : "#c8ffe8",0.25+0.7*Math.abs(Math.sin(t*2.7+k10*2.03)));
+}
+}
+ctx.restore();
+}
+
+drawDecorBack();
+
 /* ---- 泡泡（緩緩上升） ---- */
 ctx.save();
 for (var bbi=0; bbi<20; bbi++){
@@ -4081,6 +5609,9 @@ drawFish(ctx, sp, px, py, dir>0 ? Math.sin(t*2+phase)*0.12 : Math.PI - Math.sin(
 size, t + phase, false);
 });
 }
+
+drawDecorBubbles();
+drawDecorLight();
 
 /* ---- 前景點綴：花瓣／星光／寶石閃光（稀疏，不擋魚） ---- */
 if (id === "tank3"){
@@ -4142,6 +5673,184 @@ return list;
 }
 
 
+
+/* ================= 魚缸自由裝潢＋神秘寶箱 ================= */
+var pendingChestDecor = null;
+function renderDecor(){
+var tank = tankById(state.equippedTank);
+$("decorTankScene").className = "tank-scene " + tank.cls;
+$("decorTankName").textContent = tank.name;
+drawTankScene($("decorTank"), tank, ownedSpeciesList(), elapsed);
+var ownedN = state.decorsOwned.length;
+var equippedN = equippedDecorList().length;
+$("decorSummary").textContent = "裝飾收集 " + ownedN + "/" + DECORS.length +
+"・目前裝了 " + equippedN + "/" + DECOR_CATS.length + " 類・金幣 " + state.coins;
+var price = chestPrice();
+var complete = ownedN >= DECORS.length;
+$("chestInfo").innerHTML = complete
+? DECORS.length + " 種裝飾<b>全部收集完成了</b>，你是夜市最會裝潢的攤主！自由搭配出你的招牌魚缸吧。"
+: "打開寶箱，隨機解鎖 <b>1 種還沒擁有的裝飾</b>（水草、石頭、貝殼、燈籠、燈光、氣泡都有機會，" +
+"不會開到重複的）。已收集 <b>" + ownedN + " / " + DECORS.length + "</b> 種" +
+(price === 0 ? "，<b>第一次開箱免費！</b>" : "，每次 " + price + " 金幣，你有 " + state.coins + " 金幣。");
+$("chestProgressFill").style.width = Math.round(ownedN / DECORS.length * 100) + "%";
+var openBtn = $("openChestBtn");
+openBtn.disabled = complete || state.coins < price;
+openBtn.textContent = complete ? "裝飾全收集！"
+: (price === 0 ? "免費開神秘寶箱" : "開神秘寶箱（" + price + " 金幣）");
+$("randomDecorBtn").disabled = ownedN === 0;
+$("clearDecorBtn").disabled = equippedN === 0;
+var html = "";
+DECOR_CATS.forEach(function(cat){
+var list = DECORS.filter(function(d){ return d.cat === cat.id; });
+var got = list.filter(function(d){ return decorOwned(d.id); }).length;
+var cur = decorById(state.decorEquipped[cat.id]);
+html += '<div class="cat-head"><h3>' + cat.name + '</h3><span class="prog">已收集 ' + got + ' / ' +
+list.length + '・' + cat.hint + (cur ? '・使用中：<b style="color:var(--gold)">' + cur.name + '</b>' : "") +
+'</span><span class="rule"></span></div>';
+html += '<div class="decor-grid">';
+list.forEach(function(d){
+var owned = decorOwned(d.id);
+var equipped = state.decorEquipped[cat.id] === d.id;
+var rar = DECOR_RARITY[d.rarity];
+html += '<div class="decor-card' + (equipped ? " equipped" : "") + (owned ? "" : " locked") + '">' +
+'<div class="tank-scene ' + tank.cls + '"><canvas width="320" height="190" data-decor-preview="' + d.id + '"></canvas></div>' +
+'<span class="pname">' + d.name + '</span>' +
+'<span class="ptag" style="background:' + rar.color + '">' + cat.name + '・' + rar.name + '</span>' +
+'<span class="pmeta">' + (owned ? d.desc : "還沒解鎖，開神秘寶箱有機會得到它。") + '</span>' +
+(owned
+? '<button class="btn small' + (equipped ? "" : " teal") + '" data-decor-toggle="' + d.id + '">' +
+(equipped ? "使用中・點按卸下" : "裝上這個") + '</button>'
+: '<button class="btn ghost small" data-decor-locked="' + d.id + '">🔒 寶箱解鎖</button>') +
+'</div>';
+});
+html += '</div>';
+});
+$("decorCats").innerHTML = html;
+document.querySelectorAll("[data-decor-preview]").forEach(function(cv){
+var d = decorById(cv.getAttribute("data-decor-preview"));
+var single = {}; single[d.cat] = d.id;
+drawTankScene(cv, tank, previewFishList(tank.id), 2.2, single);
+});
+document.querySelectorAll("[data-decor-toggle]").forEach(function(btn){
+btn.addEventListener("click", function(){
+var d = decorById(btn.getAttribute("data-decor-toggle"));
+if (state.decorEquipped[d.cat] === d.id){
+state.decorEquipped[d.cat] = null;
+save(); updateStats(); renderDecor();
+sfx("pop");
+toast("已卸下" + d.name);
+} else {
+state.decorEquipped[d.cat] = d.id;
+save(); updateStats(); renderDecor();
+sfx("equip");
+toast("裝上" + d.name + "，魚缸換新風格了！");
+}
+});
+});
+document.querySelectorAll("[data-decor-locked]").forEach(function(btn){
+btn.addEventListener("click", function(){
+var d = decorById(btn.getAttribute("data-decor-locked"));
+sfx("error");
+toast(d.name + "還沒解鎖，開神秘寶箱有機會得到它");
+});
+});
+}
+function openChest(){
+var pool = DECORS.filter(function(d){ return !decorOwned(d.id); });
+if (!pool.length){ sfx("error"); toast(DECORS.length + " 種裝飾已經全部收集了！"); return; }
+var price = chestPrice();
+if (state.coins < price){
+sfx("error");
+toast("金幣不夠開寶箱，還差 " + (price - state.coins) + "，先去撈魚或賣魚賺金幣");
+return;
+}
+state.coins -= price;
+var totalW = 0;
+pool.forEach(function(d){ totalW += DECOR_RARITY[d.rarity].weight; });
+var roll = Math.random() * totalW, picked = pool[pool.length - 1];
+for (var i=0;i<pool.length;i++){
+roll -= DECOR_RARITY[pool[i].rarity].weight;
+if (roll <= 0){ picked = pool[i]; break; }
+}
+state.decorsOwned.push(picked.id);
+state.chestsOpened++;
+pendingChestDecor = picked;
+save(); updateStats();
+sfx("buy");
+setTimeout(function(){ sfx(picked.rarity === 2 ? "ding" : "equip"); }, 220);
+var tank = tankById(state.equippedTank);
+var cat = decorCatById(picked.cat);
+var rar = DECOR_RARITY[picked.rarity];
+$("chestSub").textContent = "寶箱裡是" + cat.name + "裝飾，收集進度 " +
+state.decorsOwned.length + " / " + DECORS.length;
+$("chestTankScene").className = "tank-scene " + tank.cls;
+$("chestTankName").textContent = tank.name;
+$("chestDecorName").textContent = picked.name;
+var tag = $("chestDecorTag");
+tag.textContent = cat.name + "・" + rar.name;
+tag.style.background = rar.color;
+$("chestDecorDesc").textContent = picked.desc;
+var cur = decorById(state.decorEquipped[picked.cat]);
+$("chestEquipBtn").textContent = cur && cur.id !== picked.id
+? "立即裝上（換掉" + cur.name + "）" : "立即裝上";
+var remaining = DECORS.length - state.decorsOwned.length;
+var again = $("chestAgainBtn");
+again.hidden = remaining <= 0;
+again.disabled = state.coins < CHEST_PRICE;
+again.textContent = "再開一個（" + CHEST_PRICE + " 金幣）";
+drawChestPreview();
+$("chestBack").hidden = false;
+if (currentView === "decor") renderDecor();
+}
+function drawChestPreview(){
+if (!pendingChestDecor) return;
+var tank = tankById(state.equippedTank);
+var merged = {};
+DECOR_CATS.forEach(function(c){ merged[c.id] = state.decorEquipped[c.id]; });
+merged[pendingChestDecor.cat] = pendingChestDecor.id;
+var fish = ownedSpeciesList();
+drawTankScene($("chestTank"), tank, fish.length ? fish : previewFishList(tank.id), elapsed, merged);
+}
+$("openChestBtn").addEventListener("click", openChest);
+$("chestEquipBtn").addEventListener("click", function(){
+if (!pendingChestDecor) return;
+state.decorEquipped[pendingChestDecor.cat] = pendingChestDecor.id;
+var name = pendingChestDecor.name;
+pendingChestDecor = null;
+save(); updateStats();
+$("chestBack").hidden = true;
+sfx("equip");
+toast("裝上" + name + "，去分享你的新魚缸吧！");
+if (currentView === "decor") renderDecor();
+});
+$("chestKeepBtn").addEventListener("click", function(){
+pendingChestDecor = null;
+$("chestBack").hidden = true;
+sfx("pop");
+if (currentView === "decor") renderDecor();
+});
+$("chestAgainBtn").addEventListener("click", openChest);
+$("randomDecorBtn").addEventListener("click", function(){
+var any = false;
+DECOR_CATS.forEach(function(cat){
+var ownedList = DECORS.filter(function(d){ return d.cat === cat.id && decorOwned(d.id); });
+if (ownedList.length){
+state.decorEquipped[cat.id] = ownedList[Math.floor(Math.random() * ownedList.length)].id;
+any = true;
+}
+});
+if (!any){ sfx("error"); toast("還沒有任何裝飾，先開神秘寶箱"); return; }
+save(); updateStats(); renderDecor();
+sfx("ding");
+toast("隨機搭配完成：" + equippedDecorList().map(function(d){ return d.name; }).join("、"));
+});
+$("clearDecorBtn").addEventListener("click", function(){
+DECOR_CATS.forEach(function(cat){ state.decorEquipped[cat.id] = null; });
+save(); updateStats(); renderDecor();
+sfx("pop");
+toast("裝飾全部卸下，魚缸回到清爽原貌");
+});
+
 /* ================= 隨時分享：選自己擁有的魚＋魚缸 ================= */
 var SHARE_MAX_FISH = 8;
 var shareSelCache = null;
@@ -4172,12 +5881,15 @@ shareSelCache = sel;
 save();
 }
 function buildShareText(tank, list){
+var decorNames = equippedDecorList().map(function(d){ return d.name; });
+var decorLine = decorNames.length ? "我的裝潢：" + decorNames.join("、") + "。\n" : "";
 var tail = "圖鑑收集 " + albumCount() + "/" + SPECIES.length + "，持有 " + totalOwned() +
 " 隻金魚。你最喜歡哪一隻？來撈你的傳說金魚！\n#夜市撈金魚 #脆上小遊戲";
 if (!list.length)
 return "我的夜市撈金魚魚缸（" + tank.name + "）還空空的，準備去撈第一隻！\n" + tail;
 return "這是我的夜市撈金魚魚缸（" + tank.name + "）！\n" +
-"裡面有我最喜歡的：" + list.map(function(sp){ return sp.name; }).join("、") + "。\n" + tail;
+"裡面有我最喜歡的：" + list.map(function(sp){ return sp.name; }).join("、") + "。\n" +
+decorLine + tail;
 }
 function renderShare(){
 var sel = shareSelection();
@@ -4236,8 +5948,9 @@ return '<button class="pick-card" data-share-fish="' + sp.id + '" aria-pressed="
 '<canvas class="fish-icon" width="220" height="128" data-share-icon="' + sp.id + '"></canvas>' +
 '<span class="pname">' + sp.name + '</span>' +
 '<span class="ptag" style="background:' + CATS[sp.cat].color + '">' + CATS[sp.cat].name + '</span>' +
-'<span class="pmeta">持有 <b>×' + ownedCount(sp.id) + '</b>' +
-(picked ? "・<b>已放進魚缸</b>" : "") + '</span></button>';
+ '<span class="pmeta">持有 <b>×' + ownedCount(sp.id) + '</b>' +
+(picked ? "・<b>已放進魚缸</b>" : "") +
+'<br>首次捕獲 ' + firstCaughtText(sp) + '</span></button>';
 }).join("") + '</div>';
 document.querySelectorAll("[data-share-icon]").forEach(function(cv){
 drawSpeciesIcon(cv, speciesById(cv.getAttribute("data-share-icon")), false);
@@ -4334,7 +6047,8 @@ ctx.fillText("夜市撈金魚", W / 2, 168);
 ctx.restore();
 ctx.fillStyle = "#ffd166";
 ctx.font = "700 46px 'Noto Sans TC', sans-serif";
-ctx.fillText("我的魚缸・" + tank.name, W / 2, 252);
+var decorCount = equippedDecorList().length;
+ctx.fillText("我的魚缸・" + tank.name + (decorCount ? "・裝潢 " + decorCount + " 件" : ""), W / 2, 252);
 /* 魚缸本體：外框顏色跟著選的魚缸走 */
 var frameCols = { tank0:"#2f7fe0", tank1:"#bfe9f7", tank2:"#8a5a2b",
 tank3:"#ff9ec4", tank4:"#4a1d8f", tank5:"#eeb63a" };
@@ -4585,13 +6299,17 @@ if (currentView === "game") drawPond(dt);
 if (currentView === "album"){
 drawTankScene($("albumTank"), tankById(state.equippedTank), ownedSpeciesList(), elapsed);
 }
+if (currentView === "decor"){
+drawTankScene($("decorTank"), tankById(state.equippedTank), ownedSpeciesList(), elapsed);
+}
+if (!$("chestBack").hidden) drawChestPreview();
 if (currentView === "shop"){
 shopTick += dt;
 if (shopTick > 0.05){
 shopTick = 0;
 document.querySelectorAll("[data-tank-preview]").forEach(function(cv){
 var pt = tankById(cv.getAttribute("data-tank-preview"));
-drawTankScene(cv, pt, previewFishList(pt.id), elapsed);
+drawTankScene(cv, pt, previewFishList(pt.id), elapsed, null);
 });
 }
 }
