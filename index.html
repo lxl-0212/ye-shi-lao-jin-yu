@@ -59,6 +59,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  /* 防選取：長按／拖曳不會把整個畫面選起來，也不會跳出 iOS 長按選單干擾操作；
+     只有輸入框（備份碼、分享文案）保留選取，複製貼上照常 */
+  body{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+  img, canvas{ -webkit-user-drag:none; }
+  input, textarea, [contenteditable]{
+    -webkit-user-select:text; user-select:text; -webkit-touch-callout:default;
+  }
   :root{
     --night:#141033; --night2:#1e1650; --panel:#241a5e; --panel2:#2d2170;
     --ink:#fff7e8; --muted:#c9bff2; --gold:#ffc93c; --gold2:#ff9f1c;
@@ -8455,6 +8462,18 @@ window.localStorage.removeItem(SAVE_KEY + "-probe");
 if (!ok) setTimeout(function(){
 toast("這個瀏覽器目前無法保存進度（可能是私密瀏覽），關掉私密模式再玩才不會被重置");
 }, 600);
+})();
+/* 防選取（JS 補強）：擋掉選取開始、長按／右鍵選單與圖片拖曳，
+   輸入框（備份碼、分享文案）例外，複製貼上不受影響 */
+(function(){
+function isEditable(t){
+return !!(t && t.closest && t.closest("input, textarea, [contenteditable]"));
+}
+["selectstart", "contextmenu", "dragstart"].forEach(function(type){
+document.addEventListener(type, function(e){
+if (!isEditable(e.target)) e.preventDefault();
+});
+});
 })();
 grantAlbumAchievements(); /* 舊存檔圖鑑已達 30／50 種的，開局直接補發成就 */
 updateStats();
