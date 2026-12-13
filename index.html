@@ -685,7 +685,7 @@
             <li><b>兩種模式</b>：限時狂熱 60 秒、紙網破了換新網；經典模式只有 <b>8 支紙網</b>，全破就結算比總分。</li>
             <li>紙網泡水越久越<b>半透明</b>，邊緣裂痕越來越多、快破時會<b>微微發紅閃爍</b>警告你。</li>
             <li><b>水阻物理</b>：在水裡拖越快阻力越大、紙網越容易撕破，還會嚇跑稀有魚——慢慢平移靠近，再快準狠放開撈起。</li>
-            <li><b>特殊訪客</b>：巨無霸錦鯉分數超高但超重，<b>撈一隻扣紙網耐久 130</b>，基本款夜市紙網耐久只有 100，撈不起來還會直接破掉——先升級紙網，或用魚網抓牠。<b>閃電黑金魚只在 60 秒限時挑戰出現</b>，游超快又會突然轉向，撈到 <b>+5 秒</b>；<b>經典模式</b>則有可愛的<b>修網小螃蟹</b>橫著走來幫忙，撈到<b>修復紙網耐久 +15，可以超過原本上限</b>；偶爾還有小綠龜游過，撈到解鎖特殊成就！</li>
+            <li><b>特殊訪客</b>：巨無霸錦鯉分數超高但超重，<b>撈一隻扣紙網耐久 130</b>，基本款夜市紙網耐久只有 100，撈不起來還會直接破掉——先升級紙網，或用魚網抓牠。<b>閃電黑金魚只在 60 秒限時挑戰出現</b>，游超快又會突然轉向，撈到 <b>+5 秒</b>；<b>經典模式</b>則有可愛的<b>修網小螃蟹</b>橫著走來幫忙，撈到<b>修復紙網耐久 +15，可以超過原本上限</b>；偶爾還有小綠龜游過，撈到解鎖特殊成就！另外小心亮晶晶的<b>檸檬水母</b>：牠像一杯滋滋冒泡的夏日冰鎮汽水，搖頭晃腦地漂過來，<b>撈到會扣 1500 分，本局金幣再扣 500</b>；整局結算時金幣如果是負數，差額會從之前存的金幣扣除（扣到 0 為止）——看到牠就繞開，別讓汽水泡泡沖走你的分數和存款！</li>
             <li><b>越稀有的魚越會逃</b>：稀有魚會突然加速竄開，甜夢魚更靈活，夢幻、詩意和傳說魚警覺範圍最大，還會之字形閃躲——慢慢靠近、抓牠逃跑後的空檔下手，或把牠逼到角落。</li>
             <li><b>魚網</b>是商店買的一次性道具（和可重複用的紙網不同），按魚池上方的「使用魚網」按鈕就能<b>抓起整個魚池的魚</b>，用完就沒了，留給夢幻、詩意、傳說魚出現時。</li>
             <li>撈到的魚進圖鑑、賺金幣；<b>重複的魚可以賣掉</b>，換更耐用的紙網、魚網和漂亮魚缸。</li>
@@ -836,7 +836,7 @@
     </div>
   </section>
 
-  <p class="foot">一般 → 少見 → 稀有 → 甜夢 → 夢幻 → 詩意 → 傳說，再加上 4 種特殊彩蛋，集滿 53 種就是夜市傳說攤主！再開神秘寶箱集滿 37 種魚缸裝飾，打造只屬於你的魚缸。</p>
+  <p class="foot">一般 → 少見 → 稀有 → 甜夢 → 夢幻 → 詩意 → 傳說，再加上 5 種特殊彩蛋，集滿 54 種就是夜市傳說攤主！再開神秘寶箱集滿 37 種魚缸裝飾，打造只屬於你的魚缸。</p>
 </div>
 
 <!-- result modal -->
@@ -851,7 +851,7 @@
     <div class="result-stats">
       <div class="cell"><div class="lab">撈到</div><div class="val" id="resCaught">0</div></div>
       <div class="cell"><div class="lab">分數</div><div class="val" id="resScore">0</div></div>
-      <div class="cell"><div class="lab">賺到金幣</div><div class="val" id="resCoins">0</div></div>
+      <div class="cell"><div class="lab">本局金幣</div><div class="val" id="resCoins">0</div></div>
     </div>
     <p class="rarest" id="resRarest"></p>
     <p class="newfish" id="resNew" hidden></p>
@@ -909,7 +909,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 "use strict";
-/* ================= 資料：七分類 49 種金魚＋特殊彩蛋 4 種（甜夢介於稀有與夢幻之間，詩意介於夢幻與傳說之間；楊巴是稀有分類的哈巴狗金魚） ================= */
+/* ================= 資料：七分類 49 種金魚＋特殊彩蛋 5 種（甜夢介於稀有與夢幻之間，詩意介於夢幻與傳說之間；楊巴是稀有分類的哈巴狗金魚；檸檬水母是扣分陷阱） ================= */
 /* 逃跑參數：sense=警覺範圍、flee=逃離方向強度、fleeBoost=受驚加速、
    burstRange/Time/Cd/Power/Boost=爆發逃跑（有冷卻空檔可下手）、zig=之字形閃躲幅度 */
 var CATS = [
@@ -1004,7 +1004,8 @@ var FISH_DATA = [
   [ ["巨無霸錦鯉","#fff7ec","#ffb7a5","#e63946","koi","koi","紅白相間的優雅巨人，鰭像絲綢一樣飄。分數是全池最高之一，但重量一樣驚人：紙網撈一隻扣 130 耐久，夜市紙網（耐久 100）根本撈不起來，升級紙網或用魚網才行。"],
     ["閃電黑金魚","#17141f","#2b2438","#ffd43b","lightning","lightning","通體漆黑、身上有金色閃電紋，游速極快還會突然轉向。只在 60 秒限時挑戰出現，撈到牠 +5 秒！"],
     ["小綠龜","#57a773","#3d7a52","#2f5d3e","turtle","turtle","夜市撈烏龜攤的逃家小龜，划著四隻小腳慢慢游。撈到牠解鎖特殊成就「撈龜達人」。"],
-    ["修網小螃蟹","#ff8c69","#e4572e","#ffd6c2","crab","crab","圓滾滾的珊瑚粉小螃蟹，揮著大鉗子橫著走，背殼上還有一個奶油色小愛心。只在經典模式出現，撈到牠會用鉗子把紙網修好：紙網耐久 +15，而且可以超過原本上限！"] ]
+    ["修網小螃蟹","#ff8c69","#e4572e","#ffd6c2","crab","crab","圓滾滾的珊瑚粉小螃蟹，揮著大鉗子橫著走，背殼上還有一個奶油色小愛心。只在經典模式出現，撈到牠會用鉗子把紙網修好：紙網耐久 +15，而且可以超過原本上限！"],
+    ["檸檬水母","#ffe93c","#7bf1c0","#2ec4a6","jelly","jelly","通體呈亮麗透明的鮮檸黃與薄荷綠，傘蓋內不斷折射出細密的小光點，游動時搖頭晃腦，像一杯剛倒滿、正在滋滋冒泡的夏日冰鎮汽水。小心：撈到牠會扣 1500 分，本局金幣再扣 500；整局結算時金幣如果是負數，差額會從之前存的金幣扣除（扣到 0 為止），看到牠請繞開！"] ]
 ];
 var SPECIES = [];
 FISH_DATA.forEach(function(list, cat){
@@ -1022,7 +1023,11 @@ var SPECIAL_INFO = {
   "巨無霸錦鯉":   { kind:"giant",     score:1000, coins:400, sell:300, catchRate:.52, size:58, weight:130, drain:17, speed:34,  sense:104, fleeMul:0.4,  rank:6.6, tankScale:1.4 },
   "閃電黑金魚":   { kind:"lightning", score:420,  coins:180, sell:130, catchRate:.5,  size:36, weight:2,  drain:0,  speed:152, sense:190, fleeMul:1.7,  rank:5.6, tankScale:1 },
   "小綠龜":       { kind:"turtle",    score:260,  coins:110, sell:80,  catchRate:.8,  size:40, weight:11, drain:5,  speed:26,  sense:88,  fleeMul:0.3,  rank:4.6, tankScale:1.05 },
-  "修網小螃蟹":   { kind:"crab",      score:180,  coins:70,  sell:50,  catchRate:.8,  size:38, weight:2,  drain:0,  speed:38,  sense:96,  fleeMul:0.45, rank:4.3, tankScale:1.05 }
+  "修網小螃蟹":   { kind:"crab",      score:180,  coins:70,  sell:50,  catchRate:.8,  size:38, weight:2,  drain:0,  speed:38,  sense:96,  fleeMul:0.45, rank:4.3, tankScale:1.05 },
+  /* 檸檬水母：扣分陷阱。score/coins 為負值僅作標示，實際扣款在 catchFish 處理：
+     分數直接 -1500（可以變負分）；本局金幣固定 -500（可以變負數），
+     整局結算仍為負數時，差額在 endGame 從之前存的金幣扣除（扣到 0 為止） */
+  "檸檬水母":     { kind:"jelly",     score:-1500, coins:-500, sell:30, catchRate:.9,  size:40, weight:2,  drain:0,  speed:30,  sense:70,  fleeMul:0.25, rank:0.5, tankScale:1.05 }
 };
 SPECIES.forEach(function(sp){
   var info = SPECIAL_INFO[sp.name];
@@ -1041,6 +1046,7 @@ var ACHIEVEMENTS = [
   { id:"giant",    medal:"🏋️", name:"巨無霸征服者", desc:"撈起巨無霸錦鯉，紙網居然沒破" },
   { id:"lightning",medal:"⚡", name:"閃電捕手",     desc:"抓住游速極快的閃電黑金魚" },
   { id:"crab",     medal:"🦀", name:"修網小幫手",   desc:"撈到修網小螃蟹，紙網耐久 +15" },
+  { id:"jelly",    medal:"🍋", name:"酸溜溜的教訓", desc:"撈到檸檬水母，被扣 1500 分和 500 金幣" },
   { id:"album30",  medal:"📚", name:"圖鑑收藏家",   desc:"圖鑑集齊 30 種金魚", need:30 },
   { id:"album50",  medal:"👑", name:"圖鑑大師",     desc:"圖鑑集齊 50 種金魚，離夜市傳說攤主只差一步", need:50 }
 ];
@@ -1857,7 +1863,7 @@ function isDarkHex(hex){
 }
 
 
-/* ================= 畫特殊訪客（巨無霸錦鯉、閃電黑金魚、小綠龜、修網小螃蟹） ================= */
+/* ================= 畫特殊訪客（巨無霸錦鯉、閃電黑金魚、小綠龜、修網小螃蟹、檸檬水母） ================= */
 function drawSpecialCreature(ctx, sp, x, y, angle, len, t, silhouette){
   function C(c){ return silhouette ? "#241a4d" : c; }
   ctx.save();
@@ -1867,6 +1873,113 @@ function drawSpecialCreature(ctx, sp, x, y, angle, len, t, silhouette){
   ctx.scale(len / 34, len / 34);
   ctx.lineJoin = "round"; ctx.lineCap = "round";
   var wag = Math.sin(t * 5.2);
+
+  if (sp.kind === "jelly"){ /* 檸檬水母：傘蓋永遠朝上，搖頭晃腦地漂，觸手在下方滋滋冒泡 */
+    ctx.restore(); ctx.save();
+    ctx.translate(x, y + Math.sin(t * 4.2) * 1.7);
+    ctx.rotate(Math.sin(t * 3.1) * 0.17 + Math.cos(angle) * 0.2);
+    ctx.scale(len / 34, len / 34);
+    ctx.lineJoin = "round"; ctx.lineCap = "round";
+    var pulse = Math.sin(t * 4.2);
+    ctx.scale(1 - pulse * 0.055, 1 + pulse * 0.065); /* 傘蓋一縮一放地推進 */
+    if (!silhouette){ ctx.shadowColor = "rgba(255,233,60,.85)"; ctx.shadowBlur = 14; }
+    /* 細長觸手：檸黃與薄荷綠交錯，波浪擺動 */
+    for (var ti = 0; ti < 6; ti++){
+      var tx0 = -12.5 + ti * 5;
+      var sway = Math.sin(t * 5 + ti * 1.35) * 3.4;
+      ctx.strokeStyle = C(ti % 2 ? "rgba(46,196,166,.75)" : "rgba(255,214,64,.85)");
+      ctx.lineWidth = 3.1;
+      ctx.beginPath(); ctx.moveTo(tx0, 1);
+      ctx.bezierCurveTo(tx0 + sway, 8, tx0 - sway, 15, tx0 + sway * 1.25, 23.5);
+      ctx.stroke();
+      ctx.fillStyle = C(ti % 2 ? "rgba(123,241,192,.9)" : "rgba(255,240,140,.95)");
+      ctx.beginPath(); ctx.arc(tx0 + sway * 1.25, 24.6, 1.9, 0, Math.PI * 2); ctx.fill();
+    }
+    /* 中央口腕：蓬鬆的汽水泡沫感 */
+    [-6, 0, 6].forEach(function(ox, oi){
+      var osway = Math.sin(t * 4.4 + oi * 2.1) * 2.6;
+      ctx.strokeStyle = C(oi === 1 ? "rgba(255,243,160,.8)" : "rgba(167,243,208,.8)");
+      ctx.lineWidth = 5.2;
+      ctx.beginPath(); ctx.moveTo(ox, 0);
+      ctx.bezierCurveTo(ox + osway, 6, ox - osway, 11, ox + osway * 1.2, 17.5);
+      ctx.stroke();
+    });
+    /* 傘蓋：鮮檸黃漸層到薄荷綠，半透明 */
+    var jg = ctx.createLinearGradient(0, -17, 0, 5);
+    if (silhouette){ jg.addColorStop(0, C("#000")); jg.addColorStop(1, C("#000")); }
+    else {
+      jg.addColorStop(0, "rgba(255,246,150,.95)");
+      jg.addColorStop(.52, "rgba(255,233,60,.88)");
+      jg.addColorStop(1, "rgba(123,241,192,.78)");
+    }
+    ctx.fillStyle = jg;
+    ctx.beginPath();
+    ctx.moveTo(-15.5, 2.5);
+    ctx.bezierCurveTo(-16, -8, -9, -16.5, 0, -16.5);
+    ctx.bezierCurveTo(9, -16.5, 16, -8, 15.5, 2.5);
+    /* 裙邊波浪 */
+    for (var si = 0; si < 5; si++){
+      var sx1 = 15.5 - (si + .5) * 6.2, sx2 = 15.5 - (si + 1) * 6.2;
+      ctx.quadraticCurveTo(sx1, 6.4 + Math.sin(t * 6 + si * 1.4) * 1.1, sx2, 2.5);
+    }
+    ctx.closePath(); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = C("rgba(20,160,130,.75)"); ctx.lineWidth = 2;
+    ctx.stroke();
+    if (!silhouette){
+      ctx.save(); ctx.clip();
+      /* 傘蓋內折射的細密小光點，忽明忽滅 */
+      var dots = [[-10,-9,1.5],[-5,-13,1.2],[1,-10,1.7],[7,-13,1.2],[11,-7,1.4],
+                  [-12,-3,1.1],[-2,-5,1.3],[5,-4,1.1],[12,-1,1.2],[-7,-1,1],[3,-14.5,1]];
+      dots.forEach(function(d, di){
+        ctx.globalAlpha = .45 + .55 * Math.abs(Math.sin(t * 4.6 + di * 1.73));
+        ctx.fillStyle = di % 3 === 0 ? "#ffffff" : (di % 3 === 1 ? "#fff7ae" : "#a7f3d0");
+        ctx.beginPath(); ctx.arc(d[0], d[1], d[2], 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      /* 汽水氣泡在傘蓋裡滋滋往上冒 */
+      ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.lineWidth = 1.1;
+      for (var bi2 = 0; bi2 < 7; bi2++){
+        var bx2 = -11 + bi2 * 3.7 + Math.sin(t * 3 + bi2 * 2.4) * 1.2;
+        var by2 = 2.5 - ((t * 9 + bi2 * 4.7) % 15);
+        ctx.globalAlpha = .35 + .5 * (1 - (2.5 - by2) / 15);
+        ctx.beginPath(); ctx.arc(bx2, by2, 1 + (bi2 % 3) * .55, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      /* 高光 */
+      ctx.fillStyle = "rgba(255,255,255,.55)";
+      ctx.beginPath(); ctx.ellipse(-6.5, -11.5, 5.4, 2.7, -.55, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      /* 頭頂一小片檸檬，像汽水杯緣的裝飾 */
+      ctx.save(); ctx.translate(10.5, -14.5); ctx.rotate(.65 + Math.sin(t * 3.1) * .12);
+      ctx.fillStyle = "#ffd60a";
+      ctx.beginPath(); ctx.arc(0, 0, 5.2, Math.PI, 0); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#fff3a0";
+      ctx.beginPath(); ctx.arc(0, 0, 4.1, Math.PI, 0); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "#f4b400"; ctx.lineWidth = 1;
+      [-2.6, 0, 2.6].forEach(function(lx2){
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(lx2, -3.6); ctx.stroke();
+      });
+      ctx.restore();
+      /* 臉：圓眼睛＋酸溜溜的小嘴＋薄荷腮紅 */
+      [-5.6, 5.6].forEach(function(ex){
+        ctx.fillStyle = "#fff";
+        ctx.beginPath(); ctx.arc(ex, -4.2, 3.1, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#14532d";
+        ctx.beginPath(); ctx.arc(ex + Math.cos(angle) * .8, -4.2, 1.85, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#fff";
+        ctx.beginPath(); ctx.arc(ex + .7, -5.1, .7, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.strokeStyle = "rgba(20,83,45,.9)"; ctx.lineWidth = 1.7;
+      ctx.beginPath(); ctx.arc(0, .4, 2.1, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = "rgba(46,196,166,.5)";
+      [-10.6, 10.6].forEach(function(cx3){
+        ctx.beginPath(); ctx.ellipse(cx3, -1, 3.1, 1.9, 0, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+    ctx.restore();
+    return;
+  }
 
   if (sp.kind === "giant"){ /* 巨無霸錦鯉 */
     /* 飄逸尾鰭 */
@@ -3286,7 +3399,7 @@ function drawFish(ctx, sp, x, y, angle, len, t, silhouette){
 var PW = 420, PH = 540;
 var pond = $("pond"), pctx = pond.getContext("2d");
 var fishes = [], particles = [], floaters = [], ripples = [], bubbles = [];
-var game = { playing:false, mode:"timed", timeLeft:60, playTime:0, netsLeft:8, score:0, caught:[], coinsEarned:0, newSpecies:[],
+var game = { playing:false, mode:"timed", timeLeft:60, playTime:0, netsLeft:8, score:0, caught:[], coinsEarned:0, savedCoinDeduction:0, lastJellyCoinPenalty:0, newSpecies:[],
 newAchievements:[], netDur:100, netMax:100, brokenUntil:0, aiming:false, scoopAnim:0,
 soak:0, pendingEnd:false, specialTimer:9, dragWarnAt:0, heavyWarnAt:0, rippleAt:0, rippleX:0, rippleY:0};
 var selectedMode = state.mode === "classic" ? "classic" : "timed";
@@ -3329,12 +3442,14 @@ fishes.forEach(function(f){ f.x = rand(50,PW-50); f.y = rand(70,PH-80);});
 seedPond();
 
 /* 特殊訪客：偶爾游進魚池（同一種同時只出現一隻，池裡最多兩隻特殊）
-   閃電黑金魚只在 60 秒限時挑戰出現；修網小螃蟹只在經典模式出現 */
+   閃電黑金魚只在 60 秒限時挑戰出現；修網小螃蟹只在經典模式出現；
+   檸檬水母兩種模式都會出現，是扣 1500 分＋500 金幣的陷阱 */
 var SPECIAL_SPAWN = [
 { name:"巨無霸錦鯉", w:30, modes:["timed","classic"], msg:"巨無霸錦鯉！1000 分，紙網耐久 -130！" },
 { name:"閃電黑金魚", w:40, modes:["timed"], msg:"閃電黑金魚出現！撈到 +5 秒，抓得住嗎？" },
 { name:"修網小螃蟹", w:40, modes:["classic"], msg:"修網小螃蟹出現！撈到修復紙網耐久 +15" },
-{ name:"小綠龜", w:30, modes:["timed","classic"], msg:"小綠龜游過來了！撈到解鎖成就" }
+{ name:"小綠龜", w:30, modes:["timed","classic"], msg:"小綠龜游過來了！撈到解鎖成就" },
+{ name:"檸檬水母", w:35, modes:["timed","classic"], msg:"檸檬水母出現！撈到扣 1500 分＋500 金幣，小心避開！" }
 ];
 function spawnSpecial(){
 var present = fishes.filter(function(f){ return f.sp.kind; });
@@ -3353,8 +3468,8 @@ if (!sp) return;
 spawnFish(sp);
 var f = fishes[fishes.length - 1];
 ripples.push({ x:f.x, y:f.y, t0:elapsed, maxR:70, alpha:.7 });
-showBanner(pick.msg, sp.kind === "giant", 2100);
-sfx(sp.kind === "giant" ? "warn" : "ding");
+showBanner(pick.msg, sp.kind === "giant" || sp.kind === "jelly", sp.kind === "jelly" ? 2400 : 2100);
+sfx(sp.kind === "giant" || sp.kind === "jelly" ? "warn" : "ding");
 updateBigNetBtn();
 }
 
@@ -3369,6 +3484,7 @@ f.angle += Math.sin(f.wob*0.7) * dt * cat.wander;
 if (f.sp.name === "布丁") f.angle += Math.sin(elapsed*5.2 + f.wob*3) * dt * 1.5; /* 布丁晃來晃去 */
 if (f.sp.name === "楊巴") f.angle += Math.sin(elapsed*6.4 + f.wob*3) * dt * 0.95; /* 楊巴屁股左右用力扭，游得笨拙又討喜 */
 if (f.sp.name.indexOf("皮克西") === 0) f.angle += Math.sin(elapsed*3.4 + f.wob*4) * dt * 1.1; /* 皮克西靈活轉向 */
+if (f.sp.kind === "jelly") f.angle += Math.sin(elapsed*2.7 + f.wob*3) * dt * 1.7; /* 檸檬水母搖頭晃腦，漂移方向飄忽不定 */
 /* 閃電黑金魚：突然轉向竄游，方向完全猜不到 */
 if (f.sp.kind === "lightning"){
 f.turnT -= dt;
@@ -3455,6 +3571,7 @@ var sp = (f.sp.speed || cat.speed) * f.speedMul *
 if (f.sp.name.indexOf("皮克西") === 0) sp *= 1.12 + Math.max(0, Math.sin(elapsed*2.3 + f.wob*2)) * 0.38; /* 皮克西一陣一陣竄游，仍撈得到 */
 if (f.sp.name === "布丁") sp *= 0.92;
 if (f.sp.name === "楊巴") sp *= 0.8; /* 楊巴短圓肥厚又呆愣，逃跑也慢半拍 */
+if (f.sp.kind === "jelly") sp *= 0.72 + Math.max(0, Math.sin(elapsed*4.2 + f.wob)) * 0.62; /* 水母傘蓋一縮一放，一陣一陣往前漂 */
 if (f.dash > 0) sp *= f.sp.kind === "crab" ? 1.35 : 1.5 + ci*0.18;
 sp = Math.min(sp, f.sp.kind === "lightning" ? 330 : 340);
 f.x += vx/len * sp * dt;
@@ -3586,6 +3703,10 @@ drawFish(pctx, f.sp, f.x, f.y, f.angle, spSize(f.sp)*1.42, elapsed + f.wob, fals
 if (f.sp.kind === "crab" && Math.random() < 0.1){
 particles.push({ x:f.x+rand(-18,18), y:f.y+rand(-12,8), vx:rand(-10,10), vy:rand(-30,-14),
 life:0, max:rand(.4,.8), r:rand(1.3,2.6), color:Math.random()<0.5 ? "#ffb3c7" : "#ffffff"});
+}
+if (f.sp.kind === "jelly" && Math.random() < 0.35){ /* 汽水氣泡滋滋往上冒 */
+particles.push({ x:f.x+rand(-16,16), y:f.y+rand(-8,14), vx:rand(-9,9), vy:rand(-46,-24),
+life:0, max:rand(.45,.85), r:rand(1.2,2.7), color:Math.random()<0.5 ? "#fff7ae" : "#a7f3d0"});
 }
 if (f.sp.kind === "lightning" && Math.random() < 0.3){
 particles.push({ x:f.x+rand(-16,16), y:f.y+rand(-10,10), vx:rand(-16,16), vy:rand(-26,-8),
@@ -3812,7 +3933,8 @@ function startGame(){
 var nt = netById(state.equippedNet);
 game.mode = selectedMode;
 game.playing = true; game.timeLeft = 60; game.playTime = 0; game.netsLeft = 8; game.score = 0;
-game.caught = []; game.coinsEarned = 0; game.newSpecies = []; game.newAchievements = [];
+game.caught = []; game.coinsEarned = 0; game.savedCoinDeduction = 0; game.lastJellyCoinPenalty = 0;
+game.newSpecies = []; game.newAchievements = [];
 game.soak = 0; game.pendingEnd = false; game.specialTimer = rand(6.5, 10);
 game.netMax = nt.dur; game.netDur = nt.dur; game.brokenUntil = 0; game.aiming = false;
 bigNetSweep = null; bigNetArmedUntil = 0;
@@ -3836,6 +3958,14 @@ if (window.trackGameEvent) trackGameEvent("game_end", {
 mode: game.mode, score: game.score,
 fish_count: game.caught.length, duration_seconds: Math.round(game.playTime)
 });
+/* 整局金幣結算：本局淨額為負數（例如撈到檸檬水母 -500 又沒賺回來），
+   差額從之前存的金幣扣除，存的不夠就扣到 0 為止，不會變負存款。
+   遊玩中 state.coins 只含本局正收益（見 applyGameCoins），所以這裡扣的是存款本身，不會重複扣。 */
+game.savedCoinDeduction = 0;
+if (game.coinsEarned < 0){
+game.savedCoinDeduction = Math.min(state.coins, -game.coinsEarned);
+state.coins -= game.savedCoinDeduction;
+}
 state.games++;
 if (game.mode === "classic"){ if (game.score > state.bestClassic) state.bestClassic = game.score; }
 else if (game.score > state.bestScore) state.bestScore = game.score;
@@ -3849,7 +3979,7 @@ updateStats(); updateBigNetBtn();
 showResult(early);
 musicMode("result");
 var maxCat = -1;
-game.caught.forEach(function(sp){ if (sp.cat > maxCat) maxCat = sp.cat;});
+game.caught.forEach(function(sp){ if (sp.cat < 7 && sp.cat > maxCat) maxCat = sp.cat;});
 sfx("result", { caught:game.caught.length, cat:maxCat });
 }
 function breakNet(){
@@ -3919,7 +4049,7 @@ floaters.push({ text:"撈空了…", x:net.x, y:net.y-52, t0:elapsed, color:"#d9
 sfx("miss");
 return;
 }
-var caughtCats = [], caughtKinds = [], anyNew = false, escaped = 0;
+var caughtCats = [], caughtKinds = [], anyNew = false, escaped = 0, caughtJelly = false;
 /* 巨無霸錦鯉太重：撈一隻扣紙網耐久 130（weight），剩餘耐久不足 130 就撈不起來，
    基本款夜市紙網耐久只有 100，永遠撈不起牠，只能升級紙網或用魚網 */
 var giantFish = null;
@@ -3943,7 +4073,8 @@ var chance = spCatchRate(f.sp) + (1 - d/R)*0.18;
 if (f.sp.kind === "giant") chance *= 0.72 + 0.28*clamp(game.netDur/game.netMax,0,1);
 if (Math.random() < chance){
 if (!state.album[f.sp.id]) anyNew = true;
-caughtCats.push(f.sp.cat);
+if (f.sp.kind === "jelly") caughtJelly = true;
+else caughtCats.push(f.sp.cat);
 caughtKinds.push(f.sp.kind || "");
 catchFish(f);
 } else {
@@ -3959,7 +4090,8 @@ life:0, max:rand(.4,.7), r:rand(1.4,2.8), color:"#e6fdff"});
 });
 if (caughtCats.length)
 sfx("catch", { cat:Math.min(6, Math.max.apply(null, caughtCats)), count:caughtCats.length, isNew:anyNew });
-else if (escaped) sfx("escape");
+if (caughtJelly) sfx("error"); /* 檸檬水母：酸溜溜的下降音，不跟慶祝音混在一起 */
+else if (!caughtCats.length && escaped) sfx("escape");
 /* 撈起的重量最後才壓上紙網：錦鯉一隻扣 130（不另加基本撈起消耗），
    同網的其他魚再加上牠們的重量；耐久不足時錦鯉已掙脫，但這一下還是把紙網壓破 */
 var load = giantFish ? 0 : 6;
@@ -3976,15 +4108,35 @@ floaters.push({ text:"好重！！紙網耐久 -" + giantCost, x:net.x, y:net.y-
 damageNet(load);
 }
 
+/* 本局金幣增減：coinsEarned 是整局淨額，可以為負（檸檬水母 -500）。
+   遊玩中 state.coins 只反映淨額的正數部分——先賺後扣會把本局收益收回，
+   先扣後賺則先抵銷欠額、賺超過 0 的部分才進存款。
+   整局結束淨額仍為負時，差額在 endGame 從之前存的金幣扣除。 */
+function applyGameCoins(delta){
+var before = Math.max(0, game.coinsEarned);
+game.coinsEarned += delta;
+var after = Math.max(0, game.coinsEarned);
+state.coins = Math.max(0, state.coins + (after - before));
+}
 function catchFish(f, opts){
 opts = opts || {};
 fishes.splice(fishes.indexOf(f), 1);
 if (!opts.bigNet && fishes.length + spawnQueue.length < 13) spawnQueue.push(elapsed + rand(0.5,1.4));
 var cat = CATS[f.sp.cat];
 game.caught.push(f.sp);
+var isJelly = f.sp.kind === "jelly";
+var jellyCoinPenalty = 0;
+if (isJelly){
+/* 檸檬水母陷阱：分數直接扣 1500（可以變負分）；
+   本局金幣固定扣 500（可以變負數），整局結算為負時差額扣之前存的金幣 */
+game.score -= 1500;
+jellyCoinPenalty = 500;
+applyGameCoins(-jellyCoinPenalty);
+game.lastJellyCoinPenalty = jellyCoinPenalty;
+} else {
 game.score += spScore(f.sp);
-game.coinsEarned += spCoins(f.sp);
-state.coins += spCoins(f.sp);
+applyGameCoins(spCoins(f.sp));
+}
 state.totalCaught++;
 state.owned[f.sp.id] = ownedCount(f.sp.id) + 1;
 var isNew =!state.album[f.sp.id];
@@ -3994,19 +4146,25 @@ if (!state.firstCaught[f.sp.id]) state.firstCaught[f.sp.id] = todayStr();
 game.newSpecies.push(f.sp);
 }
 save(); updateStats(); updateHud(); renderCaughtList();
-if (!opts.quiet) floaters.push({ text:""+f.sp.name+" +"+spCoins(f.sp)+"金幣",
+if (!opts.quiet && isJelly){
+floaters.push({ text:"檸檬水母 -1500 分！", x:f.x, y:f.y-36, t0:elapsed, color:"#ffe93c", size:21});
+floaters.push({ text: "金幣 -" + jellyCoinPenalty + (game.coinsEarned < 0 ? "（本局 " + game.coinsEarned + "）" : ""),
+x:f.x, y:f.y-62, t0:elapsed, color:"#ffb3ba", size:16});
+} else if (!opts.quiet) floaters.push({ text:""+f.sp.name+" +"+spCoins(f.sp)+"金幣",
 x:f.x, y:f.y-30, t0:elapsed,
 color: f.sp.cat>=6? "#ffe29a": (f.sp.cat===5? "#b8f1e4": (f.sp.cat===3? "#ffc2d9": (f.sp.cat>=2? "#ffd6ff": "#ffffff"))),
 size: f.sp.cat>=3? 21: 17});
-for (var i=0;i<(opts.quiet?8:(f.sp.cat>=6?46:(f.sp.cat===5?34:(f.sp.cat>=3?26:16))));i++){
+for (var i=0;i<(opts.quiet?8:(isJelly?30:(f.sp.cat>=6?46:(f.sp.cat===5?34:(f.sp.cat>=3?26:16)))));i++){
 particles.push({ x:f.x, y:f.y, vx:rand(-120,120), vy:rand(-190,-30), life:0,
 max:rand(.6,1.2), r:rand(1.8,3.8),
-color:["#ffc93c","#ff70a6","#4cc9f0","#ffffff"][i%4]});
+color: isJelly ? ["#ffe93c","#7bf1c0","#ffffff","#a7f3d0"][i%4]
+               : ["#ffc93c","#ff70a6","#4cc9f0","#ffffff"][i%4]});
 }
 /* 特殊成就解鎖 */
 var achId = f.sp.kind === "turtle" ? "turtle" :
             f.sp.kind === "giant" ? "giant" :
             f.sp.kind === "crab" ? "crab" :
+            f.sp.kind === "jelly" ? "jelly" :
             f.sp.kind === "lightning" ? "lightning" : null;
 if (achId && !state.achievements[achId]){
 state.achievements[achId] = true;
@@ -4059,6 +4217,10 @@ showBanner("撈到小綠龜！成就解鎖", false, 2200);
 showBanner("抓住閃電黑金魚！+5 秒", false, 1900);
 } else if (f.sp.kind === "crab"){
 showBanner("修網小螃蟹！紙網耐久 +15", false, 2000);
+} else if (f.sp.kind === "jelly"){
+showBanner("撈到檸檬水母！-1500 分，金幣 -" + jellyCoinPenalty +
+(game.coinsEarned < 0 ? "（本局金幣 " + game.coinsEarned + "，結算時從存的金幣扣）" : "") +
+(isNew ? "（圖鑑新朋友＋成就解鎖）" : ""), true, 2600);
 } else if (f.sp.cat >= 6){
 showBanner("傳說金魚！"+f.sp.name+"！", true, 2200);
 } else if (f.sp.cat === 5){
@@ -4076,12 +4238,15 @@ return !!bigNetSweep && (elapsed - bigNetSweep.t0) < BIG_NET_ANIM;
 }
 function updateBigNetBtn(){
 var btn = $("bigNetBtn");
-var rareHere = game.playing && fishes.some(function(f){ return f.sp.cat >= 4;});
+/* 檸檬水母不算稀有魚：牠在池裡時魚網按鈕不發光，按下去還會先跳警告確認 */
+var rareHere = game.playing && fishes.some(function(f){ return f.sp.cat >= 4 && f.sp.kind !== "jelly";});
+var jellyHere = game.playing && fishes.some(function(f){ return f.sp.kind === "jelly";});
 var armed = game.playing && elapsed < bigNetArmedUntil;
 btn.disabled = !game.playing || state.bigNets <= 0 || bigNetSweeping() || !fishes.length;
 btn.className = "bignet-btn" + (armed ? " armed" : (rareHere && state.bigNets > 0 ? " hot" : ""));
 if (bigNetSweeping()) btn.textContent = "魚網掃過魚池…";
 else if (armed) btn.textContent = "確定使用？抓全池 " + fishes.length + " 隻，再點一次";
+else if (jellyHere && state.bigNets > 0) btn.textContent = "使用魚網 ×" + state.bigNets + "（小心！池裡有檸檬水母）";
 else if (rareHere && state.bigNets > 0) btn.textContent = "使用魚網 ×" + state.bigNets + "（池裡有稀有魚！）";
 else btn.textContent = "使用魚網 ×" + state.bigNets;
 }
@@ -4109,28 +4274,42 @@ color:["#ffc93c","#8be9e2","#ffffff","#ff70a6"][j%4]});
 }
 ripples.push({ x:PW/2, y:PH/2, t0:elapsed});
 var gained = game.coinsEarned - coinsBefore;
-var hasLegend = list.some(function(f){ return f.sp.cat >= 6;});
+var hasLegend = list.some(function(f){ return f.sp.cat === 6;});
 var hasPoem = list.some(function(f){ return f.sp.cat === 5;});
 var hasDream = list.some(function(f){ return f.sp.cat === 4;});
 var hasSweet = list.some(function(f){ return f.sp.cat === 3;});
 var hasGiant = list.some(function(f){ return f.sp.kind === "giant";});
 var hasTurtle = list.some(function(f){ return f.sp.kind === "turtle";});
 var hasCrab = list.some(function(f){ return f.sp.kind === "crab";});
+var hasJelly = list.some(function(f){ return f.sp.kind === "jelly";});
+var jellyNote = hasJelly ? "（含檸檬水母！-1500 分" +
+(game.lastJellyCoinPenalty > 0 ? "，金幣 -" + game.lastJellyCoinPenalty : "") +
+(game.coinsEarned < 0 ? "，本局金幣 " + game.coinsEarned : "") + "）" : "";
 var newCount = game.newSpecies.length - newBefore;
 if (hasLegend){
-var legendName = list.filter(function(f){ return f.sp.cat >= 6;})
+var legendName = list.filter(function(f){ return f.sp.cat === 6;})
 .map(function(f){ return f.sp.name;}).join("、");
-showBanner("傳說金魚入手！" + legendName + "！魚網抓到 " + list.length + " 隻", true, 2600);
+showBanner("傳說金魚入手！" + legendName + "！魚網抓到 " + list.length + " 隻" + jellyNote, true, 2600);
 } else {
-showBanner("魚網大豐收！抓到 " + list.length + " 隻 +" + gained + " 金幣" +
-(hasGiant ? "（含巨無霸錦鯉！）" : (hasCrab ? "（含修網小螃蟹！紙網耐久 +15）" : (hasTurtle ? "（含小綠龜！）" : (hasPoem ? "（含詩意魚！）" : (hasDream ? "（含夢幻魚！）" : (hasSweet ? "（含甜夢魚！）" : "")))))) + (newCount ? "・新圖鑑 ×" + newCount : ""), false, 2200);
+showBanner("魚網大豐收！抓到 " + list.length + " 隻 " + (gained >= 0 ? "+" : "") + gained + " 金幣" +
+(hasGiant ? "（含巨無霸錦鯉！）" : (hasCrab ? "（含修網小螃蟹！紙網耐久 +15）" : (hasTurtle ? "（含小綠龜！）" : (hasPoem ? "（含詩意魚！）" : (hasDream ? "（含夢幻魚！）" : (hasSweet ? "（含甜夢魚！）" : "")))))) + jellyNote + (newCount ? "・新圖鑑 ×" + newCount : ""), hasJelly, hasJelly ? 2600 : 2200);
 }
+if (hasJelly) sfx("error");
 updateStats(); updateHud(); updateBigNetBtn();
 sfx("bigNet", { legend:hasLegend, poem:hasPoem, dream:hasDream, sweet:hasSweet, count:list.length });
 }
 $("bigNetBtn").addEventListener("click", function(){
 if (!game.playing || state.bigNets <= 0 || bigNetSweeping() || !fishes.length) return;
-var rareHere = fishes.some(function(f){ return f.sp.cat >= 4;});
+var rareHere = fishes.some(function(f){ return f.sp.cat >= 4 && f.sp.kind !== "jelly";});
+var jellyHere = fishes.some(function(f){ return f.sp.kind === "jelly";});
+/* 池裡有檸檬水母：魚網抓全池也會撈到牠扣 1500 分，先警告確認 */
+if (jellyHere && elapsed >= bigNetArmedUntil){
+bigNetArmedUntil = elapsed + 3;
+updateBigNetBtn();
+sfx("warn");
+toast("池裡有檸檬水母！魚網抓全池也會撈到牠，扣 1500 分和 500 金幣，確定要用再點一次");
+return;
+}
 /* 池裡有夢幻／詩意／傳說魚就立刻用；沒有的話先二次確認，避免誤觸浪費 */
 if (!rareHere && elapsed >= bigNetArmedUntil){
 bigNetArmedUntil = elapsed + 3;
@@ -7670,12 +7849,16 @@ $("resultTankScene").className = "tank-scene " + tank.cls;
 $("resultTankName").textContent = tank.name;
 $("resCaught").textContent = game.caught.length + " 隻";
 $("resScore").textContent = game.score;
-$("resCoins").textContent = "+" + game.coinsEarned;
+$("resCoins").textContent = (game.coinsEarned >= 0 ? "+" : "") + game.coinsEarned;
 $("resRarest").innerHTML = rare
 ? "最稀有戰利品：<b>" + rare.name + "</b>" +
-(rare.kind === "giant"? "<br>巨無霸錦鯉入手，紙網居然撐住了！" : (rare.kind === "crab"? "<br>修網小螃蟹入手，紙網被牠修得更耐用了！" : (rare.kind === "turtle"? "<br>小綠龜入手，成就解鎖！" : (rare.kind === "lightning"? "<br>閃電黑金魚入手，手速驚人！" : (rare.cat >= 6? "<br>傳說金魚入手，這一定要分享到脆！": (rare.cat === 5? "<br>詩意金魚入手，優雅又難撈！": (rare.cat === 3? "<br>甜夢金魚入手，甜甜的戰利品！": "")))))))
+(rare.kind === "giant"? "<br>巨無霸錦鯉入手，紙網居然撐住了！" : (rare.kind === "crab"? "<br>修網小螃蟹入手，紙網被牠修得更耐用了！" : (rare.kind === "turtle"? "<br>小綠龜入手，成就解鎖！" : (rare.kind === "lightning"? "<br>閃電黑金魚入手，手速驚人！" : (rare.kind === "jelly"? "<br>檸檬水母入手……分數被汽水泡泡沖走了，圖鑑倒是收集到了！" : (rare.cat >= 6? "<br>傳說金魚入手，這一定要分享到脆！": (rare.cat === 5? "<br>詩意金魚入手，優雅又難撈！": (rare.cat === 3? "<br>甜夢金魚入手，甜甜的戰利品！": ""))))))))
 : "小提示：等魚游到網子正中心再放開，成功率最高。";
 var newLines = [];
+if (game.coinsEarned < 0)
+newLines.push(game.savedCoinDeduction >= -game.coinsEarned
+? "本局金幣為負數，已從之前存的金幣扣除 " + game.savedCoinDeduction
+: "本局金幣為負數，之前存的金幣已扣到 0（實際扣除 " + game.savedCoinDeduction + "）");
 if (game.newSpecies.length)
 newLines.push("圖鑑新朋友：" + game.newSpecies.map(function(s){ return s.name;}).join("、") +
 "（圖鑑 " + albumCount() + "/" + SPECIES.length + "）");
@@ -7746,7 +7929,7 @@ sfx("tick", { last:secLeft === 1 });
 }
 }
 }
-/* 特殊訪客計時：偶爾游進一隻錦鯉／閃電魚（限時）／小螃蟹（經典）／小綠龜 */
+/* 特殊訪客計時：偶爾游進一隻錦鯉／閃電魚（限時）／小螃蟹（經典）／小綠龜／檸檬水母 */
 if (game.playing && !game.pendingEnd){
 game.specialTimer -= dt;
 if (game.specialTimer <= 0){
