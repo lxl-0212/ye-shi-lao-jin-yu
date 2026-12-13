@@ -332,6 +332,89 @@
     font-size:8px; letter-spacing:.55em; }
   .tank-palace .tank-name{ background:rgba(84,12,16,.68); border-color:rgba(255,220,130,.9); color:#ffeec2; }
 
+  /* 人魚豎琴缸：珍珠母貝虹彩框＋銀白流線 */
+  .tank-harp{ padding:9px; border-radius:28px;
+    background:linear-gradient(150deg,#fdf3f7,#f6c9dd 30%,#bfe3f2 58%,#e7d7f7 82%,#fdf3f7);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.95), inset 0 -5px 0 rgba(120,90,160,.35),
+      0 0 30px rgba(190,220,255,.55), 0 16px 32px rgba(0,0,0,.38); }
+  .tank-harp canvas{ border-radius:21px; box-shadow:0 0 0 2px rgba(255,255,255,.65); }
+  .tank-harp::before{ top:0; right:18px; content:"♪ ♫"; color:#8a6bb8;
+    font-size:14px; letter-spacing:.35em; text-shadow:0 1px 6px rgba(255,255,255,.9); }
+  .tank-harp::after{ top:-12%; left:8%; width:15%; height:135%; transform:rotate(16deg);
+    border-radius:99px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent); }
+  .tank-harp .tank-name{ background:rgba(38,70,110,.62); border-color:rgba(255,214,235,.9); }
+
+  /* 月桂白鹿缸：白玉框＋月桂葉紋 */
+  .tank-deer{ padding:9px; border-radius:26px;
+    background:radial-gradient(circle at 16px 12px,rgba(140,200,160,.55) 0 4px,transparent 6px) 0 0/52px 36px,
+      linear-gradient(160deg,#fdfdf6,#e9f2df 45%,#b9d8bc 78%,#8fbc96);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.95), inset 0 -5px 0 rgba(60,110,75,.35),
+      0 0 26px rgba(180,230,195,.45), 0 16px 32px rgba(0,0,0,.38); }
+  .tank-deer canvas{ border-radius:19px; box-shadow:0 0 0 2px rgba(255,255,255,.6); }
+  .tank-deer::before{ top:1px; right:16px; content:"☾ ✦"; color:#4d7d5a;
+    font-size:14px; letter-spacing:.35em; text-shadow:0 1px 6px rgba(255,255,255,.9); }
+  .tank-deer::after{ bottom:2px; left:18px; content:"❦ ❦ ❦"; color:rgba(77,125,90,.8);
+    font-size:10px; letter-spacing:.5em; }
+  .tank-deer .tank-name{ background:rgba(24,66,48,.64); border-color:rgba(205,240,210,.9); }
+
+  /* 碎星沙漏缸：水晶銀藍框＋星砂點 */
+  .tank-hourglass{ padding:9px; border-radius:26px;
+    background:radial-gradient(circle at 14px 12px,#fff 0 1.6px,transparent 2.7px) 0 0/50px 34px,
+      radial-gradient(circle at 36px 24px,#cfe4ff 0 1.3px,transparent 2.3px) 0 0/68px 42px,
+      linear-gradient(160deg,#aebfff,#5a6fd6 52%,#2a3578);
+    box-shadow:inset 0 2px 0 rgba(235,242,255,.85), inset 0 -5px 0 rgba(16,22,70,.55),
+      0 0 30px rgba(140,165,255,.6), 0 16px 32px rgba(0,0,0,.42); }
+  .tank-hourglass canvas{ border-radius:19px; box-shadow:0 0 0 2px rgba(205,224,255,.6); }
+  .tank-hourglass::before{ top:2px; right:16px; content:"✦ ★ ✦"; color:#eaf2ff;
+    font-size:12px; letter-spacing:.4em; text-shadow:0 0 10px rgba(190,215,255,.95); }
+  .tank-hourglass::after{ top:-30px; left:-20px; width:100px; height:100px; border-radius:50%;
+    background:radial-gradient(circle,rgba(205,225,255,.5),transparent 68%); }
+  .tank-hourglass .tank-name{ background:rgba(26,33,88,.68); border-color:rgba(190,212,255,.9); }
+
+  /* 聆風小亭缸：青藍琉璃瓦框＋飛簷紋 */
+  .tank-pavilion{ padding:11px; border-radius:22px;
+    background:repeating-linear-gradient(90deg,rgba(10,60,75,.22) 0 3px,transparent 3px 26px),
+      linear-gradient(180deg,#7fd0dc,#2e8aa0 48%,#175263);
+    box-shadow:inset 0 2px 0 rgba(230,252,255,.85), inset 0 -6px 0 rgba(8,45,58,.5),
+      0 0 28px rgba(110,205,220,.45), 0 16px 34px rgba(0,0,0,.42); }
+  .tank-pavilion canvas{ border-radius:14px; box-shadow:0 0 0 2px rgba(190,240,248,.55); }
+  .tank-pavilion::before{ top:1px; left:50%; transform:translateX(-50%); content:"⌒ ⌒ ⌒";
+    color:#e6fbff; font-size:13px; letter-spacing:.5em; line-height:1;
+    text-shadow:0 2px 8px rgba(10,70,90,.8); }
+  .tank-pavilion::after{ bottom:2px; right:18px; content:"◆ ◆ ◆"; color:rgba(210,245,250,.85);
+    font-size:8px; letter-spacing:.55em; }
+  .tank-pavilion .tank-name{ background:rgba(14,62,78,.68); border-color:rgba(170,235,245,.9); }
+
+  /* 冰魄金絲缸：多邊形冰晶切面框＋古銅金棱線 */
+  .tank-icegold{ padding:8px; border-radius:10px;
+    background:repeating-linear-gradient(58deg,rgba(176,141,87,.4) 0 2px,transparent 2px 52px),
+      repeating-linear-gradient(-58deg,rgba(176,141,87,.32) 0 2px,transparent 2px 52px),
+      linear-gradient(140deg,#f6fcff,#cfeaf7 32%,#93c3da 55%,#eaf7fe 78%,#a9cede);
+    box-shadow:inset 0 0 0 2px rgba(176,141,87,.85), inset 0 2px 0 rgba(255,255,255,.95),
+      inset 0 -5px 0 rgba(120,95,55,.4), 0 0 28px rgba(190,225,245,.55), 0 16px 32px rgba(0,0,0,.4); }
+  .tank-icegold canvas{ border-radius:5px; box-shadow:0 0 0 2px rgba(176,141,87,.8); }
+  .tank-icegold::before{ top:0; right:16px; content:"❄ ✦ ❄"; color:#8a6a35;
+    font-size:12px; letter-spacing:.4em; text-shadow:0 1px 6px rgba(255,255,255,.95); }
+  .tank-icegold::after{ top:-12%; left:9%; width:14%; height:135%; transform:rotate(18deg);
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent); }
+  .tank-icegold .tank-name{ background:rgba(24,58,84,.66); border-color:rgba(232,201,140,.95); }
+
+  /* 浮世繪屏風缸：三面折屏木框＋茶色復古濾鏡 */
+  .tank-ukiyoe{ padding:10px; border-radius:8px;
+    background:repeating-linear-gradient(90deg,rgba(46,30,16,.65) 0 4px,transparent 4px 33.333%),
+      linear-gradient(180deg,#96754a,#6f5230 52%,#4c371f);
+    box-shadow:inset 0 2px 0 rgba(255,238,200,.7), inset 0 -6px 0 rgba(30,19,9,.6),
+      0 0 26px rgba(200,160,95,.4), 0 16px 34px rgba(0,0,0,.45); }
+  .tank-ukiyoe canvas{ border-radius:3px; filter:sepia(.22) saturate(.94);
+    box-shadow:0 0 0 2px rgba(232,201,140,.65); }
+  .tank-ukiyoe::before{ top:0; left:50%; transform:translateX(-50%); content:"◠ ◠ ◠";
+    color:#f7e7c3; font-size:13px; letter-spacing:.55em; line-height:1;
+    text-shadow:0 1px 6px rgba(40,25,10,.85); }
+  .tank-ukiyoe::after{ bottom:1px; right:18px; content:"◆ ◆ ◆"; color:rgba(240,214,150,.9);
+    font-size:8px; letter-spacing:.55em; }
+  .tank-ukiyoe .tank-name{ background:rgba(66,44,22,.72); border-color:rgba(240,214,150,.95); color:#fbeed2; }
+
   .shop-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(215px,1fr)); gap:12px; }
   @media (max-width:520px){ .shop-grid{ grid-template-columns:1fr 1fr; } .shop-grid .item{ padding:11px; } }
   .item{ background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.04));
@@ -913,7 +996,13 @@ var TANKS = [
   { id:"tank2", name:"木框攤位缸",   price:850,  cls:"tank-wood",    water:["#43c6b8","#12808a","#0a4f63"], desc:"木框配暖黃燈籠光，像把整個夜市攤位搬回家。" },
   { id:"tank3", name:"櫻花庭院缸",   price:1900, cls:"tank-sakura",  water:["#fff0f6","#ffb7d1","#4fae9d"], desc:"櫻花瓣緩緩飄落，石燈籠和紅橋陪金魚散步。" },
   { id:"tank4", name:"星空夢幻缸",   price:3600, cls:"tank-starry",  water:["#3a2385","#1a0b45","#07021f"], desc:"月光、星星和發光水草，夢幻魚在銀河裡游泳。" },
-  { id:"tank5", name:"皇宮金魚缸",   price:6500, cls:"tank-palace",  water:["#a8e6d5","#1b7f79","#073f3a"], desc:"金框、紅柱與寶石砂石，傳說金魚的皇宮之家。" }
+  { id:"tank5", name:"皇宮金魚缸",   price:6500, cls:"tank-palace",  water:["#a8e6d5","#1b7f79","#073f3a"], desc:"金框、紅柱與寶石砂石，傳說金魚的皇宮之家。" },
+  { id:"tank6", name:"人魚豎琴缸",   price:7200, cls:"tank-harp",    water:["#b9ecf2","#2f9db8","#0b4a6b"], desc:"缸底立著以珍珠母貝與銀白流線雕琢而成的迷你豎琴，琴弦在水中折射出細碎微光，氣泡穿過琴弦上升時，彷彿正在彈奏無聲的深海樂章。" },
+  { id:"tank7", name:"月桂白鹿缸",   price:8400, cls:"tank-deer",    water:["#dcf3e4","#5da88c","#1c4a3c"], desc:"一尊通體如白玉般溫潤的迷你沉睡小鹿靜臥在砂石間，鹿角上纏繞著幾縷細碎的水草，宛如守護整座水底秘境的森林精靈。" },
+  { id:"tank8", name:"碎星沙漏缸",   price:9800, cls:"tank-hourglass", water:["#c9d9ff","#5a6fd6","#1a2158"], desc:"透明水晶沙漏倒臥在細沙中，裡頭裝的不是沙子，而是會隨水流微微閃爍的銀藍色夜光星砂，象徵著水底世界裡靜止卻永恆的溫柔時光。" },
+  { id:"tank9", name:"聆風小亭缸",   price:11500, cls:"tank-pavilion", water:["#c4edf2","#4aa3b8","#154f61"], desc:"飛簷微縮水亭隱匿在水草叢間，琉璃瓦片在水中泛著淡雅的青藍光澤，靜謐優雅，為靈動的魚群留出一處詩意的歇腳之處。" },
+  { id:"tank10", name:"冰魄金絲缸",   price:13200, cls:"tank-icegold", water:["#eaf7ff","#a5d3e8","#2e607e"], desc:"晶瑩剔透的多邊形玻璃缸，棱線處鑲嵌著極細的古銅金金屬邊條，既有冬日冰晶的清冷通透，又帶著秋日麥穗般的溫暖光澤。" },
+  { id:"tank11", name:"浮世繪屏風缸", price:15000, cls:"tank-ukiyoe",  water:["#f2e3c2","#b3a06f","#5d6b4c"], desc:"採用三面折屏結構設計的藝術玻璃缸，微帶茶色復古濾鏡的玻璃壁面，讓缸內的金魚與水草看起來宛如躍然於秋冬古畫卷上的靈動筆觸。" }
 ];
 
 /* ================= 魚缸裝飾：37 種（水草 6・石頭 5・貝殼 6・燈籠 7・燈光 6・氣泡 7）＋神秘寶箱 =================
@@ -3940,7 +4029,13 @@ tank1:[SPECIES[19], SPECIES[32], SPECIES[6]],
 tank2:[SPECIES[22], SPECIES[16], SPECIES[9]],
 tank3:[SPECIES[24], SPECIES[21], SPECIES[14]],
 tank4:[SPECIES[36], SPECIES[20], SPECIES[28]],
-tank5:[SPECIES[39], SPECIES[40], SPECIES[35]]
+tank5:[SPECIES[39], SPECIES[40], SPECIES[35]],
+tank6:[SPECIES[33], SPECIES[27], SPECIES[18]],
+tank7:[SPECIES[30], SPECIES[23], SPECIES[12]],
+tank8:[SPECIES[37], SPECIES[29], SPECIES[15]],
+tank9:[SPECIES[34], SPECIES[26], SPECIES[10]],
+tank10:[SPECIES[38], SPECIES[31], SPECIES[17]],
+tank11:[SPECIES[41], SPECIES[35], SPECIES[8]]
 };
 return map[tankId] || [SPECIES[0], SPECIES[7], SPECIES[13]];
 }
@@ -3957,7 +4052,13 @@ tank1:{ sand:"#fff3d2", sand2:"#f0d9a4", plant:"#1f9d63", plant2:"#6fd68f", ray:
 tank2:{ sand:"#ecd09a", sand2:"#cfa96a", plant:"#177a52", plant2:"#3cb179", ray:"255,214,150", stone:"#7d7468" },
 tank3:{ sand:"#fff3d6", sand2:"#f3d9b8", plant:"#2e9e6b", plant2:"#7bc96f", ray:"255,240,246", stone:"#8b93a1" },
 tank4:{ sand:"#46307e", sand2:"#2c1c5c", plant:"#2ec4b6", plant2:"#9d4edd", ray:"160,220,255", stone:"#5a4a8a" },
-tank5:{ sand:"#f7dc9a", sand2:"#ddb45e", plant:"#177a52", plant2:"#57b36b", ray:"255,226,150", stone:"#a08c6a" }
+tank5:{ sand:"#f7dc9a", sand2:"#ddb45e", plant:"#177a52", plant2:"#57b36b", ray:"255,226,150", stone:"#a08c6a" },
+tank6:{ sand:"#f6e3ec", sand2:"#dfc3dc", plant:"#2a9d8f", plant2:"#7fd1c0", ray:"255,240,248", stone:"#a8b8d8" },
+tank7:{ sand:"#eef0d8", sand2:"#cfd8ae", plant:"#2e7d5b", plant2:"#6fb98a", ray:"240,255,240", stone:"#9aa88f" },
+tank8:{ sand:"#d8def5", sand2:"#a9b4e0", plant:"#4a6fd6", plant2:"#8fb0ff", ray:"205,225,255", stone:"#7d8cc9" },
+tank9:{ sand:"#e8ecd2", sand2:"#c3cfa4", plant:"#1f7a63", plant2:"#57b38f", ray:"225,250,252", stone:"#7d968c" },
+tank10:{ sand:"#eef6fa", sand2:"#c4dcea", plant:"#3d8fa8", plant2:"#8fd0dd", ray:"240,250,255", stone:"#9db8c6" },
+tank11:{ sand:"#e8d9b4", sand2:"#c2ab7c", plant:"#4a6b4f", plant2:"#7d9b6a", ray:"255,240,205", stone:"#8a7a5c" }
 };
 var P = PAL[id] || PAL.tank0;
 
@@ -4166,6 +4267,209 @@ ctx.fillRect(w*fx-8*u,h*0.16,5*u,h*0.74);
 ctx.restore();
 lantern(w*0.17, h*0.27, 21*u, "#e63946");
 lantern(w*0.83, h*0.27, 21*u, "#e63946");
+} else if (id === "tank6"){
+/* 人魚豎琴缸：珍珠虹彩光暈＋兩側貝殼剪影＋上升微泡 */
+ctx.save();
+[["rgba(255,183,220,.3)",0.2,0.32,0.4],["rgba(140,220,250,.26)",0.84,0.5,0.36],
+ ["rgba(210,190,255,.22)",0.55,0.14,0.32]].forEach(function(nb2){
+var ng3 = ctx.createRadialGradient(w*nb2[1],h*nb2[2],4,w*nb2[1],h*nb2[2],w*nb2[3]);
+ng3.addColorStop(0,nb2[0]); ng3.addColorStop(1,"rgba(0,0,0,0)");
+ctx.fillStyle = ng3; ctx.fillRect(0,0,w,h);
+});
+[0.07,0.93].forEach(function(fx2,si3){
+ctx.save(); ctx.translate(w*fx2,h*0.94); ctx.scale((si3?-1:1)*u,u);
+ctx.fillStyle = "rgba(255,220,238,.5)";
+ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0,0,34,Math.PI*1.02,Math.PI*1.98);
+ctx.closePath(); ctx.fill();
+ctx.strokeStyle = "rgba(220,160,205,.55)"; ctx.lineWidth = 2;
+for (var ri4=0;ri4<=5;ri4++){
+var ra4 = Math.PI*(1.06+ri4*0.176);
+ctx.beginPath(); ctx.moveTo(0,0);
+ctx.lineTo(Math.cos(ra4)*33,Math.sin(ra4)*33); ctx.stroke();
+}
+ctx.restore();
+});
+for (var bbi2=0;bbi2<16;bbi2++){
+var byy2 = h*0.95-((sr(bbi2*6.1)*h*0.85+t*(16+sr(bbi2*3)*18)*u)%(h*0.85));
+ctx.globalAlpha = 0.5;
+ctx.strokeStyle = "#ffffff"; ctx.lineWidth = Math.max(1,1.4*u);
+ell(sr(bbi2*9.7)*w+Math.sin(t*1.8+bbi2*2)*8*u,byy2,(2+sr(bbi2*4.9)*3.4)*u,(2+sr(bbi2*4.9)*3.4)*u);
+ctx.stroke();
+}
+ctx.restore();
+} else if (id === "tank7"){
+/* 月桂白鹿缸：月光＋森林剪影＋流螢 */
+ctx.save();
+var dmx = w*0.14, dmy = h*0.16, dmr = 24*u;
+var dmg = ctx.createRadialGradient(dmx,dmy,dmr*0.4,dmx,dmy,dmr*3);
+dmg.addColorStop(0,"rgba(245,255,240,.55)"); dmg.addColorStop(1,"rgba(245,255,240,0)");
+ctx.fillStyle = dmg; ell(dmx,dmy,dmr*3,dmr*3); ctx.fill();
+ctx.fillStyle = "#f7fbef"; ell(dmx,dmy,dmr,dmr); ctx.fill();
+ctx.fillStyle = "rgba(190,215,190,.5)";
+ell(dmx-dmr*0.3,dmy-dmr*0.15,dmr*0.18,dmr*0.18); ctx.fill();
+ell(dmx+dmr*0.3,dmy+dmr*0.3,dmr*0.13,dmr*0.13); ctx.fill();
+ctx.fillStyle = "rgba(28,74,60,.4)";
+ell(w*0.02,h*1.0,w*0.36,h*0.42); ctx.fill();
+ell(w*0.98,h*1.02,w*0.38,h*0.46); ctx.fill();
+ctx.fillStyle = "rgba(20,60,48,.5)";
+[0.05,0.11,0.89,0.95].forEach(function(fx3,ti3){
+var th = h*(0.42+sr(ti3*3.7)*0.2);
+ctx.fillRect(w*fx3-3*u,h-th,6*u,th);
+ctx.beginPath();
+ctx.moveTo(w*fx3-24*u,h-th+34*u); ctx.lineTo(w*fx3,h-th-16*u);
+ctx.lineTo(w*fx3+24*u,h-th+34*u); ctx.closePath(); ctx.fill();
+ctx.beginPath();
+ctx.moveTo(w*fx3-18*u,h-th+62*u); ctx.lineTo(w*fx3,h-th+16*u);
+ctx.lineTo(w*fx3+18*u,h-th+62*u); ctx.closePath(); ctx.fill();
+});
+for (var ffi2=0;ffi2<14;ffi2++){
+var ffx2 = sr(ffi2*7.9)*w+Math.sin(t*0.9+ffi2*2.3)*13*u;
+var ffy2 = h*(0.18+sr(ffi2*5.3)*0.55)+Math.cos(t*1.1+ffi2*1.9)*9*u;
+ctx.globalAlpha = 0.25+0.65*Math.abs(Math.sin(t*2.3+ffi2*2));
+ctx.fillStyle = "#d8ffb0"; ell(ffx2,ffy2,2.4*u,2.4*u); ctx.fill();
+}
+ctx.restore();
+} else if (id === "tank8"){
+/* 碎星沙漏缸：銀藍星空＋星雲 */
+ctx.save();
+[["rgba(120,150,255,.3)",0.24,0.28,0.42],["rgba(190,170,255,.2)",0.82,0.55,0.36],
+ ["rgba(140,220,255,.2)",0.55,0.12,0.32]].forEach(function(nb3){
+var ng4 = ctx.createRadialGradient(w*nb3[1],h*nb3[2],4,w*nb3[1],h*nb3[2],w*nb3[3]);
+ng4.addColorStop(0,nb3[0]); ng4.addColorStop(1,"rgba(0,0,0,0)");
+ctx.fillStyle = ng4; ctx.fillRect(0,0,w,h);
+});
+for (var si4=0;si4<64;si4++){
+var sx2 = sr(si4*3.3)*w, sy2 = sr(si4*7.9)*h*0.84;
+var tw2 = 0.3+0.7*Math.abs(Math.sin(t*1.9+si4*1.41));
+ctx.globalAlpha = tw2;
+ctx.fillStyle = si4%5===0 ? "#ffeecf" : "#eaf4ff";
+ell(sx2,sy2,(si4%7===0?2.3:1.35)*u,(si4%7===0?2.3:1.35)*u); ctx.fill();
+if (si4%9===0) sparkle(sx2,sy2,6.5*u,"#dbeafe",tw2*0.85);
+}
+ctx.restore();
+} else if (id === "tank9"){
+/* 聆風小亭缸：青藍遠山＋竹影＋薄霧 */
+ctx.save();
+ctx.fillStyle = "rgba(23,82,97,.34)";
+ell(w*0.06,h*1.0,w*0.4,h*0.44); ctx.fill();
+ell(w*0.96,h*1.02,w*0.42,h*0.5); ctx.fill();
+ctx.fillStyle = "rgba(46,138,160,.26)";
+ell(w*0.3,h*1.04,w*0.34,h*0.34); ctx.fill();
+ell(w*0.72,h*1.05,w*0.32,h*0.3); ctx.fill();
+[0.045,0.085,0.915,0.955].forEach(function(fx4,bi4){
+ctx.strokeStyle = "rgba(31,122,99,.55)"; ctx.lineWidth = Math.max(2.4,4.4*u);
+ctx.beginPath(); ctx.moveTo(w*fx4,h);
+ctx.quadraticCurveTo(w*fx4+Math.sin(t*1.2+bi4*1.8)*7*u,h*0.55,
+w*fx4+Math.sin(t*1.2+bi4*1.8)*12*u,h*0.16); ctx.stroke();
+ctx.strokeStyle = "rgba(23,82,97,.5)"; ctx.lineWidth = Math.max(1.4,2*u);
+[0.78,0.6,0.42,0.26].forEach(function(fy3){
+ctx.beginPath();
+ctx.moveTo(w*fx4-5*u,h*fy3); ctx.lineTo(w*fx4+5*u,h*fy3); ctx.stroke();
+});
+for (var li2=0;li2<5;li2++){
+ctx.save();
+ctx.translate(w*fx4+(sr(bi4*9+li2)-0.5)*34*u,h*(0.2+sr(bi4*5+li2*3)*0.34));
+ctx.rotate((sr(li2*7+bi4)-0.5)*1.6+Math.sin(t*1.5+li2)*0.07);
+ctx.fillStyle = "rgba(87,179,143,.6)";
+ell(0,0,13*u,3.6*u); ctx.fill();
+ctx.restore();
+}
+});
+for (var mi2=0;mi2<4;mi2++){
+var mistX2 = ((sr(mi2*6.7)+t*0.01*(0.6+sr(mi2*3.3)))%1.25-0.12)*w;
+ctx.fillStyle = "rgba(235,252,252,.13)";
+ell(mistX2,h*(0.3+mi2*0.16),w*0.24,h*0.045); ctx.fill();
+}
+ctx.restore();
+} else if (id === "tank10"){
+/* 冰魄金絲缸：多邊形切面玻璃＋古銅金棱線＋霜花角＋麥穗暖光 */
+ctx.save();
+var warmG = ctx.createRadialGradient(w*0.5,h*1.02,6,w*0.5,h*1.02,w*0.55);
+warmG.addColorStop(0,"rgba(255,205,120,.34)"); warmG.addColorStop(1,"rgba(255,205,120,0)");
+ctx.fillStyle = warmG; ctx.fillRect(0,0,w,h);
+var coldG = ctx.createRadialGradient(w*0.5,-h*0.1,6,w*0.5,-h*0.1,w*0.6);
+coldG.addColorStop(0,"rgba(235,250,255,.5)"); coldG.addColorStop(1,"rgba(235,250,255,0)");
+ctx.fillStyle = coldG; ctx.fillRect(0,0,w,h);
+/* 切面：半透明白色多邊形 */
+[[0,0,0.3,0,0.12,0.42],[1,0,0.7,0,0.88,0.42],[0,1,0.1,0.58,0.34,1],[1,1,0.9,0.58,0.66,1]].forEach(function(fc){
+ctx.fillStyle = "rgba(255,255,255,.13)";
+ctx.beginPath();
+ctx.moveTo(w*fc[0],h*fc[1]); ctx.lineTo(w*fc[2],h*fc[3]); ctx.lineTo(w*fc[4],h*fc[5]);
+ctx.closePath(); ctx.fill();
+});
+/* 古銅金棱線 */
+ctx.strokeStyle = "rgba(176,141,87,.55)"; ctx.lineWidth = Math.max(1.2,1.9*u); ctx.lineCap = "round";
+[[0.12,0.42,0.3,0],[0.88,0.42,0.7,0],[0.1,0.58,0.34,1],[0.9,0.58,0.66,1],
+ [0.12,0.42,0.1,0.58],[0.88,0.42,0.9,0.58]].forEach(function(ln){
+ctx.beginPath(); ctx.moveTo(w*ln[0],h*ln[1]); ctx.lineTo(w*ln[2],h*ln[3]); ctx.stroke();
+});
+ctx.fillStyle = "rgba(232,201,140,.9)";
+[[0.12,0.42],[0.88,0.42],[0.1,0.58],[0.9,0.58]].forEach(function(pt){
+ell(w*pt[0],h*pt[1],3*u,3*u); ctx.fill();
+});
+/* 四角霜花 */
+[[0,0],[1,0],[0,1],[1,1]].forEach(function(cn){
+var fg = ctx.createRadialGradient(w*cn[0],h*cn[1],2,w*cn[0],h*cn[1],w*0.2);
+fg.addColorStop(0,"rgba(255,255,255,.55)"); fg.addColorStop(1,"rgba(255,255,255,0)");
+ctx.fillStyle = fg; ctx.fillRect(0,0,w,h);
+});
+/* 緩緩飄落的細雪 */
+for (var sni=0;sni<22;sni++){
+var snx = (sr(sni*6.3)*w+Math.sin(t*0.8+sni*2.1)*14*u+w)%w;
+var sny = (sr(sni*4.7)*h+t*(9+sr(sni*3)*10)*u)%h;
+ctx.globalAlpha = 0.35+0.45*Math.abs(Math.sin(t*1.6+sni*1.8));
+ctx.fillStyle = "#ffffff";
+ell(snx,sny,(1.4+sr(sni*5)*1.8)*u,(1.4+sr(sni*5)*1.8)*u); ctx.fill();
+}
+ctx.globalAlpha = 1;
+ctx.restore();
+} else if (id === "tank11"){
+/* 浮世繪屏風缸：茶色濾鏡＋紅日＋富士山剪影＋青海波＋折屏接縫 */
+ctx.save();
+ctx.fillStyle = "rgba(166,124,62,.15)"; ctx.fillRect(0,0,w,h);
+var sunX = w*0.8, sunY = h*0.2, sunR = 30*u;
+var sunG = ctx.createRadialGradient(sunX,sunY,sunR*0.5,sunX,sunY,sunR*2.6);
+sunG.addColorStop(0,"rgba(232,140,90,.4)"); sunG.addColorStop(1,"rgba(232,140,90,0)");
+ctx.fillStyle = sunG; ell(sunX,sunY,sunR*2.6,sunR*2.6); ctx.fill();
+ctx.fillStyle = "rgba(196,64,44,.78)"; ell(sunX,sunY,sunR,sunR); ctx.fill();
+/* 富士山 */
+ctx.fillStyle = "rgba(52,72,96,.42)";
+ctx.beginPath();
+ctx.moveTo(w*0.06,h*0.78);
+ctx.quadraticCurveTo(w*0.3,h*0.34,w*0.42,h*0.3);
+ctx.quadraticCurveTo(w*0.54,h*0.34,w*0.78,h*0.78);
+ctx.closePath(); ctx.fill();
+ctx.fillStyle = "rgba(250,244,228,.85)";
+ctx.beginPath();
+ctx.moveTo(w*0.345,h*0.405);
+ctx.quadraticCurveTo(w*0.42,h*0.3,w*0.495,h*0.405);
+ctx.quadraticCurveTo(w*0.455,h*0.375,w*0.42,h*0.41);
+ctx.quadraticCurveTo(w*0.385,h*0.375,w*0.345,h*0.405);
+ctx.closePath(); ctx.fill();
+/* 青海波紋（下半部） */
+ctx.strokeStyle = "rgba(38,70,110,.3)"; ctx.lineWidth = Math.max(1.2,1.8*u);
+var waveR = 26*u;
+for (var wr2=0;wr2<4;wr2++){
+for (var wc2=0;wc2<Math.ceil(w/(waveR*1.05))+1;wc2++){
+var wcx = wc2*waveR*1.05+(wr2%2?waveR*0.52:0);
+var wcy = h*0.66+wr2*waveR*0.52;
+[1,0.68,0.36].forEach(function(fr){
+ctx.beginPath();
+ctx.arc(wcx,wcy,waveR*fr,Math.PI,Math.PI*2);
+ctx.stroke();
+});
+}
+}
+/* 折屏接縫與金色鉸鏈 */
+[1/3,2/3].forEach(function(fx5){
+ctx.strokeStyle = "rgba(70,48,26,.45)"; ctx.lineWidth = Math.max(2,3.2*u);
+ctx.beginPath(); ctx.moveTo(w*fx5,0); ctx.lineTo(w*fx5,h); ctx.stroke();
+ctx.strokeStyle = "rgba(240,214,150,.75)"; ctx.lineWidth = Math.max(1.4,2.2*u);
+[0.22,0.5,0.78].forEach(function(fy4){
+ctx.beginPath(); ctx.moveTo(w*fx5,h*(fy4-0.035)); ctx.lineTo(w*fx5,h*(fy4+0.035)); ctx.stroke();
+});
+});
+ctx.restore();
 }
 
 /* ---- 光束 ---- */
@@ -5154,6 +5458,659 @@ ell(bbx,bby,(2.6+sr(bbi*3.1)*2.6)*u,(2.6+sr(bbi*3.1)*2.6)*u); ctx.stroke();
 ctx.globalAlpha = 1;
 ctx.restore();
 }
+/* ---- 四款詩意魚缸的主景（缸底中央，魚在前面游） ---- */
+function tankHarp(){
+var cx = w*0.5, base = h*0.99;
+ctx.save();
+var hg = ctx.createRadialGradient(cx,base-58*u,4,cx,base-58*u,105*u);
+hg.addColorStop(0,"rgba(255,235,248,.42)"); hg.addColorStop(1,"rgba(255,235,248,0)");
+ctx.fillStyle = hg; ell(cx,base-58*u,105*u,105*u); ctx.fill();
+ctx.translate(cx,base); ctx.scale(u*1.3,u*1.3); ctx.lineCap = "round";
+/* 珍珠母貝底座 */
+var pg = ctx.createLinearGradient(-58,0,58,0);
+pg.addColorStop(0,"#e7d7f7"); pg.addColorStop(0.35,"#fdf3f7");
+pg.addColorStop(0.65,"#cfeaf5"); pg.addColorStop(1,"#f6c9dd");
+ctx.fillStyle = pg; ell(0,-4,58,12); ctx.fill();
+ctx.strokeStyle = "rgba(150,130,190,.6)"; ctx.lineWidth = 1.6; ell(0,-4,58,12); ctx.stroke();
+ctx.fillStyle = "rgba(255,255,255,.75)"; ell(-18,-9,26,5,-0.15); ctx.fill();
+/* 共鳴箱（斜邊）：珍珠母貝虹彩 */
+var sg2 = ctx.createLinearGradient(-20,-80,42,0);
+sg2.addColorStop(0,"#f9d7e8"); sg2.addColorStop(0.5,"#fdf6ff"); sg2.addColorStop(1,"#bfe3f2");
+ctx.fillStyle = sg2;
+ctx.beginPath();
+ctx.moveTo(40,-84); ctx.quadraticCurveTo(22,-40,-4,-8);
+ctx.lineTo(-24,-8); ctx.quadraticCurveTo(2,-44,18,-80);
+ctx.closePath(); ctx.fill();
+ctx.strokeStyle = "rgba(140,120,185,.75)"; ctx.lineWidth = 2; ctx.stroke();
+[[-2,-22],[8,-42],[17,-62]].forEach(function(hole){
+ctx.fillStyle = "rgba(120,95,165,.5)"; ell(hole[0],hole[1],4.2,5.6,0.5); ctx.fill();
+ctx.strokeStyle = "rgba(255,255,255,.8)"; ctx.lineWidth = 1.2; ell(hole[0],hole[1],4.2,5.6,0.5); ctx.stroke();
+});
+/* 琴弦：折射細碎微光 */
+for (var i=0;i<=10;i++){
+var f = i/10;
+var tx = -32+f*66, ty = -110+24*f*f;
+var bx = -16+f*42, by = -15-58*f;
+ctx.globalAlpha = 0.55+0.45*Math.abs(Math.sin(t*2.2+i*1.35));
+ctx.strokeStyle = i%3===0 ? "#ffe9a8" : (i%3===1 ? "#ffffff" : "#ffd6ec");
+ctx.lineWidth = 1.5;
+ctx.beginPath(); ctx.moveTo(tx,ty); ctx.lineTo(bx,by); ctx.stroke();
+}
+ctx.globalAlpha = 1;
+/* 前柱與琴頸：銀白流線 */
+var frame = ctx.createLinearGradient(0,-128,0,0);
+frame.addColorStop(0,"#ffffff"); frame.addColorStop(0.45,"#e9e2f7");
+frame.addColorStop(0.75,"#c9d9f2"); frame.addColorStop(1,"#f2cfe0");
+ctx.strokeStyle = frame; ctx.lineWidth = 13;
+ctx.beginPath(); ctx.moveTo(-40,-8);
+ctx.quadraticCurveTo(-48,-62,-38,-112); ctx.stroke();
+ctx.beginPath(); ctx.moveTo(-38,-112);
+ctx.quadraticCurveTo(2,-130,40,-86); ctx.stroke();
+ctx.strokeStyle = "rgba(150,130,195,.65)"; ctx.lineWidth = 2;
+ctx.beginPath(); ctx.moveTo(-46,-12);
+ctx.quadraticCurveTo(-54,-62,-44,-108); ctx.stroke();
+ctx.beginPath(); ctx.moveTo(-40,-118);
+ctx.quadraticCurveTo(2,-136,42,-90); ctx.stroke();
+ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 3.4;
+ctx.beginPath(); ctx.moveTo(-43,-16);
+ctx.quadraticCurveTo(-50,-62,-41,-106); ctx.stroke();
+/* 調音栓 */
+ctx.fillStyle = "#b8a6dd";
+for (var pi2=0;pi2<=6;pi2++){
+var pf = pi2/6;
+ell(-30+pf*62,-113+22*pf*pf,2.6,2.6); ctx.fill();
+}
+/* 柱頭貝殼與珍珠 */
+ctx.save(); ctx.translate(-40,-118);
+var shellG = ctx.createRadialGradient(0,0,2,0,0,20);
+shellG.addColorStop(0,"#fff6fb"); shellG.addColorStop(1,"#f2b8d4");
+ctx.fillStyle = shellG;
+ctx.beginPath(); ctx.moveTo(0,4);
+ctx.arc(0,4,17,Math.PI*1.05,Math.PI*1.95); ctx.closePath(); ctx.fill();
+ctx.strokeStyle = "rgba(190,130,175,.7)"; ctx.lineWidth = 1.5; ctx.stroke();
+for (var ri3=0;ri3<=4;ri3++){
+var ra3 = Math.PI*(1.1+ri3*0.2);
+ctx.beginPath(); ctx.moveTo(0,4);
+ctx.lineTo(Math.cos(ra3)*16,4+Math.sin(ra3)*16); ctx.stroke();
+}
+ctx.fillStyle = "#ffffff"; ell(0,-2,5,5); ctx.fill();
+ctx.fillStyle = "rgba(255,214,235,.9)"; ell(-1.6,-3.6,1.8,1.8); ctx.fill();
+ctx.restore();
+/* 底座珍珠串 */
+for (var bi3=-4;bi3<=4;bi3++){
+ctx.fillStyle = bi3%2 ? "#ffe9f2" : "#ffffff";
+ell(bi3*12,-5-Math.abs(bi3)*0.7,3.4,3.4); ctx.fill();
+}
+/* 氣泡穿過琴弦上升 */
+for (var bubi=0;bubi<10;bubi++){
+var bubY = -16-((sr(bubi*6.7)*92+t*24)%92);
+var bubX = -24+sr(bubi*9.1)*54+Math.sin(t*2.3+bubi*2.1)*3.5;
+var bubR = 2+sr(bubi*4.3)*2.6;
+ctx.globalAlpha = 0.85;
+ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.3;
+ell(bubX,bubY,bubR,bubR); ctx.stroke();
+ctx.fillStyle = "rgba(255,255,255,.95)";
+ell(bubX-bubR*0.34,bubY-bubR*0.36,bubR*0.28,bubR*0.28); ctx.fill();
+}
+ctx.globalAlpha = 1;
+sparkle(-14,-88,7,"#ffffff",0.35+0.55*Math.abs(Math.sin(t*2.6)));
+sparkle(20,-58,5.5,"#ffd6ec",0.35+0.55*Math.abs(Math.sin(t*3.1+1.4)));
+sparkle(-34,-40,5,"#cfeaf5",0.35+0.55*Math.abs(Math.sin(t*2.4+2.6)));
+ctx.restore();
+}
+function tankDeer(){
+var cx = w*0.5, base = h*0.99;
+ctx.save();
+var dg = ctx.createRadialGradient(cx,base-46*u,4,cx,base-46*u,112*u);
+dg.addColorStop(0,"rgba(235,255,240,.4)"); dg.addColorStop(1,"rgba(235,255,240,0)");
+ctx.fillStyle = dg; ell(cx,base-46*u,112*u,112*u); ctx.fill();
+ctx.translate(cx,base); ctx.scale(u*1.3,u*1.3); ctx.lineCap = "round";
+/* 砂石與水草 */
+ctx.fillStyle = "rgba(70,110,85,.28)"; ell(0,-4,80,13); ctx.fill();
+[[-72,34],[-58,46],[66,40],[78,28],[-84,22],[88,20]].forEach(function(gr,gi){
+ctx.strokeStyle = gi%2 ? "#57a773" : "#2e7d5b"; ctx.lineWidth = 3.4;
+ctx.beginPath(); ctx.moveTo(gr[0],-2);
+ctx.quadraticCurveTo(gr[0]+Math.sin(t*1.6+gi*1.8)*5,-gr[1]*0.55,
+gr[0]+Math.sin(t*1.6+gi*1.8)*9,-gr[1]); ctx.stroke();
+});
+[[-62,-8],[58,-6],[76,-12]].forEach(function(fl){
+ctx.fillStyle = "#ffffff"; ell(fl[0],fl[1],4.6,4.6); ctx.fill();
+ctx.fillStyle = "#ffd166"; ell(fl[0],fl[1],1.9,1.9); ctx.fill();
+});
+var breathe = 1+0.014*Math.sin(t*1.5);
+ctx.save(); ctx.scale(1,breathe);
+/* 身體：白玉溫潤 */
+var jade = ctx.createRadialGradient(-24,-56,8,-6,-32,86);
+jade.addColorStop(0,"#ffffff"); jade.addColorStop(0.55,"#eef7ec"); jade.addColorStop(1,"#bcdcc4");
+ctx.fillStyle = jade; ell(-8,-33,63,30); ctx.fill();
+ctx.strokeStyle = "rgba(110,150,125,.55)"; ctx.lineWidth = 2; ell(-8,-33,63,30); ctx.stroke();
+/* 後腿與尾巴 */
+ctx.fillStyle = "#e3f0e2"; ell(-40,-30,30,25,-0.25); ctx.fill();
+ctx.strokeStyle = "rgba(110,150,125,.45)"; ctx.lineWidth = 1.8;
+ctx.beginPath(); ctx.ellipse(-40,-30,30,25,-0.25,Math.PI*0.15,Math.PI*1.05); ctx.stroke();
+ctx.fillStyle = "#ffffff"; ell(-70,-46,11,7,-0.6); ctx.fill();
+/* 玉色斑紋 */
+ctx.fillStyle = "rgba(150,205,170,.4)";
+[[-34,-46,7],[-8,-54,5.5],[16,-44,6],[-52,-30,5],[2,-30,4.5]].forEach(function(sp3){
+ell(sp3[0],sp3[1],sp3[2],sp3[2]*0.72); ctx.fill();
+});
+/* 蜷起的前後腿與蹄 */
+ctx.fillStyle = "#f4faf2";
+ell(30,-11,27,10); ctx.fill(); ell(-34,-9,31,10); ctx.fill();
+ctx.strokeStyle = "rgba(110,150,125,.4)"; ctx.lineWidth = 1.6;
+ell(30,-11,27,10); ctx.stroke(); ell(-34,-9,31,10); ctx.stroke();
+ctx.fillStyle = "#9db8a4";
+ell(55,-11,6,5); ctx.fill(); ell(-63,-9,6,5); ctx.fill();
+/* 鹿角（後側先畫，較淡） */
+function antler(ox,oy,flip,alpha){
+ctx.save(); ctx.globalAlpha = alpha;
+ctx.strokeStyle = "#cbb99a"; ctx.lineWidth = 4.6;
+ctx.beginPath(); ctx.moveTo(ox,oy);
+ctx.quadraticCurveTo(ox-14*flip,oy-26,ox-20*flip,oy-50); ctx.stroke();
+ctx.lineWidth = 3.4;
+ctx.beginPath(); ctx.moveTo(ox-9*flip,oy-17);
+ctx.quadraticCurveTo(ox-24*flip,oy-24,ox-32*flip,oy-38); ctx.stroke();
+ctx.beginPath(); ctx.moveTo(ox-16*flip,oy-34);
+ctx.quadraticCurveTo(ox-6*flip,oy-44,ox-4*flip,oy-58); ctx.stroke();
+ctx.beginPath(); ctx.moveTo(ox-20*flip,oy-50);
+ctx.quadraticCurveTo(ox-30*flip,oy-56,ox-36*flip,oy-66); ctx.stroke();
+/* 月桂葉纏繞 */
+var leafSpots = [[-12,-22],[-24,-34],[-8,-46],[-28,-56],[-18,-62]];
+leafSpots.forEach(function(ls,li){
+ctx.save();
+ctx.translate(ox+ls[0]*flip,oy+ls[1]);
+ctx.rotate(flip*(0.7+li*0.45)+Math.sin(t*1.4+li)*0.08);
+ctx.fillStyle = li%2 ? "#57a773" : "#2e7d5b";
+ell(0,0,8,3.6); ctx.fill();
+ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = 1;
+ctx.beginPath(); ctx.moveTo(-7,0); ctx.lineTo(7,0); ctx.stroke();
+ctx.restore();
+});
+/* 細碎水草垂下 */
+ctx.strokeStyle = "rgba(70,170,150,.85)"; ctx.lineWidth = 2;
+[-26,-14].forEach(function(hx,hi){
+ctx.beginPath(); ctx.moveTo(ox+hx*flip,oy-40-hi*12);
+ctx.quadraticCurveTo(ox+hx*flip+Math.sin(t*1.8+hi*2)*4,oy-24-hi*12,
+ox+hx*flip+Math.sin(t*1.8+hi*2+1)*5,oy-12-hi*10); ctx.stroke();
+ctx.fillStyle = "rgba(200,245,255,.9)";
+ell(ox+hx*flip+Math.sin(t*1.8+hi*2+1)*5,oy-10-hi*10,2.2,2.2); ctx.fill();
+});
+ctx.restore();
+}
+antler(44,-50,1,0.55);
+/* 頭：枕著前腿沉睡 */
+ctx.fillStyle = jade; ell(50,-31,27,20,-0.32); ctx.fill();
+ctx.strokeStyle = "rgba(110,150,125,.55)"; ctx.lineWidth = 2;
+ell(50,-31,27,20,-0.32); ctx.stroke();
+/* 耳朵 */
+ctx.save(); ctx.translate(30,-48); ctx.rotate(-0.75);
+ctx.fillStyle = "#f4faf2"; ell(0,0,15,7); ctx.fill();
+ctx.fillStyle = "#f6c9d4"; ell(1,0,9,3.8); ctx.fill();
+ctx.restore();
+ctx.save(); ctx.translate(58,-52); ctx.rotate(0.55);
+ctx.fillStyle = "#eef7ec"; ell(0,0,13,6.4); ctx.fill();
+ctx.fillStyle = "#f6c9d4"; ell(1,0,8,3.4); ctx.fill();
+ctx.restore();
+/* 口鼻、鼻子、閉眼、腮紅 */
+ctx.fillStyle = "#ffffff"; ell(71,-23,15,10.5,-0.25); ctx.fill();
+ctx.fillStyle = "#e58aa5"; ell(83,-26,4.6,3.6,-0.3); ctx.fill();
+ctx.strokeStyle = "#7a9a84"; ctx.lineWidth = 2.4;
+ctx.beginPath(); ctx.arc(52,-36,6.5,Math.PI*0.15,Math.PI*0.85); ctx.stroke();
+ctx.strokeStyle = "rgba(122,154,132,.7)"; ctx.lineWidth = 1.8;
+ctx.beginPath(); ctx.moveTo(76,-18); ctx.quadraticCurveTo(80,-15.5,84,-17.5); ctx.stroke();
+ctx.fillStyle = "rgba(255,170,190,.5)"; ell(62,-27,7,4.4,-0.3); ctx.fill();
+antler(40,-52,1,1);
+ctx.restore();
+/* 睡眠小泡泡 */
+for (var sbi=0;sbi<3;sbi++){
+var sbp = (t*0.22+sbi/3)%1;
+ctx.globalAlpha = 0.85*(1-sbp);
+ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.3;
+ell(88+sbp*10,-34-sbp*34,2.4+sbp*3.4,2.4+sbp*3.4); ctx.stroke();
+}
+ctx.globalAlpha = 1;
+sparkle(-46,-74,6,"#eaffef",0.3+0.5*Math.abs(Math.sin(t*2.3)));
+sparkle(64,-84,5,"#ffffff",0.3+0.5*Math.abs(Math.sin(t*2.8+1.2)));
+ctx.restore();
+}
+function tankHourglass(){
+var cx = w*0.5, base = h*0.99;
+ctx.save();
+var hg2 = ctx.createRadialGradient(cx,base-40*u,4,cx,base-40*u,108*u);
+hg2.addColorStop(0,"rgba(190,215,255,.45)"); hg2.addColorStop(1,"rgba(190,215,255,0)");
+ctx.fillStyle = hg2; ell(cx,base-40*u,108*u,108*u); ctx.fill();
+ctx.translate(cx,base); ctx.scale(u*1.3,u*1.3); ctx.lineCap = "round";
+/* 細沙堆 */
+var sandG = ctx.createLinearGradient(0,-26,0,4);
+sandG.addColorStop(0,"#eef1ff"); sandG.addColorStop(1,"#a9b4e0");
+ctx.fillStyle = sandG;
+ctx.beginPath();
+ctx.moveTo(-86,-2); ctx.quadraticCurveTo(-40,-24,0,-22);
+ctx.quadraticCurveTo(46,-24,86,-2); ctx.quadraticCurveTo(0,8,-86,-2);
+ctx.closePath(); ctx.fill();
+ctx.fillStyle = "rgba(255,255,255,.65)"; ell(-26,-16,30,5,-0.12); ctx.fill();
+/* 倒臥的水晶沙漏 */
+ctx.save(); ctx.translate(0,-40); ctx.rotate(-1.18);
+var capG = ctx.createLinearGradient(-40,0,40,0);
+capG.addColorStop(0,"#8fb0e8"); capG.addColorStop(0.5,"#f2f7ff"); capG.addColorStop(1,"#7d8cc9");
+[-62,49].forEach(function(cy){
+ctx.fillStyle = capG;
+ctx.beginPath();
+if (ctx.roundRect) ctx.roundRect(-40,cy,80,13,6); else ctx.rect(-40,cy,80,13);
+ctx.fill();
+ctx.strokeStyle = "rgba(90,110,190,.7)"; ctx.lineWidth = 1.8; ctx.stroke();
+ctx.fillStyle = "rgba(255,255,255,.8)"; ell(-16,cy+4,16,2.6); ctx.fill();
+});
+/* 支柱與星珠 */
+[-34,34].forEach(function(px3){
+ctx.strokeStyle = "#aebfff"; ctx.lineWidth = 5;
+ctx.beginPath(); ctx.moveTo(px3,-50); ctx.lineTo(px3,50); ctx.stroke();
+ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.lineWidth = 1.8;
+ctx.beginPath(); ctx.moveTo(px3-1.4,-50); ctx.lineTo(px3-1.4,50); ctx.stroke();
+[-30,0,30].forEach(function(by2){
+ctx.fillStyle = "#dbeafe"; ell(px3,by2,4,4); ctx.fill();
+});
+});
+/* 玻璃雙泡 */
+function bulb(sign){
+ctx.beginPath();
+ctx.moveTo(-29,sign*50);
+ctx.quadraticCurveTo(-30,sign*16,-4,sign*3);
+ctx.lineTo(4,sign*3);
+ctx.quadraticCurveTo(30,sign*16,29,sign*50);
+ctx.closePath();
+}
+ctx.fillStyle = "rgba(220,238,255,.2)"; bulb(-1); ctx.fill(); bulb(1); ctx.fill();
+/* 夜光星砂：下泡大半、上泡一層、細流與小丘 */
+var starG = ctx.createLinearGradient(0,4,0,50);
+starG.addColorStop(0,"#a5c8ff"); starG.addColorStop(0.6,"#6f8ff0"); starG.addColorStop(1,"#4256b8");
+ctx.save(); bulb(1); ctx.clip();
+ctx.fillStyle = starG;
+ctx.beginPath();
+ctx.moveTo(-32,30);
+ctx.quadraticCurveTo(-14,20+Math.sin(t*1.6)*2,0,27);
+ctx.quadraticCurveTo(16,33,32,26);
+ctx.lineTo(32,52); ctx.lineTo(-32,52); ctx.closePath(); ctx.fill();
+ctx.fillStyle = "rgba(190,220,255,.85)";
+ctx.beginPath();
+ctx.moveTo(-13,50); ctx.quadraticCurveTo(0,30,13,50); ctx.closePath(); ctx.fill();
+ctx.restore();
+ctx.save(); bulb(-1); ctx.clip();
+ctx.fillStyle = "rgba(140,175,250,.75)";
+ctx.beginPath();
+ctx.moveTo(-32,-50); ctx.lineTo(32,-50); ctx.lineTo(32,-38);
+ctx.quadraticCurveTo(0,-30,-32,-38); ctx.closePath(); ctx.fill();
+ctx.restore();
+/* 星砂細流（靜止卻永恆，微微閃爍） */
+ctx.strokeStyle = "rgba(190,220,255,.9)"; ctx.lineWidth = 2.2;
+ctx.beginPath(); ctx.moveTo(0,-30); ctx.lineTo(0,32); ctx.stroke();
+for (var sti=0;sti<26;sti++){
+var inLower = sti<18;
+var stx = (sr(sti*7.3)-0.5)*(inLower?44:40);
+var sty = inLower ? 30+sr(sti*5.1)*17 : -48+sr(sti*5.1)*9;
+ctx.globalAlpha = 0.35+0.65*Math.abs(Math.sin(t*2.7+sti*1.9));
+ctx.fillStyle = sti%4 ? "#eaf4ff" : "#ffeecf";
+ell(stx,sty,sti%5?1.7:2.4,sti%5?1.7:2.4); ctx.fill();
+}
+ctx.globalAlpha = 1;
+sparkle(-12,38,6,"#ffffff",0.4+0.55*Math.abs(Math.sin(t*3)));
+sparkle(14,-43,5,"#dbeafe",0.4+0.55*Math.abs(Math.sin(t*2.6+1.5)));
+/* 玻璃描邊與高光 */
+ctx.strokeStyle = "rgba(225,240,255,.92)"; ctx.lineWidth = 2.4;
+bulb(-1); ctx.stroke(); bulb(1); ctx.stroke();
+ctx.strokeStyle = "rgba(255,255,255,.75)"; ctx.lineWidth = 3.4;
+ctx.beginPath(); ctx.moveTo(-21,-44);
+ctx.quadraticCurveTo(-24,-22,-11,-8); ctx.stroke();
+ctx.beginPath(); ctx.moveTo(-21,44);
+ctx.quadraticCurveTo(-24,24,-12,10); ctx.stroke();
+ctx.restore();
+/* 沙面星砂點 */
+for (var sdi=0;sdi<16;sdi++){
+ctx.globalAlpha = 0.3+0.65*Math.abs(Math.sin(t*2.5+sdi*2.2));
+ctx.fillStyle = sdi%3 ? "#dbeafe" : "#ffffff";
+ell(-72+sr(sdi*8.9)*144,-4-sr(sdi*6.3)*13,1.8,1.8); ctx.fill();
+}
+ctx.globalAlpha = 1;
+sparkle(-52,-66,6.5,"#eaf4ff",0.35+0.55*Math.abs(Math.sin(t*2.4+0.8)));
+sparkle(58,-58,5.5,"#ffffff",0.35+0.55*Math.abs(Math.sin(t*2.9+2)));
+ctx.restore();
+}
+function tankPavilion(){
+var cx = w*0.5, base = h*0.99;
+ctx.save();
+var pvg = ctx.createRadialGradient(cx,base-62*u,4,cx,base-62*u,118*u);
+pvg.addColorStop(0,"rgba(215,250,252,.4)"); pvg.addColorStop(1,"rgba(215,250,252,0)");
+ctx.fillStyle = pvg; ell(cx,base-62*u,118*u,118*u); ctx.fill();
+ctx.translate(cx,base); ctx.scale(u*1.3,u*1.3); ctx.lineCap = "round";
+/* 水草叢（小亭隱匿其間） */
+[[-84,58],[-70,42],[72,50],[86,64],[-94,34],[96,36]].forEach(function(gr,gi){
+ctx.strokeStyle = gi%2 ? "#57b38f" : "#1f7a63"; ctx.lineWidth = 4;
+ctx.beginPath(); ctx.moveTo(gr[0],-2);
+ctx.quadraticCurveTo(gr[0]+Math.sin(t*1.5+gi*1.7)*6,-gr[1]*0.55,
+gr[0]+Math.sin(t*1.5+gi*1.7)*11,-gr[1]); ctx.stroke();
+});
+/* 石台與台階 */
+var stoneG = ctx.createLinearGradient(0,-26,0,0);
+stoneG.addColorStop(0,"#cfe0d8"); stoneG.addColorStop(1,"#7d968c");
+ctx.fillStyle = stoneG;
+ctx.beginPath();
+ctx.moveTo(-74,-6); ctx.lineTo(74,-6); ctx.lineTo(63,-25); ctx.lineTo(-63,-25);
+ctx.closePath(); ctx.fill();
+ctx.strokeStyle = "rgba(70,105,95,.6)"; ctx.lineWidth = 1.8; ctx.stroke();
+ctx.fillStyle = "#a9c2b6";
+ctx.fillRect(-19,-13,38,7); ctx.fillRect(-14,-6,28,6);
+ctx.strokeStyle = "rgba(70,105,95,.5)"; ctx.lineWidth = 1.4;
+ctx.strokeRect(-19,-13,38,7); ctx.strokeRect(-14,-6,28,6);
+/* 亭內柔光 */
+var inner = ctx.createRadialGradient(0,-58,3,0,-58,58);
+inner.addColorStop(0,"rgba(255,236,190,.55)"); inner.addColorStop(1,"rgba(255,236,190,0)");
+ctx.fillStyle = inner; ell(0,-58,58,44); ctx.fill();
+/* 後柱 */
+ctx.fillStyle = "rgba(23,82,97,.55)";
+ctx.fillRect(-47,-88,7,63); ctx.fillRect(40,-88,7,63);
+/* 欄杆 */
+ctx.strokeStyle = "#175263"; ctx.lineWidth = 3.4;
+[-40,-31].forEach(function(ry){
+ctx.beginPath(); ctx.moveTo(-56,ry); ctx.lineTo(-21,ry); ctx.stroke();
+ctx.beginPath(); ctx.moveTo(21,ry); ctx.lineTo(56,ry); ctx.stroke();
+});
+ctx.lineWidth = 2.4;
+[-48,-38,-29,29,38,48].forEach(function(bx2){
+ctx.beginPath(); ctx.moveTo(bx2,-40); ctx.lineTo(bx2,-25); ctx.stroke();
+});
+/* 前柱：青藍漆柱＋金環 */
+[-56,49].forEach(function(px4){
+var colG = ctx.createLinearGradient(px4,0,px4+7,0);
+colG.addColorStop(0,"#2e8aa0"); colG.addColorStop(0.45,"#175263"); colG.addColorStop(1,"#0e3a47");
+ctx.fillStyle = colG; ctx.fillRect(px4,-90,7,65);
+ctx.fillStyle = "#ffd166";
+ctx.fillRect(px4-1,-90,9,4); ctx.fillRect(px4-1,-32,9,4);
+ctx.fillStyle = "rgba(255,255,255,.35)"; ctx.fillRect(px4+1,-88,1.8,60);
+});
+/* 額枋 */
+ctx.fillStyle = "#175263"; ctx.fillRect(-64,-94,128,9);
+ctx.fillStyle = "#ffd166";
+for (var di3=-5;di3<=5;di3++){ ell(di3*11,-89.5,1.9,1.9); ctx.fill(); }
+/* 垂掛小燈籠（隨水流輕晃） */
+var swayL = Math.sin(t*1.4)*3;
+ctx.strokeStyle = "rgba(90,70,40,.85)"; ctx.lineWidth = 1.8;
+ctx.beginPath(); ctx.moveTo(0,-85); ctx.lineTo(swayL,-72); ctx.stroke();
+var lampG = ctx.createRadialGradient(swayL,-62,2,swayL,-62,26);
+lampG.addColorStop(0,"rgba(255,226,160,.8)"); lampG.addColorStop(1,"rgba(255,226,160,0)");
+ctx.fillStyle = lampG; ell(swayL,-62,26,26); ctx.fill();
+ctx.fillStyle = "#ffe3a3"; ell(swayL,-62,9,10.5); ctx.fill();
+ctx.strokeStyle = "rgba(200,130,50,.65)"; ctx.lineWidth = 1.4;
+[-0.5,0,0.5].forEach(function(f2){
+ctx.beginPath(); ctx.ellipse(swayL,-62,9*Math.sqrt(1-f2*f2*0.7),10.5,0,0,Math.PI*2); ctx.stroke();
+});
+ctx.fillStyle = "#e4572e"; ctx.fillRect(swayL-3.4,-74,6.8,3); ctx.fillRect(swayL-3.4,-53,6.8,3);
+ctx.strokeStyle = "#e4572e"; ctx.lineWidth = 2;
+ctx.beginPath(); ctx.moveTo(swayL,-50);
+ctx.quadraticCurveTo(swayL+Math.sin(t*2)*2,-44,swayL+Math.sin(t*2)*3,-39); ctx.stroke();
+/* 飛簷琉璃瓦頂 */
+var roofG = ctx.createLinearGradient(0,-128,0,-88);
+roofG.addColorStop(0,"#9fe3ec"); roofG.addColorStop(0.5,"#3d9db5"); roofG.addColorStop(1,"#175263");
+ctx.fillStyle = roofG;
+ctx.beginPath();
+ctx.moveTo(-86,-90);
+ctx.quadraticCurveTo(-58,-104,-30,-114);
+ctx.quadraticCurveTo(0,-121,30,-114);
+ctx.quadraticCurveTo(58,-104,86,-90);
+ctx.quadraticCurveTo(66,-97,46,-100);
+ctx.quadraticCurveTo(0,-92,-46,-100);
+ctx.quadraticCurveTo(-66,-97,-86,-90);
+ctx.closePath(); ctx.fill();
+ctx.strokeStyle = "rgba(14,58,71,.75)"; ctx.lineWidth = 2.2; ctx.stroke();
+/* 瓦紋 */
+ctx.strokeStyle = "rgba(230,252,255,.5)"; ctx.lineWidth = 1.7;
+for (var ti2=-6;ti2<=6;ti2++){
+ctx.beginPath();
+ctx.moveTo(ti2*5,-116+Math.abs(ti2)*1.1);
+ctx.quadraticCurveTo(ti2*9.5,-106,ti2*12.5,-95+Math.abs(ti2)*0.7);
+ctx.stroke();
+}
+ctx.strokeStyle = "rgba(14,58,71,.35)";
+[-108,-101].forEach(function(ty2){
+ctx.beginPath();
+ctx.moveTo(-62,ty2+7); ctx.quadraticCurveTo(0,ty2-4,62,ty2+7); ctx.stroke();
+});
+/* 屋脊與寶珠 */
+ctx.fillStyle = "#175263";
+ctx.beginPath();
+if (ctx.roundRect) ctx.roundRect(-31,-124,62,8,4); else ctx.rect(-31,-124,62,8);
+ctx.fill();
+ctx.fillStyle = "#ffd166"; ell(-31,-120,4.4,4.4); ctx.fill(); ell(31,-120,4.4,4.4); ctx.fill();
+var orbG = ctx.createRadialGradient(-2,-133,1,0,-130,9);
+orbG.addColorStop(0,"#fff6d8"); orbG.addColorStop(1,"#e8a91c");
+ctx.fillStyle = orbG; ell(0,-130,6.4,6.4); ctx.fill();
+ctx.strokeStyle = "rgba(160,105,20,.7)"; ctx.lineWidth = 1.5; ell(0,-130,6.4,6.4); ctx.stroke();
+/* 簷角風鈴 */
+[-82,82].forEach(function(ex,ei){
+var bellSway = Math.sin(t*1.9+ei*2.4)*2.6;
+ctx.strokeStyle = "rgba(90,70,40,.8)"; ctx.lineWidth = 1.5;
+ctx.beginPath(); ctx.moveTo(ex,-91); ctx.lineTo(ex+bellSway,-82); ctx.stroke();
+ctx.fillStyle = "#ffd166";
+ctx.beginPath();
+ctx.moveTo(ex+bellSway-4.4,-82); ctx.lineTo(ex+bellSway+4.4,-82);
+ctx.lineTo(ex+bellSway+3,-74); ctx.lineTo(ex+bellSway-3,-74);
+ctx.closePath(); ctx.fill();
+ctx.fillStyle = "#e4572e"; ell(ex+bellSway,-72,2,2); ctx.fill();
+});
+/* 荷葉與花苞 */
+ctx.fillStyle = "#2e9e6b"; ell(-66,-9,17,6,-0.18); ctx.fill();
+ctx.fillStyle = "#57b38f"; ell(68,-8,15,5.4,0.15); ctx.fill();
+ctx.strokeStyle = "rgba(255,255,255,.45)"; ctx.lineWidth = 1.3;
+ctx.beginPath(); ctx.moveTo(-66,-9); ctx.lineTo(-80,-12); ctx.stroke();
+ctx.beginPath(); ctx.moveTo(-66,-9); ctx.lineTo(-54,-13); ctx.stroke();
+ctx.fillStyle = "#ffafcc"; ell(60,-17,5,7.4,0.25); ctx.fill();
+ctx.fillStyle = "#ffc8dd"; ell(58.4,-19,2.6,4.4,0.25); ctx.fill();
+/* 薄霧與微光 */
+ctx.fillStyle = "rgba(235,252,252,.2)"; ell(-30,-30,52,8); ctx.fill();
+ctx.fillStyle = "rgba(235,252,252,.14)"; ell(36,-46,44,7); ctx.fill();
+sparkle(-44,-108,5.5,"#e6fbff",0.35+0.5*Math.abs(Math.sin(t*2.5)));
+sparkle(50,-100,5,"#ffffff",0.35+0.5*Math.abs(Math.sin(t*2.9+1.3)));
+ctx.restore();
+}
+function tankIceGold(){
+var cx = w*0.5, base = h*0.99;
+ctx.save();
+var ig = ctx.createRadialGradient(cx,base-56*u,4,cx,base-56*u,112*u);
+ig.addColorStop(0,"rgba(235,250,255,.45)"); ig.addColorStop(1,"rgba(235,250,255,0)");
+ctx.fillStyle = ig; ell(cx,base-56*u,112*u,112*u); ctx.fill();
+var wg = ctx.createRadialGradient(cx,base,4,cx,base,90*u);
+wg.addColorStop(0,"rgba(255,205,120,.32)"); wg.addColorStop(1,"rgba(255,205,120,0)");
+ctx.fillStyle = wg; ell(cx,base,90*u,60*u); ctx.fill();
+ctx.translate(cx,base); ctx.scale(u*1.3,u*1.3); ctx.lineCap = "round"; ctx.lineJoin = "round";
+/* 霜雪底座 */
+ctx.fillStyle = "rgba(255,255,255,.85)"; ell(0,-3,82,12); ctx.fill();
+ctx.fillStyle = "rgba(200,228,242,.8)"; ell(0,-1,64,8); ctx.fill();
+/* 秋日麥穗（左右各一束，暖金色） */
+[-1,1].forEach(function(side){
+for (var wi3=0;wi3<3;wi3++){
+var lean = side*(0.32+wi3*0.16);
+var topX = side*(52+wi3*13), topY = -72-wi3*10;
+ctx.strokeStyle = "#c99a4a"; ctx.lineWidth = 2.4;
+ctx.beginPath(); ctx.moveTo(side*(38+wi3*8),-4);
+ctx.quadraticCurveTo(side*(46+wi3*11),-38,topX,topY); ctx.stroke();
+for (var gi2=0;gi2<6;gi2++){
+var gf = gi2/6;
+var gx2 = topX-side*gf*7, gy2 = topY+gf*26;
+[-1,1].forEach(function(gs){
+ctx.save(); ctx.translate(gx2,gy2);
+ctx.rotate(lean+gs*0.62);
+var grainG = ctx.createLinearGradient(0,-9,0,4);
+grainG.addColorStop(0,"#f6d488"); grainG.addColorStop(1,"#d9a84e");
+ctx.fillStyle = grainG; ell(0,-4,3.6,8.5); ctx.fill();
+ctx.strokeStyle = "rgba(150,105,40,.55)"; ctx.lineWidth = 1;
+ctx.beginPath(); ctx.moveTo(0,-12); ctx.lineTo(0,3); ctx.stroke();
+ctx.restore();
+});
+}
+ctx.strokeStyle = "rgba(230,190,110,.8)"; ctx.lineWidth = 1.2;
+[-0.3,0,0.3].forEach(function(awn){
+ctx.beginPath(); ctx.moveTo(topX,topY-6);
+ctx.lineTo(topX+Math.sin(lean+awn)*17,topY-6-Math.cos(lean+awn)*17); ctx.stroke();
+});
+}
+});
+/* 冰晶簇：多邊形切面＋古銅金棱線 */
+function shard(sx,sy,sw,sh,tilt,alpha){
+ctx.save(); ctx.translate(sx,sy); ctx.rotate(tilt); ctx.globalAlpha = alpha;
+var cg3 = ctx.createLinearGradient(-sw,0,sw,-sh);
+cg3.addColorStop(0,"#bfe2f2"); cg3.addColorStop(0.45,"#ffffff");
+cg3.addColorStop(0.75,"#d8f0fa"); cg3.addColorStop(1,"#8fc6de");
+ctx.fillStyle = cg3;
+ctx.beginPath();
+ctx.moveTo(0,-sh); ctx.lineTo(sw*0.72,-sh*0.52); ctx.lineTo(sw*0.55,0);
+ctx.lineTo(-sw*0.55,0); ctx.lineTo(-sw*0.78,-sh*0.46);
+ctx.closePath(); ctx.fill();
+ctx.strokeStyle = "rgba(176,141,87,.95)"; ctx.lineWidth = 2; ctx.stroke();
+/* 切面線 */
+ctx.strokeStyle = "rgba(120,175,205,.75)"; ctx.lineWidth = 1.4;
+ctx.beginPath(); ctx.moveTo(0,-sh); ctx.lineTo(-sw*0.08,0); ctx.stroke();
+ctx.beginPath(); ctx.moveTo(0,-sh); ctx.lineTo(sw*0.55,0); ctx.stroke();
+ctx.beginPath(); ctx.moveTo(-sw*0.78,-sh*0.46); ctx.lineTo(sw*0.72,-sh*0.52); ctx.stroke();
+ctx.fillStyle = "rgba(255,255,255,.55)";
+ctx.beginPath();
+ctx.moveTo(0,-sh); ctx.lineTo(-sw*0.78,-sh*0.46); ctx.lineTo(-sw*0.08,0);
+ctx.closePath(); ctx.fill();
+ctx.restore();
+}
+shard(-40,-2,26,72,-0.3,0.92);
+shard(42,-2,24,64,0.32,0.92);
+shard(0,-2,34,122,0,1);
+shard(-20,-1,18,46,-0.16,0.95);
+shard(22,-1,16,40,0.18,0.95);
+/* 晶尖金光與雪光 */
+sparkle(0,-122,8,"#ffe9b8",0.4+0.55*Math.abs(Math.sin(t*2.7)));
+sparkle(-46,-74,6,"#ffffff",0.35+0.55*Math.abs(Math.sin(t*3.1+1.2)));
+sparkle(48,-66,6,"#ffe9b8",0.35+0.55*Math.abs(Math.sin(t*2.5+2.4)));
+sparkle(-14,-52,5,"#ffffff",0.3+0.5*Math.abs(Math.sin(t*3.4+0.6)));
+ctx.restore();
+}
+function tankUkiyoe(){
+var cx = w*0.5, base = h*0.99;
+ctx.save();
+var ug = ctx.createRadialGradient(cx,base-54*u,4,cx,base-54*u,116*u);
+ug.addColorStop(0,"rgba(255,240,205,.42)"); ug.addColorStop(1,"rgba(255,240,205,0)");
+ctx.fillStyle = ug; ell(cx,base-54*u,116*u,116*u); ctx.fill();
+ctx.translate(cx,base); ctx.scale(u*1.3,u*1.3); ctx.lineCap = "round"; ctx.lineJoin = "round";
+/* 地面陰影與落楓 */
+ctx.fillStyle = "rgba(90,64,32,.3)"; ell(0,-3,92,10); ctx.fill();
+function mapleLeaf(lx,ly,ls,rot,col){
+ctx.save(); ctx.translate(lx,ly); ctx.rotate(rot); ctx.fillStyle = col;
+ctx.beginPath();
+for (var mi3=0;mi3<10;mi3++){
+var ma = mi3/10*Math.PI*2-Math.PI/2;
+var mr2 = mi3%2 ? ls*0.42 : ls;
+var mx2 = Math.cos(ma)*mr2, my2 = Math.sin(ma)*mr2;
+if (mi3===0) ctx.moveTo(mx2,my2); else ctx.lineTo(mx2,my2);
+}
+ctx.closePath(); ctx.fill();
+ctx.strokeStyle = "rgba(110,50,26,.8)"; ctx.lineWidth = 1.3;
+ctx.beginPath(); ctx.moveTo(0,ls*0.4); ctx.lineTo(0,ls*1.25); ctx.stroke();
+ctx.restore();
+}
+mapleLeaf(-64,-6,7,0.7,"rgba(196,64,44,.85)");
+mapleLeaf(58,-5,6,-0.5,"rgba(224,122,44,.85)");
+mapleLeaf(76,-9,5,1.2,"rgba(196,64,44,.7)");
+/* 三面折屏：側屏微斜，中屏正面 */
+function panel(pts,paint){
+ctx.save();
+ctx.beginPath();
+ctx.moveTo(pts[0][0],pts[0][1]);
+for (var pi3=1;pi3<pts.length;pi3++) ctx.lineTo(pts[pi3][0],pts[pi3][1]);
+ctx.closePath();
+var pg2 = ctx.createLinearGradient(0,-108,0,-6);
+pg2.addColorStop(0,"#f7ecd2"); pg2.addColorStop(1,"#e6d3a8");
+ctx.fillStyle = pg2; ctx.fill();
+ctx.clip();
+paint();
+ctx.restore();
+ctx.beginPath();
+ctx.moveTo(pts[0][0],pts[0][1]);
+for (var pj=1;pj<pts.length;pj++) ctx.lineTo(pts[pj][0],pts[pj][1]);
+ctx.closePath();
+ctx.strokeStyle = "#4c371f"; ctx.lineWidth = 5; ctx.stroke();
+ctx.strokeStyle = "rgba(232,201,140,.85)"; ctx.lineWidth = 1.6; ctx.stroke();
+}
+function waveRows(y0,x0,x1,col){
+ctx.strokeStyle = col; ctx.lineWidth = 1.7;
+for (var r3=0;r3<3;r3++){
+for (var c3=0;c3<7;c3++){
+var wx2 = x0+c3*17+(r3%2?8.5:0);
+if (wx2>x1) continue;
+[8.5,5.6,2.8].forEach(function(rr2){
+ctx.beginPath(); ctx.arc(wx2,y0+r3*8.5,rr2,Math.PI,Math.PI*2); ctx.stroke();
+});
+}
+}
+}
+panel([[-88,-94],[-47,-106],[-47,-8],[-88,-16]],function(){
+ctx.strokeStyle = "rgba(90,60,34,.85)"; ctx.lineWidth = 3;
+ctx.beginPath(); ctx.moveTo(-90,-30);
+ctx.quadraticCurveTo(-70,-58,-56,-92); ctx.stroke();
+ctx.lineWidth = 2;
+ctx.beginPath(); ctx.moveTo(-74,-52); ctx.quadraticCurveTo(-64,-62,-52,-64); ctx.stroke();
+mapleLeaf(-58,-94,8,0.4,"#c4402c");
+mapleLeaf(-70,-72,7,-0.6,"#e07a2c");
+mapleLeaf(-52,-66,6,0.9,"#c4402c");
+mapleLeaf(-80,-48,6,0.2,"#e07a2c");
+waveRows(-26,-92,-44,"rgba(38,70,110,.5)");
+});
+panel([[47,-106],[88,-94],[88,-16],[47,-8]],function(){
+ctx.strokeStyle = "rgba(58,84,58,.9)"; ctx.lineWidth = 2.6;
+ctx.beginPath(); ctx.moveTo(90,-34);
+ctx.quadraticCurveTo(72,-60,58,-90); ctx.stroke();
+for (var ni=0;ni<16;ni++){
+var nx = 58+sr(ni*3.7)*28, ny = -92+sr(ni*5.9)*34;
+ctx.strokeStyle = ni%2 ? "rgba(74,107,79,.85)" : "rgba(58,84,58,.85)";
+ctx.lineWidth = 1.5;
+ctx.beginPath(); ctx.moveTo(nx,ny); ctx.lineTo(nx+7,ny-4); ctx.stroke();
+ctx.beginPath(); ctx.moveTo(nx,ny); ctx.lineTo(nx+2,ny-8); ctx.stroke();
+}
+waveRows(-26,44,92,"rgba(38,70,110,.5)");
+});
+panel([[-47,-106],[47,-106],[47,-8],[-47,-8]],function(){
+ctx.fillStyle = "rgba(196,64,44,.85)"; ell(24,-84,13,13); ctx.fill();
+ctx.fillStyle = "rgba(52,72,96,.75)";
+ctx.beginPath();
+ctx.moveTo(-47,-34);
+ctx.quadraticCurveTo(-14,-78,0,-80);
+ctx.quadraticCurveTo(14,-78,47,-34);
+ctx.closePath(); ctx.fill();
+ctx.fillStyle = "#faf4e4";
+ctx.beginPath();
+ctx.moveTo(-13,-66);
+ctx.quadraticCurveTo(0,-80,13,-66);
+ctx.quadraticCurveTo(6,-61,0,-66);
+ctx.quadraticCurveTo(-6,-61,-13,-66);
+ctx.closePath(); ctx.fill();
+waveRows(-30,-50,50,"rgba(38,70,110,.65)");
+mapleLeaf(-32,-92,7,0.5,"#c4402c");
+mapleLeaf(-40,-76,5.5,-0.4,"#e07a2c");
+});
+/* 金色鉸鏈 */
+ctx.fillStyle = "#e8c98c";
+[-47,47].forEach(function(hx){
+[-88,-57,-26].forEach(function(hy){
+ell(hx,hy,3.2,3.2); ctx.fill();
+ctx.strokeStyle = "rgba(120,90,40,.8)"; ctx.lineWidth = 1;
+ell(hx,hy,3.2,3.2); ctx.stroke();
+});
+});
+sparkle(-24,-100,5,"#ffe9b8",0.3+0.5*Math.abs(Math.sin(t*2.6)));
+sparkle(34,-44,4.6,"#ffffff",0.3+0.5*Math.abs(Math.sin(t*3+1.4)));
+ctx.restore();
+}
+function drawTankCenterpiece(){
+if (id==="tank6") tankHarp();
+else if (id==="tank7") tankDeer();
+else if (id==="tank8") tankHourglass();
+else if (id==="tank9") tankPavilion();
+else if (id==="tank10") tankIceGold();
+else if (id==="tank11") tankUkiyoe();
+}
 function drawDecorBack(){
 var plant = decorSel.plant, stone = decorSel.stone, shell = decorSel.shell, lant = decorSel.lantern;
 if (plant==="plant1"){
@@ -5558,6 +6515,7 @@ k10%4 ? "#eaf6ff" : "#c8ffe8",0.25+0.7*Math.abs(Math.sin(t*2.7+k10*2.03)));
 ctx.restore();
 }
 
+drawTankCenterpiece();
 drawDecorBack();
 
 /* ---- 泡泡（緩緩上升） ---- */
@@ -5630,12 +6588,32 @@ ctx.quadraticCurveTo(-6*u,-3*u,0,-7*u);
 ctx.fill(); ctx.restore();
 }
 ctx.restore();
-} else if (id === "tank4" || id === "tank5"){
+} else if (id === "tank4" || id === "tank5" || id === "tank8" || id === "tank10"){
 for (var spi=0; spi<13; spi++){
 var spx = sr(spi*6.1+1)*w, spy = sr(spi*4.3+3)*h*0.8;
 var salpha = 0.25 + 0.65*Math.abs(Math.sin(t*2.2+spi*1.9));
-sparkle(spx,spy,(5+sr(spi)*6)*u, id==="tank5" ? "#ffe29a" : "#ffffff", salpha);
+sparkle(spx,spy,(5+sr(spi)*6)*u, id==="tank5" || id==="tank10" ? "#ffe29a" : "#ffffff", salpha);
 }
+} else if (id === "tank11"){
+/* 飄落的紅楓 */
+ctx.save();
+for (var mli=0; mli<12; mli++){
+var mlx = ((sr(mli*3.9) + t*0.014*(0.7+sr(mli))) % 1.08) * w;
+var mly = ((sr(mli*8.7) + t*0.04*(0.7+sr(mli+4)*0.7)) % 1.05) * h;
+ctx.save(); ctx.translate(mlx,mly);
+ctx.rotate(t*1.1+mli*1.9); ctx.globalAlpha = 0.85;
+ctx.fillStyle = mli%3===0 ? "#e07a2c" : "#c4402c";
+ctx.beginPath();
+for (var mk=0;mk<10;mk++){
+var mang = mk/10*Math.PI*2-Math.PI/2;
+var mrad = (mk%2 ? 3.4 : 8)*u;
+var mpx = Math.cos(mang)*mrad, mpy = Math.sin(mang)*mrad;
+if (mk===0) ctx.moveTo(mpx,mpy); else ctx.lineTo(mpx,mpy);
+}
+ctx.closePath(); ctx.fill();
+ctx.restore();
+}
+ctx.restore();
 } else if (id === "tank2"){
 for (var mdi=0; mdi<12; mdi++){
 var mdx = sr(mdi*5.9)*w, mdy = h*0.12 + ((sr(mdi*3.3)*h*0.6 + t*9*u) % (h*0.62));
@@ -6051,7 +7029,9 @@ var decorCount = equippedDecorList().length;
 ctx.fillText("我的魚缸・" + tank.name + (decorCount ? "・裝潢 " + decorCount + " 件" : ""), W / 2, 252);
 /* 魚缸本體：外框顏色跟著選的魚缸走 */
 var frameCols = { tank0:"#2f7fe0", tank1:"#bfe9f7", tank2:"#8a5a2b",
-tank3:"#ff9ec4", tank4:"#4a1d8f", tank5:"#eeb63a" };
+tank3:"#ff9ec4", tank4:"#4a1d8f", tank5:"#eeb63a",
+tank6:"#f2b8d4", tank7:"#8fbc96", tank8:"#7d8cc9", tank9:"#2e8aa0",
+tank10:"#a87f4f", tank11:"#6f5230" };
 function rr(x, y, w, h, r){
 ctx.beginPath();
 if (ctx.roundRect) ctx.roundRect(x, y, w, h, r);
