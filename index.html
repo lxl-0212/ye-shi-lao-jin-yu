@@ -690,7 +690,7 @@
             <li><b>魚網</b>是商店買的一次性道具（和可重複用的紙網不同），按魚池上方的「使用魚網」按鈕就能<b>抓起整個魚池的魚</b>，用完就沒了，留給夢幻、詩意、傳說魚出現時。</li>
             <li>撈到的魚進圖鑑、賺金幣；<b>重複的魚可以賣掉</b>，換更耐用的紙網、魚網和漂亮魚缸。</li>
             <li>不用等玩完一局：隨時到<b>「分享魚缸」</b>分頁，選自己喜歡的魚和魚缸，複製文案或下載圖片分享到脆。</li>
-            <li><b>魚缸自由裝潢</b>：到「裝潢寶箱」開<b>神秘寶箱</b>（第一次免費），隨機解鎖 37 種裝飾——水草、石頭、貝殼、燈籠、燈光、氣泡六類，每類選 1 種自由搭配，圖鑑魚缸、結算和分享圖都會換上你的風格。圖鑑裡還會記下每種魚的<b>首次捕獲日期</b>。</li>
+            <li><b>魚缸自由裝潢</b>：到「裝潢寶箱」開<b>神秘寶箱</b>（第一次免費，之後越開越貴：550、750、1000、1250、1500，再之後每次漲 300），隨機解鎖 37 種裝飾——水草、石頭、貝殼、燈籠、燈光、氣泡六類，每類選 1 種自由搭配，圖鑑魚缸、結算和分享圖都會換上你的風格。圖鑑裡還會記下每種魚的<b>首次捕獲日期</b>。</li>
           </ol>
         </div>
         <div class="card">
@@ -836,7 +836,7 @@
     </div>
   </section>
 
-  <p class="foot">一般 → 少見 → 稀有 → 甜夢 → 夢幻 → 詩意 → 傳說，再加上 5 種特殊彩蛋，集滿 54 種就是夜市傳說攤主！再開神秘寶箱集滿 37 種魚缸裝飾，打造只屬於你的魚缸。</p>
+  <p class="foot">一般 → 少見 → 稀有 → 甜夢 → 夢幻 → 詩意 → 傳說，再加上 5 種特殊彩蛋，集滿 62 種就是夜市傳說攤主！再開神秘寶箱集滿 37 種魚缸裝飾，打造只屬於你的魚缸。</p>
 </div>
 
 <!-- result modal -->
@@ -909,7 +909,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 "use strict";
-/* ================= 資料：七分類 49 種金魚＋特殊彩蛋 5 種（甜夢介於稀有與夢幻之間，詩意介於夢幻與傳說之間；楊巴是稀有分類的哈巴狗金魚；檸檬水母是扣分陷阱） ================= */
+/* ================= 資料：七分類 57 種金魚＋特殊彩蛋 5 種（甜夢介於稀有與夢幻之間，詩意介於夢幻與傳說之間；楊巴是稀有分類的哈巴狗金魚；檸檬水母是扣分陷阱） ================= */
 /* 逃跑參數：sense=警覺範圍、flee=逃離方向強度、fleeBoost=受驚加速、
    burstRange/Time/Cd/Power/Boost=爆發逃跑（有冷卻空檔可下手）、zig=之字形閃躲幅度 */
 var CATS = [
@@ -957,13 +957,21 @@ var FISH_DATA = [
     ["小黑魚","#343a4d","#4a5170","#8d99c9","plain","normal"],
     ["黃金小魚","#ffd166","#ffe29a","#ff9f1c","plain","normal"],
     ["小白魚","#fff6ee","#ffb7c9","#ff8fab","plain","normal"],
-    ["斑點小魚","#ffe8d6","#ffb26b","#5b3a29","spots","normal"] ],
+    ["斑點小魚","#ffe8d6","#ffb26b","#5b3a29","spots","normal"],
+    ["蜜桃小魚","#ffc4a3","#ffe0cc","#ff7b54","spots","normal","粉嫩的水蜜桃色，身上灑著珊瑚橘小斑點，圓滾滾的像一顆剛摘下來的水蜜桃，游過去都覺得甜甜的。"],
+    ["薄荷小魚","#b8f0d0","#e2fff0","#ffffff","spots","normal","清清涼涼的薄荷綠，配上雪白小圓點，像夏夜裡的一球薄荷冰淇淋，看著就降溫。"],
+    ["天空小魚","#8fd0f5","#c9ecff","#3a86c8","bicolor","normal","晴空一樣的水藍色，尾巴像一小片白雲，整池橘紅魚裡面一眼就能找到牠。"],
+    ["奶茶小魚","#e8c39e","#f7e3c8","#8a5a33","spots","normal","溫潤的奶茶色身體，身上點著一顆顆深褐色小珍珠，根本是一杯會游泳的珍珠奶茶。"] ],
   [ ["三色琉金","#fff5ec","#ff8c42","#343a4d","calico","ranchu"],
     ["蝶尾金魚","#ff6b35","#ffb26b","#fff5ec","bicolor","butterfly"],
     ["珍珠鱗","#ffb26b","#ffd6a5","#fff1dd","pearl","pearl"],
     ["蘭壽","#e4572e","#ff8c42","#ffd6a5","plain","ranchu"],
     ["紅帽金魚","#ffffff","#fff0f0","#e63946","cap","normal"],
-    ["青金魚","#5e8b7e","#8fc1b0","#d9eddf","plain","normal"] ],
+    ["青金魚","#5e8b7e","#8fc1b0","#d9eddf","plain","normal"],
+    ["熊貓蝶尾","#ffffff","#3a3a4a","#2b2b38","bicolor","butterfly","黑白配色的蝶尾，展開的尾鰭像蝴蝶翅膀，游起來像一隻在水裡散步的小熊貓，憨憨的超療癒。"],
+    ["紅白蘭壽","#fff5ec","#ff8c7a","#e63946","bicolor","ranchu","經典的紅白配色，頭頂的肉瘤圓潤飽滿，沒有背鰭的圓身子左右搖擺，是蘭壽裡最討喜的顏色。"],
+    ["五花珍珠鱗","#fff1dd","#ffb26b","#343a4d","calico","pearl","立體的珍珠鱗片上灑滿橘、黑、白三色花紋，每一隻的花紋都不一樣，像一顆獨一無二的彩色糖球。"],
+    ["朱文金","#dfeef5","#7fb8d8","#e4572e","calico","normal","淡藍底色配上紅、黑斑紋的單尾金魚，身形修長游得快，是少見分類裡最有錦鯉氣質的一隻。"] ],
   [ ["水泡眼","#ffafcc","#ffc8dd","#ff70a6","plain","bubble"],
     ["龍睛金魚","#1d3557","#457b9d","#a8dadc","plain","telescope"],
     ["櫻花蝶尾","#ffd6e8","#ffafcc","#ff70a6","spots","butterfly"],
@@ -1048,7 +1056,7 @@ var ACHIEVEMENTS = [
   { id:"crab",     medal:"🦀", name:"修網小幫手",   desc:"撈到修網小螃蟹，紙網耐久 +15" },
   { id:"jelly",    medal:"🍋", name:"酸溜溜的教訓", desc:"撈到檸檬水母，被扣 1500 分和 500 金幣" },
   { id:"album30",  medal:"📚", name:"圖鑑收藏家",   desc:"圖鑑集齊 30 種金魚", need:30 },
-  { id:"album50",  medal:"👑", name:"圖鑑大師",     desc:"圖鑑集齊 50 種金魚，離夜市傳說攤主只差一步", need:50 }
+  { id:"album50",  medal:"👑", name:"圖鑑大師",     desc:"圖鑑集齊 50 種金魚，離夜市傳說攤主越來越近", need:50 }
 ];
 function achievementById(id){ for (var i=0;i<ACHIEVEMENTS.length;i++) if (ACHIEVEMENTS[i].id===id) return ACHIEVEMENTS[i]; return null; }
 
@@ -1129,10 +1137,16 @@ var DECORS = [
   { id:"bubble6", cat:"bubble", rarity:1, name:"月光泡沫",   desc:"聚集在水面邊緣的細膩泡沫，在光線映照下泛著柔和的銀白光暈，如同潮水退去後留在月光下的蕾絲花邊。" },
   { id:"bubble7", cat:"bubble", rarity:2, name:"星塵碎泡",   desc:"細密如粉塵般的銀白色微氣泡，成群緩緩升上水面，在光影下閃爍著微光，宛如水中逆流而上的銀河星塵。" }
 ];
-var CHEST_PRICE = 550; /* 第一次開箱免費，之後每次 550 金幣 */
+/* 寶箱越開越貴：第 1 次免費、第 2 次 550、第 3 次 750、第 4 次 1000、第 5 次 1250、第 6 次 1500，
+   之後每次再漲 300（第 7 次 1800、第 8 次 2100…）。opened = 已經開過的次數。 */
+var CHEST_PRICES = [0, 550, 750, 1000, 1250, 1500];
+function chestPriceFor(opened){
+  if (opened < CHEST_PRICES.length) return CHEST_PRICES[opened];
+  return 1500 + (opened - 5) * 300;
+}
 function decorById(id){ for (var i=0;i<DECORS.length;i++) if (DECORS[i].id===id) return DECORS[i]; return null; }
 function decorCatById(id){ for (var i=0;i<DECOR_CATS.length;i++) if (DECOR_CATS[i].id===id) return DECOR_CATS[i]; return null; }
-function chestPrice(){ return state.chestsOpened > 0 ? CHEST_PRICE : 0; }
+function chestPrice(){ return chestPriceFor(state.chestsOpened); }
 function decorOwned(id){ return state.decorsOwned.indexOf(id) >= 0; }
 function equippedDecorList(){
   return DECOR_CATS.map(function(c){ return decorById(state.decorEquipped[c.id]); })
@@ -7390,7 +7404,9 @@ $("chestInfo").innerHTML = complete
 ? DECORS.length + " 種裝飾<b>全部收集完成了</b>，你是夜市最會裝潢的攤主！自由搭配出你的招牌魚缸吧。"
 : "打開寶箱，隨機解鎖 <b>1 種還沒擁有的裝飾</b>（水草、石頭、貝殼、燈籠、燈光、氣泡都有機會，" +
 "不會開到重複的）。已收集 <b>" + ownedN + " / " + DECORS.length + "</b> 種" +
-(price === 0 ? "，<b>第一次開箱免費！</b>" : "，每次 " + price + " 金幣，你有 " + state.coins + " 金幣。");
+(price === 0 ? "，<b>第一次開箱免費！</b>之後越開越貴（第二次 550 金幣起）。"
+: "，這是第 " + (state.chestsOpened + 1) + " 次開箱，要 " + price + " 金幣（越開越貴，下一次 " +
+  chestPriceFor(state.chestsOpened + 1) + " 金幣），你有 " + state.coins + " 金幣。");
 $("chestProgressFill").style.width = Math.round(ownedN / DECORS.length * 100) + "%";
 var openBtn = $("openChestBtn");
 openBtn.disabled = complete || state.coins < price;
@@ -7495,8 +7511,9 @@ $("chestEquipBtn").textContent = cur && cur.id !== picked.id
 var remaining = DECORS.length - state.decorsOwned.length;
 var again = $("chestAgainBtn");
 again.hidden = remaining <= 0;
-again.disabled = state.coins < CHEST_PRICE;
-again.textContent = "再開一個（" + CHEST_PRICE + " 金幣）";
+var nextPrice = chestPrice();
+again.disabled = state.coins < nextPrice;
+again.textContent = "再開一個（" + nextPrice + " 金幣）";
 drawChestPreview();
 $("chestBack").hidden = false;
 if (currentView === "decor") renderDecor();
