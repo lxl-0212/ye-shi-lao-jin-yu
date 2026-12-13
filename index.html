@@ -9,6 +9,51 @@
 <meta name="theme-color" content="#141033" />
 <meta name="apple-mobile-web-app-title" content="夜市撈金魚" />
 <title>夜市撈金魚</title>
+<script>
+/* Firebase Analytics 統計：訪客（自動 page_view）、game_start／game_end 事件。
+   只記錄模式、分數、魚數、遊玩秒數，不記錄任何個人資料。
+   非阻塞載入；載入失敗或被擋時靜默略過，遊戲照常運作。 */
+(function(){
+  var pending = [];
+  var logEventFn = null;
+  window.trackGameEvent = function(name, params){
+    try {
+      if (logEventFn) logEventFn(name, params || {});
+      else if (pending.length < 20) pending.push([name, params || {}]);
+    } catch(e){}
+  };
+  function loadScript(src, done){
+    try {
+      var s = document.createElement("script");
+      s.src = src; s.async = true;
+      s.onload = function(){ done(true); };
+      s.onerror = function(){ done(false); };
+      document.head.appendChild(s);
+    } catch(e){ done(false); }
+  }
+  loadScript("https://www.gstatic.com/firebasejs/13.5.0/firebase-app-compat.js", function(ok){
+    if (!ok || !window.firebase) return;
+    loadScript("https://www.gstatic.com/firebasejs/13.5.0/firebase-analytics-compat.js", function(ok2){
+      if (!ok2) return;
+      try {
+        firebase.initializeApp({
+          apiKey: "AIzaSyBsGvfNkDToBLQhCx3QSNftbSMEmTuhWlQ",
+          authDomain: "ye-shi-lao-jin-yu.firebaseapp.com",
+          projectId: "ye-shi-lao-jin-yu",
+          storageBucket: "ye-shi-lao-jin-yu.firebasestorage.app",
+          messagingSenderId: "875610283219",
+          appId: "1:875610283219:web:3af310c7bfe1e24da58826",
+          measurementId: "G-GB5PKGHDW1"
+        });
+        var analytics = firebase.analytics();
+        logEventFn = function(name, params){ analytics.logEvent(name, params); };
+        pending.forEach(function(ev){ try { logEventFn(ev[0], ev[1]); } catch(e){} });
+        pending = [];
+      } catch(e){}
+    });
+  });
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
@@ -3650,11 +3695,16 @@ lastCountdownSec = 99;
 musicMode("game");
 sfx("start");
 showBanner(game.mode === "classic" ? "經典模式！8 支紙網" : "限時狂熱！60 秒", false, 1200);
+if (window.trackGameEvent) trackGameEvent("game_start", { mode: game.mode });
 }
 function endGame(early){
 if (!game.playing) return;
 game.playing = false; game.aiming = false;
 bigNetArmedUntil = 0;
+if (window.trackGameEvent) trackGameEvent("game_end", {
+mode: game.mode, score: game.score,
+fish_count: game.caught.length, duration_seconds: Math.round(game.playTime)
+});
 state.games++;
 if (game.mode === "classic"){ if (game.score > state.bestClassic) state.bestClassic = game.score; }
 else if (game.score > state.bestScore) state.bestScore = game.score;
