@@ -754,6 +754,7 @@
     <div class="cat-head"><h3>漂亮魚缸</h3><span class="prog">結算和圖鑑都會換上新魚缸</span><span class="rule"></span></div>
     <div class="shop-grid" id="tankShop"></div>
     <p class="foot">小提示：重複撈到的魚去「圖鑑」賣掉，存金幣的速度會快很多。<br>
+      進度會自動存在這個瀏覽器裡；換瀏覽器或換連結（脆內建／外部瀏覽器）不會自動同步，建議固定用同一個連結玩。<br>
       <button class="reset-link" id="resetBtn">清除全部進度（金幣、圖鑑、裝備）</button></p>
   </section>
 
@@ -1134,48 +1135,178 @@ function equippedDecorList(){
 function netById(id){ for (var i=0;i<NETS.length;i++) if (NETS[i].id===id) return NETS[i]; return NETS[0]; }
 function tankById(id){ for (var i=0;i<TANKS.length;i++) if (TANKS[i].id===id) return TANKS[i]; return TANKS[0]; }
 
-/* ================= 存檔（同一台裝置瀏覽器） ================= */
+/* ================= 存檔（同一台裝置瀏覽器） =================
+   防覆蓋設計（玩家回報：舊分頁開免費寶箱，把 6000+ 金幣進度整包蓋掉）：
+   1. 雙槽位：主存檔＋備份槽，每次存檔先把上一份好存檔輪替進備份。
+   2. 存檔前先看主槽有沒有被其他分頁寫過，有就把對方進度合併進來再寫，
+      舊分頁（例如寶箱還是免費的那個）不會再把新進度蓋掉。
+   3. 開局若主槽遺失／損壞，或不可逆進度（圖鑑、總捕獲、開箱數…）比備份少，
+      代表曾被舊分頁覆蓋，自動用備份合併還原。
+   4. 其他分頁存檔時即時同步（storage 事件＋bfcache 返回的 pageshow，見檔尾）。 */
 var SAVE_KEY = "ye-shi-lao-jin-yu-v1";
+var SAVE_BACKUP_KEY = SAVE_KEY + "-backup";
+var lastKnownSaveRaw = null; /* 本分頁最後讀到／寫入的主槽內容，用來偵測其他分頁的寫入 */
+var forceOverwriteSave = false; /* 玩家主動清除進度時設 true：不合併、不留備份 */
 var state = loadState();
 function defaultState(){
   return { coins:0, album:{}, owned:{}, ownedNets:["net0"], equippedNet:"net0", bigNets:0, soundMusic:true, soundSfx:true,
            ownedTanks:["tank0"], equippedTank:"tank0", bestScore:0, bestClassic:0, games:0, totalCaught:0,
            achievements:{}, mode:"timed", shareFish:null, shareTank:null,
-           firstCaught:{}, decorsOwned:[], chestsOpened:0,
+           firstCaught:{}, decorsOwned:[], chestsOpened:0, resetAt:0, savedAt:0,
            decorEquipped:{ plant:null, stone:null, shell:null, lantern:null, light:null, bubble:null } };
 }
-function loadState(){
+function normalizeState(s){
+  var d = defaultState();
+  for (var k in d) if (s[k] === undefined) s[k] = d[k];
+  /* 舊存檔沒有的欄位補預設；數值／型別異常校正回安全值，避免讀檔失敗變成空白存檔 */
+  function num(v){ return Math.max(0, Math.floor(Number(v) || 0)); }
+  s.coins = num(s.coins); s.bigNets = num(s.bigNets);
+  s.bestScore = num(s.bestScore); s.bestClassic = num(s.bestClassic);
+  s.games = num(s.games); s.totalCaught = num(s.totalCaught);
+  s.chestsOpened = num(s.chestsOpened);
+  s.resetAt = Math.max(0, Number(s.resetAt) || 0);
+  s.savedAt = Math.max(0, Number(s.savedAt) || 0);
+  if (!s.album || typeof s.album !== "object" || Array.isArray(s.album)) s.album = {};
+  if (!s.owned || typeof s.owned !== "object" || Array.isArray(s.owned)) s.owned = {};
+  for (var oid in s.owned) s.owned[oid] = num(s.owned[oid]);
+  if (!Array.isArray(s.ownedNets) || !s.ownedNets.length) s.ownedNets = ["net0"];
+  if (s.ownedNets.indexOf("net0") < 0) s.ownedNets.unshift("net0");
+  if (!Array.isArray(s.ownedTanks) || !s.ownedTanks.length) s.ownedTanks = ["tank0"];
+  if (s.ownedTanks.indexOf("tank0") < 0) s.ownedTanks.unshift("tank0");
+  if (s.ownedNets.indexOf(s.equippedNet) < 0) s.equippedNet = s.ownedNets[0];
+  if (s.ownedTanks.indexOf(s.equippedTank) < 0) s.equippedTank = s.ownedTanks[0];
+  if (!s.achievements || typeof s.achievements !== "object" || Array.isArray(s.achievements)) s.achievements = {};
+  if (s.mode !== "classic") s.mode = "timed";
+  /* 首次捕獲日期／裝飾／寶箱：舊存檔沒有這些欄位，補上並校正異常值 */
+  if (!s.firstCaught || typeof s.firstCaught !== "object" || Array.isArray(s.firstCaught)) s.firstCaught = {};
+  for (var fk in s.firstCaught)
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s.firstCaught[fk])) delete s.firstCaught[fk];
+  if (!Array.isArray(s.decorsOwned)) s.decorsOwned = [];
+  s.decorsOwned = s.decorsOwned.filter(function(id, idx){
+    return !!decorById(id) && s.decorsOwned.indexOf(id) === idx;
+  });
+  if (!s.decorEquipped || typeof s.decorEquipped !== "object" || Array.isArray(s.decorEquipped)) s.decorEquipped = {};
+  DECOR_CATS.forEach(function(c){
+    var dd = decorById(s.decorEquipped[c.id]);
+    if (!dd || dd.cat !== c.id || s.decorsOwned.indexOf(dd.id) < 0) s.decorEquipped[c.id] = null;
+  });
+  if (typeof s.soundMusic !== "boolean") s.soundMusic = true;
+  if (typeof s.soundSfx !== "boolean") s.soundSfx = true;
+  return s;
+}
+function parseSave(raw){
+  if (!raw || typeof raw !== "string") return null;
   try {
-    var raw = window.localStorage.getItem(SAVE_KEY);
-    if (!raw) return defaultState();
-    var s = JSON.parse(raw), d = defaultState();
-    for (var k in d) if (s[k] === undefined) s[k] = d[k];
-    /* 舊存檔沒有魚網欄位時補 0；數值異常也校正回安全值 */
-    s.bigNets = Math.max(0, Math.floor(Number(s.bigNets) || 0));
-    s.bestClassic = Math.max(0, Math.floor(Number(s.bestClassic) || 0));
-    if (!s.achievements || typeof s.achievements !== "object") s.achievements = {};
-    if (s.mode !== "classic") s.mode = "timed";
-    /* 首次捕獲日期／裝飾／寶箱：舊存檔沒有這些欄位，補上並校正異常值 */
-    if (!s.firstCaught || typeof s.firstCaught !== "object") s.firstCaught = {};
-    for (var fk in s.firstCaught)
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(s.firstCaught[fk])) delete s.firstCaught[fk];
-    if (!Array.isArray(s.decorsOwned)) s.decorsOwned = [];
-    s.decorsOwned = s.decorsOwned.filter(function(id, idx){
-      return !!decorById(id) && s.decorsOwned.indexOf(id) === idx;
-    });
-    if (!s.decorEquipped || typeof s.decorEquipped !== "object") s.decorEquipped = {};
-    DECOR_CATS.forEach(function(c){
-      var d = decorById(s.decorEquipped[c.id]);
-      if (!d || d.cat !== c.id || s.decorsOwned.indexOf(d.id) < 0) s.decorEquipped[c.id] = null;
-    });
-    s.chestsOpened = Math.max(0, Math.floor(Number(s.chestsOpened) || 0));
-    if (typeof s.soundMusic !== "boolean") s.soundMusic = true;
-    if (typeof s.soundSfx !== "boolean") s.soundSfx = true;
-    return s;
-  } catch(e){ return defaultState(); }
+    var s = JSON.parse(raw);
+    if (!s || typeof s !== "object" || Array.isArray(s)) return null;
+    return normalizeState(s);
+  } catch(e){ return null; }
+}
+function readSlot(key){ try { return window.localStorage.getItem(key); } catch(e){ return null; } }
+function writeSlot(key, raw){ try { window.localStorage.setItem(key, raw); return true; } catch(e){ return false; } }
+/* 不可逆進度：正常遊玩只會增加（買東西、賣魚都不會減少），只有主動清除才會歸零。
+   用來判斷一份存檔是不是被舊分頁覆蓋過。 */
+function irreversibleScore(s){
+  var album = 0, first = 0, k;
+  for (k in s.album) if (s.album[k]) album++;
+  for (k in s.firstCaught) first++;
+  return album * 1000 + first * 100 + s.totalCaught * 10 + s.games * 100 +
+         s.chestsOpened * 100 + s.decorsOwned.length * 100 +
+         (s.ownedTanks.length - 1) * 100 + (s.ownedNets.length - 1) * 100;
+}
+/* 把另一份存檔的進度合併進 target：收藏取聯集、數值取較大，金幣取較多的一邊，
+   寧可多給也不要讓玩家進度消失。裝備／偏好以 target（目前分頁）為準。 */
+function mergeSaveInto(t, s){
+  t.coins = Math.max(t.coins, s.coins);
+  t.bigNets = Math.max(t.bigNets, s.bigNets);
+  t.bestScore = Math.max(t.bestScore, s.bestScore);
+  t.bestClassic = Math.max(t.bestClassic, s.bestClassic);
+  t.games = Math.max(t.games, s.games);
+  t.totalCaught = Math.max(t.totalCaught, s.totalCaught);
+  t.chestsOpened = Math.max(t.chestsOpened, s.chestsOpened);
+  t.resetAt = Math.max(t.resetAt, s.resetAt);
+  var k;
+  for (k in s.album) if (s.album[k]) t.album[k] = true;
+  for (k in s.owned) t.owned[k] = Math.max(t.owned[k] || 0, s.owned[k] || 0);
+  for (k in s.achievements) if (s.achievements[k]) t.achievements[k] = true;
+  for (k in s.firstCaught)
+    if (!t.firstCaught[k] || s.firstCaught[k] < t.firstCaught[k]) t.firstCaught[k] = s.firstCaught[k];
+  ["ownedNets", "ownedTanks", "decorsOwned"].forEach(function(field){
+    s[field].forEach(function(id){ if (t[field].indexOf(id) < 0) t[field].push(id); });
+  });
+  DECOR_CATS.forEach(function(c){
+    if (!t.decorEquipped[c.id] && s.decorEquipped[c.id]) t.decorEquipped[c.id] = s.decorEquipped[c.id];
+  });
+  if (t.ownedNets.indexOf(t.equippedNet) < 0) t.equippedNet = s.equippedNet;
+  if (t.ownedTanks.indexOf(t.equippedTank) < 0) t.equippedTank = s.equippedTank;
+  if (!t.shareFish && s.shareFish) t.shareFish = s.shareFish;
+  if (!t.shareTank && s.shareTank) t.shareTank = s.shareTank;
+  return normalizeState(t);
+}
+function loadState(){
+  var mainRaw = readSlot(SAVE_KEY);
+  var backupRaw = readSlot(SAVE_BACKUP_KEY);
+  var main = parseSave(mainRaw);
+  var backup = parseSave(backupRaw);
+  lastKnownSaveRaw = mainRaw;
+  if (main && backup && irreversibleScore(backup) > irreversibleScore(main) &&
+      !(main.resetAt > backup.savedAt)){
+    /* 主槽不可逆進度比備份少：曾被舊分頁覆蓋，合併還原後寫回主槽 */
+    mergeSaveInto(main, backup);
+    main.savedAt = Date.now();
+    var mergedRaw = JSON.stringify(main);
+    if (writeSlot(SAVE_KEY, mergedRaw)) lastKnownSaveRaw = mergedRaw;
+    return main;
+  }
+  if (main) return main;
+  if (backup){
+    /* 主槽遺失或損壞：保留損壞內容供排查，用備份還原並寫回主槽 */
+    if (mainRaw) writeSlot(SAVE_KEY + "-corrupt", mainRaw);
+    if (writeSlot(SAVE_KEY, backupRaw)) lastKnownSaveRaw = backupRaw;
+    return backup;
+  }
+  if (mainRaw) writeSlot(SAVE_KEY + "-corrupt", mainRaw);
+  return defaultState();
 }
 function save(){
-  try { window.localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch(e){}
+  var storedRaw = readSlot(SAVE_KEY);
+  if (forceOverwriteSave){
+    /* 玩家主動清除進度：直接覆寫並清掉備份，避免下次開局被還原回來 */
+    forceOverwriteSave = false;
+    state.savedAt = Date.now();
+    var resetRaw = JSON.stringify(state);
+    if (writeSlot(SAVE_KEY, resetRaw)) lastKnownSaveRaw = resetRaw;
+    try { window.localStorage.removeItem(SAVE_BACKUP_KEY); } catch(e){}
+    return;
+  }
+  if (storedRaw && storedRaw !== lastKnownSaveRaw){
+    var stored = parseSave(storedRaw);
+    if (stored){
+      if (stored.resetAt > state.resetAt && stored.savedAt >= state.savedAt){
+        /* 其他分頁已清除進度：以清除後的存檔為準，不把舊進度合併回來 */
+        state = stored;
+      } else if (!(state.resetAt > stored.savedAt)){
+        /* 其他分頁寫過新進度：合併後再存，舊分頁不會蓋掉新進度 */
+        mergeSaveInto(state, stored);
+      }
+      if (typeof updateStats === "function"){ try { updateStats(); } catch(e){} }
+    }
+  }
+  state.savedAt = Date.now();
+  var raw = JSON.stringify(state);
+  if (storedRaw && storedRaw !== raw){
+    var storedParsed = parseSave(storedRaw);
+    if (storedParsed){
+      /* 上一份好存檔輪替進備份；但不讓較舊／較貧的存檔污染既有備份 */
+      var backupParsed = parseSave(readSlot(SAVE_BACKUP_KEY));
+      if (!backupParsed || irreversibleScore(storedParsed) >= irreversibleScore(backupParsed))
+        writeSlot(SAVE_BACKUP_KEY, storedRaw);
+    } else {
+      writeSlot(SAVE_KEY + "-corrupt", storedRaw);
+    }
+  }
+  if (writeSlot(SAVE_KEY, raw)) lastKnownSaveRaw = raw;
+  else lastKnownSaveRaw = storedRaw;
 }
 function ownedCount(id){ return state.owned[id] || 0; }
 function albumCount(){ var n=0; for (var k in state.album) if (state.album[k]) n++; return n; }
@@ -4424,6 +4555,7 @@ askConfirm("清除全部進度？",
 function(){
 var keepMusic = state.soundMusic, keepSfx = state.soundSfx;
 state = defaultState(); state.soundMusic = keepMusic; state.soundSfx = keepSfx;
+state.resetAt = Date.now(); forceOverwriteSave = true;
 save(); updateStats(); renderShop(); sfx("reset");
 game.caught = []; game.score = 0; renderCaughtList(); updateHud();
 toast("進度已清除，重新開攤！");
@@ -7724,6 +7856,30 @@ if (!$("resultBack").hidden){
 drawTankScene($("resultTank"), tankById(state.equippedTank), game.caught, elapsed);
 }
 }
+/* 其他分頁存檔時同步進來，避免舊分頁把新進度蓋掉（見存檔段落的防覆蓋設計）。
+   遊玩中不打斷：不更新 lastKnownSaveRaw，下一次 save() 會自動合併。 */
+function syncFromOtherTab(){
+if (game.playing) return;
+var raw = readSlot(SAVE_KEY);
+if (!raw || raw === lastKnownSaveRaw) return;
+var incoming = parseSave(raw);
+if (!incoming) return;
+if (incoming.resetAt > state.resetAt && incoming.savedAt >= state.savedAt){
+state = incoming;
+} else if (!(state.resetAt > incoming.savedAt)){
+mergeSaveInto(state, incoming);
+} else return;
+lastKnownSaveRaw = raw;
+updateStats();
+if (currentView === "album") renderAlbum();
+if (currentView === "shop") renderShop();
+if (currentView === "decor") renderDecor();
+if (currentView === "share") renderShare();
+/* 對方是舊分頁寫的貧存檔時，把合併後的完整進度寫回主槽修復 */
+if (irreversibleScore(state) > irreversibleScore(incoming) || state.coins > incoming.coins) save();
+}
+window.addEventListener("storage", function(e){ if (e.key === SAVE_KEY) syncFromOtherTab(); });
+window.addEventListener("pageshow", function(e){ if (e.persisted) syncFromOtherTab(); });
 grantAlbumAchievements(); /* 舊存檔圖鑑已達 30／50 種的，開局直接補發成就 */
 updateStats();
 renderCaughtList();
