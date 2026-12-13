@@ -817,6 +817,7 @@
         <button class="btn ghost" id="resultShareBtn">自選魚和魚缸分享</button>
         <button class="btn ghost" id="resultCloseBtn">先逛逛商店</button>
       </div>
+      <button class="btn ghost" id="resultHomeBtn">返回主介面</button>
     </div>
   </div>
 </div>
@@ -7529,6 +7530,9 @@ $("resultBack").hidden = true; switchView("album");
 });
 $("resultCloseBtn").addEventListener("click", function(){
 $("resultBack").hidden = true; switchView("shop");
+});
+$("resultHomeBtn").addEventListener("click", function(){
+$("resultBack").hidden = true; switchView("game");
 });
 
 /* ================= 主迴圈 ================= */
