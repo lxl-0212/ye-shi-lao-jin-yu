@@ -113,7 +113,7 @@
   .sound-btn[aria-pressed="false"]{ color:var(--muted); opacity:.72; }
   .sound-btn[aria-pressed="false"] b{ color:var(--muted); }
 
-  .tabs{ display:grid; grid-template-columns:repeat(5,1fr); gap:7px; margin-bottom:14px; }
+  .tabs{ display:grid; grid-template-columns:repeat(6,1fr); gap:6px; margin-bottom:14px; }
   .tabs button{
     border:1px solid var(--line); background:rgba(255,255,255,.06); color:var(--muted);
     border-radius:14px; padding:10px 2px; font-weight:900; font-size:15.5px; letter-spacing:.02em; white-space:nowrap;
@@ -566,7 +566,7 @@
   .pick-card canvas.fish-icon{ width:100%; height:64px; display:block; border-radius:10px;
     background:radial-gradient(120px 60px at 50% 40%, rgba(94,234,212,.28), rgba(14,124,134,.35)); }
   .pick-card .pname{ display:block; font-weight:900; font-size:15px; margin-top:7px; }
-  @media (max-width:480px){ .tabs button{ font-size:13.5px; padding:10px 0; } }
+  @media (max-width:480px){ .tabs{ gap:4px; } .tabs button{ font-size:12.5px; padding:10px 0; } }
   .pick-card .pmeta{ display:block; font-size:12.5px; color:var(--muted); margin-top:3px; line-height:1.55; }
   .pick-card .pmeta b{ color:var(--gold); }
   .pick-card .ptag{ display:inline-block; font-size:11.5px; font-weight:900; padding:2px 9px;
@@ -586,6 +586,77 @@
   .share-empty b{ color:var(--gold); }
   .share-quick{ display:flex; gap:8px; flex-wrap:wrap; }
 
+
+
+  /* 分數排行榜（前 50 名） */
+  .lb-modes{ display:flex; gap:8px; margin:2px 0 12px; }
+  .lb-modes button{
+    flex:1; border:1px solid var(--line); background:rgba(255,255,255,.06); color:var(--muted);
+    border-radius:999px; padding:11px 6px; font:inherit; font-weight:900; font-size:15px;
+  }
+  .lb-modes button[aria-pressed="true"]{
+    background:linear-gradient(180deg,#ffd166,var(--gold2)); color:#5b2c00; border-color:transparent;
+    box-shadow:0 6px 18px rgba(255,159,28,.35);
+  }
+  .lb-name-row{ display:flex; gap:9px; align-items:center; flex-wrap:wrap; margin-bottom:6px; }
+  .lb-name-row label{ font-weight:900; }
+  .lb-name-input{
+    flex:1; min-width:150px; border-radius:12px; border:1px solid var(--line);
+    background:rgba(0,0,0,.3); color:#efe9ff; padding:11px 13px; font:inherit; font-size:16px;
+  }
+  .lb-note{ color:var(--muted); font-size:12.5px; line-height:1.7; margin:0 0 12px; }
+  .lb-status{
+    background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line);
+    border-radius:var(--radius); padding:22px 16px; text-align:center; line-height:1.85; color:#e9e2ff;
+  }
+  .lb-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px; }
+  .lb-row{
+    display:flex; align-items:center; gap:11px; background:rgba(255,255,255,.06);
+    border:1px solid var(--line); border-radius:14px; padding:8px 13px;
+  }
+  .lb-row.top1{
+    border-color:rgba(255,201,60,.75);
+    background:linear-gradient(90deg,rgba(255,201,60,.22),rgba(255,89,100,.13));
+    padding-top:12px; padding-bottom:12px;
+  }
+  .lb-row.mine{ border-color:var(--gold); background:rgba(255,201,60,.15); }
+  .lb-rank{
+    flex:none; width:34px; height:34px; border-radius:50%; display:flex; align-items:center;
+    justify-content:center; font-family:"Baloo 2","Noto Sans TC",sans-serif; font-weight:800;
+    font-size:15px; background:rgba(255,255,255,.1); color:var(--muted);
+  }
+  .lb-row.top1 .lb-rank{ background:linear-gradient(180deg,#ffe29a,#ffc93c); color:#5b2c00; font-size:18px; width:40px; height:40px; }
+  .lb-row.top2 .lb-rank{ background:linear-gradient(180deg,#f4f6fc,#c3cbdf); color:#3a4066; font-size:17px; }
+  .lb-row.top3 .lb-rank{ background:linear-gradient(180deg,#f6c491,#e08b4e); color:#5b2c00; font-size:17px; }
+  .lb-who{ flex:1; min-width:0; display:flex; flex-direction:column; }
+  .lb-name{ font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .lb-you{
+    display:inline-block; vertical-align:2px; margin-left:7px; font-size:11px; font-weight:900;
+    background:var(--gold); color:#5b2c00; border-radius:999px; padding:1px 8px;
+  }
+  .lb-meta{ font-size:12px; color:var(--muted); }
+  .lb-score{
+    font-family:"Baloo 2","Noto Sans TC",sans-serif; font-size:21px; font-weight:800;
+    color:var(--gold); white-space:nowrap; font-variant-numeric:tabular-nums;
+  }
+  .lb-row.top1 .lb-score{ font-size:26px; }
+  .lb-score small{ font-size:12px; color:var(--muted); font-family:"Noto Sans TC",sans-serif; font-weight:700; }
+  .lb-mine-line{ text-align:center; color:var(--muted); font-size:13.5px; line-height:1.85; margin:14px 0 4px; }
+  .lb-mine-line b{ color:var(--gold); }
+  .lb-refresh-row{ display:flex; justify-content:center; margin-top:10px; }
+  .lb-submit{
+    background:linear-gradient(120deg, rgba(255,201,60,.18), rgba(255,89,100,.13));
+    border:1px solid rgba(255,201,60,.55); border-radius:14px; padding:12px 13px; margin-bottom:12px;
+  }
+  .lb-submit .t{ font-weight:900; margin-bottom:9px; }
+  .lb-submit .row{ display:flex; gap:8px; }
+  .lb-submit input{
+    flex:1; min-width:0; border-radius:12px; border:1px solid var(--line);
+    background:rgba(0,0,0,.3); color:#efe9ff; padding:11px 13px; font:inherit; font-size:16px;
+  }
+  .lb-submit .st{ font-size:13px; color:#8be9e2; line-height:1.65; }
+  .lb-submit .st:not(:empty){ margin-top:8px; }
+  .lb-submit .view-btn{ margin-top:9px; width:100%; }
 
   /* 魚缸自由裝潢＋神秘寶箱 */
   .chest-card{ display:flex; gap:16px; align-items:center; flex-wrap:wrap;
@@ -705,6 +776,7 @@
     <button role="tab" id="tab-shop" aria-selected="false" data-view="shop">商店</button>
     <button role="tab" id="tab-decor" aria-selected="false" data-view="decor">裝潢寶箱</button>
     <button role="tab" id="tab-share" aria-selected="false" data-view="share">分享魚缸</button>
+    <button role="tab" id="tab-rank" aria-selected="false" data-view="rank">排行榜</button>
   </nav>
 
   <!-- ===== GAME ===== -->
@@ -757,6 +829,7 @@
             <li><b>魚網</b>是商店買的一次性道具（和可重複用的紙網不同），按魚池上方的「使用魚網」按鈕就能<b>抓起整個魚池的魚</b>，用完就沒了，留給夢幻、詩意、傳說魚出現時。</li>
             <li><b>魚飼料</b>也是商店的一次性道具（1150 金幣），按魚池上方的「撒魚飼料」撒下去，<b>立刻吸引 3 隻魚游進來</b>，接下來 <b>20 秒內新游進來的魚，稀有魚出現機率大增</b>（越稀有加成越多，傳說魚機率約變 3.5 倍）——撒完趕快撈，池裡的舊魚不會變，補進來的才是重點！生效中再撒一把可以延長。</li>
             <li>撈到的魚進圖鑑、賺金幣；<b>重複的魚可以賣掉</b>，換更耐用的紙網、魚網、魚飼料和漂亮魚缸。</li>
+            <li><b>分數排行榜</b>：限時狂熱和經典模式各有一張<b>前 50 名</b>榜。撈完一局在結算畫面輸入暱稱就能上傳本局分數，到<b>「排行榜」</b>分頁看自己排第幾名，自己的名次會標「你」。</li>
             <li>不用等玩完一局：隨時到<b>「分享魚缸」</b>分頁，選自己喜歡的魚和魚缸，複製文案或下載圖片分享到脆。</li>
             <li><b>魚缸自由裝潢</b>：到「裝潢寶箱」開<b>神秘寶箱</b>（第一次免費，之後越開越貴：550、750、1000、1250、1500，再之後每次漲 300），隨機解鎖 40 種裝飾——水草、石頭、貝殼、燈籠、燈光、氣泡六類，每類選 1 種自由搭配，圖鑑魚缸、結算和分享圖都會換上你的風格。圖鑑裡還會記下每種魚的<b>首次捕獲日期</b>。</li>
           </ol>
@@ -914,6 +987,30 @@
     </div>
   </section>
 
+
+  <!-- ===== LEADERBOARD ===== -->
+  <section id="view-rank" hidden>
+    <div class="section-head">
+      <h2>分數排行榜</h2>
+      <p>兩個模式各取前 50 名。撈完一局，在結算畫面輸入暱稱就能上傳分數。</p>
+    </div>
+    <div class="lb-modes" role="group" aria-label="選擇排行榜模式">
+      <button id="lbModeTimed" aria-pressed="true">限時狂熱榜</button>
+      <button id="lbModeClassic" aria-pressed="false">經典模式榜</button>
+    </div>
+    <div class="lb-name-row">
+      <label for="lbName">我的暱稱</label>
+      <input class="lb-name-input" id="lbName" maxlength="12" placeholder="輸入暱稱（最多 12 個字）" autocomplete="off" />
+    </div>
+    <p class="lb-note">暱稱會公開顯示在排行榜上，結算上傳分數時也會自動帶入。</p>
+    <div class="lb-status" id="lbStatus">排行榜載入中…</div>
+    <ol class="lb-list" id="lbList"></ol>
+    <p class="lb-mine-line" id="lbMine"></p>
+    <div class="lb-refresh-row">
+      <button class="btn ghost small" id="lbRefreshBtn">重新整理排行榜</button>
+    </div>
+  </section>
+
   <p class="foot">一般 → 少見 → 稀有 → 美食 → 甜夢 → 夢幻 → 詩意 → 傳說，再加上 5 種特殊彩蛋，集滿 68 種就是夜市傳說攤主！再開神秘寶箱集滿 40 種魚缸裝飾，打造只屬於你的魚缸。</p>
 </div>
 
@@ -933,6 +1030,15 @@
     </div>
     <p class="rarest" id="resRarest"></p>
     <p class="newfish" id="resNew" hidden></p>
+    <div class="lb-submit" id="resLbBox" hidden>
+      <div class="t" id="resLbTitle">本局分數，上排行榜</div>
+      <div class="row">
+        <input id="resLbName" maxlength="12" placeholder="輸入暱稱（最多 12 個字）" autocomplete="off" aria-label="排行榜暱稱" />
+        <button class="btn" id="resLbBtn">上傳分數</button>
+      </div>
+      <div class="st" id="resLbStatus" aria-live="polite"></div>
+      <button class="btn teal view-btn" id="resLbViewBtn" hidden>查看排行榜</button>
+    </div>
     <textarea class="share-box" id="shareText" rows="4" readonly aria-label="分享文案"></textarea>
     <div class="btn-col">
       <button class="btn big" id="copyShareBtn" style="font-size:18px;padding:13px 30px">複製分享文案，貼到脆</button>
@@ -1285,6 +1391,7 @@ function defaultState(){
            ownedTanks:["tank0"], equippedTank:"tank0", bestScore:0, bestClassic:0, games:0, totalCaught:0,
            achievements:{}, mode:"timed", shareFish:null, shareTank:null,
            firstCaught:{}, decorsOwned:[], chestsOpened:0, resetAt:0, savedAt:0,
+           playerName:"", pendingScores:[], myRankKeys:[],
            decorEquipped:{ plant:null, stone:null, shell:null, lantern:null, light:null, bubble:null } };
 }
 function normalizeState(s){
@@ -1322,6 +1429,15 @@ function normalizeState(s){
     var dd = decorById(s.decorEquipped[c.id]);
     if (!dd || dd.cat !== c.id || s.decorsOwned.indexOf(dd.id) < 0) s.decorEquipped[c.id] = null;
   });
+  /* 排行榜：暱稱、待補上傳分數、自己上傳過的成績編號（標示「你」用） */
+  if (typeof s.playerName !== "string") s.playerName = "";
+  s.playerName = s.playerName.slice(0, 12);
+  if (!Array.isArray(s.pendingScores)) s.pendingScores = [];
+  s.pendingScores = s.pendingScores.filter(function(p){
+    return p && (p.mode === "timed" || p.mode === "classic") && Number(p.score) > 0;
+  }).slice(-20);
+  if (!Array.isArray(s.myRankKeys)) s.myRankKeys = [];
+  s.myRankKeys = s.myRankKeys.filter(function(k){ return typeof k === "string"; }).slice(-100);
   if (typeof s.soundMusic !== "boolean") s.soundMusic = true;
   if (typeof s.soundSfx !== "boolean") s.soundSfx = true;
   return s;
@@ -1374,6 +1490,13 @@ function mergeSaveInto(t, s){
   if (t.ownedTanks.indexOf(t.equippedTank) < 0) t.equippedTank = s.equippedTank;
   if (!t.shareFish && s.shareFish) t.shareFish = s.shareFish;
   if (!t.shareTank && s.shareTank) t.shareTank = s.shareTank;
+  if (!t.playerName && s.playerName) t.playerName = s.playerName;
+  if (!Array.isArray(t.pendingScores)) t.pendingScores = [];
+  (s.pendingScores || []).forEach(function(p){
+    if (!t.pendingScores.some(function(q){ return q.id === p.id; })) t.pendingScores.push(p);
+  });
+  if (!Array.isArray(t.myRankKeys)) t.myRankKeys = [];
+  (s.myRankKeys || []).forEach(function(k){ if (t.myRankKeys.indexOf(k) < 0) t.myRankKeys.push(k); });
   return normalizeState(t);
 }
 function loadState(){
@@ -5191,7 +5314,7 @@ var currentView = "game";
 function switchView(view){
 if (game.playing && view!== "game"){ sfx("error"); toast("這一局還沒結束，先撈完再逛！"); return;}
 currentView = view;
-["game","album","shop","decor","share"].forEach(function(v){
+["game","album","shop","decor","share","rank"].forEach(function(v){
 $("view-"+v).hidden = v!== view;
 $("tab-"+v).setAttribute("aria-selected", v === view? "true": "false");
 });
@@ -5199,11 +5322,12 @@ if (view === "album") renderAlbum();
 if (view === "shop") renderShop();
 if (view === "decor") renderDecor();
 if (view === "share") renderShare();
+if (view === "rank") renderRank();
 musicMode(game.playing ? "game" : "calm");
 window.scrollTo({ top:0, behavior:"smooth"});
 }
 function setTabsEnabled(on){
-["album","shop","decor","share"].forEach(function(v){ $("tab-"+v).disabled =!on;});
+["album","shop","decor","share","rank"].forEach(function(v){ $("tab-"+v).disabled =!on;});
 }
 document.querySelectorAll(".tabs button").forEach(function(btn){
 btn.addEventListener("click", function(){ switchView(btn.getAttribute("data-view"));});
@@ -5533,6 +5657,7 @@ if (currentView === "album") renderAlbum();
 if (currentView === "shop") renderShop();
 if (currentView === "decor") renderDecor();
 if (currentView === "share") renderShare();
+if (currentView === "rank") renderRank();
 sfx("ding");
 toast("進度還原完成！金幣 " + state.coins + "、圖鑑 " + albumCount() + " 種");
 });
@@ -9721,6 +9846,7 @@ $("shareText").value =
 (rare? "，最稀有的是" + rare.name + "！": "！") + "\n" +
 (haul? "我的魚缸（" + tank.name + "）：" + haul + "\n": "") +
 "圖鑑收集 " + albumCount() + "/" + SPECIES.length + "。你能撈到幾隻？來挑戰看看！\n#夜市撈金魚 #脆上小遊戲";
+prepareLbSubmit();
 $("resultBack").hidden = false;
 }
 $("copyShareBtn").addEventListener("click", function(){
@@ -9741,6 +9867,226 @@ $("resultBack").hidden = true; switchView("shop");
 $("resultHomeBtn").addEventListener("click", function(){
 $("resultBack").hidden = true; switchView("game");
 });
+
+
+/* ================= 分數排行榜（前 50 名） =================
+   成績放在 Firebase Realtime Database（專案 ye-shi-lao-jin-yu）的
+   leaderboard/timed 與 leaderboard/classic，兩個模式各一張前 50 名榜，
+   所有玩家看的是同一張榜。結算時玩家輸入暱稱上傳本局分數；
+   連不上（離線或資料庫權限未開）時分數先存在存檔 pendingScores，
+   之後開遊戲／開排行榜會自動補上傳，不會遺失。
+   資料庫規則只允許新增格式合法的成績，不能修改或刪除別人的。 */
+var LB_BASE = "https://ye-shi-lao-jin-yu-default-rtdb.asia-southeast1.firebasedatabase.app/leaderboard";
+var lbMode = state.mode === "classic" ? "classic" : "timed";
+var lbRound = null;       /* 結算畫面待上傳的本局成績 */
+var lbRoundDone = false;  /* 本局已上傳／已排隊，避免重複送出 */
+var lbLoading = false;
+var lbFlushing = false;
+
+function lbCleanName(v){
+  return String(v || "").replace(/\s+/g, " ").trim().slice(0, 12);
+}
+function lbModeLabel(mode){ return mode === "classic" ? "經典模式" : "限時狂熱"; }
+function lbPost(entry){
+  return fetch(LB_BASE + "/" + entry.mode + ".json", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: entry.name, score: entry.score, caught: entry.caught, ts: entry.ts })
+  }).then(function(res){
+    if (!res.ok) throw new Error("lb " + res.status);
+    return res.json();
+  }).then(function(data){ return data && data.name; });
+}
+function lbRememberKey(key){
+  if (!key) return;
+  if (state.myRankKeys.indexOf(key) < 0) state.myRankKeys.push(key);
+  state.myRankKeys = state.myRankKeys.slice(-100);
+}
+function lbQueue(entry){
+  entry.id = entry.ts + "-" + Math.random().toString(36).slice(2, 8);
+  state.pendingScores.push(entry);
+  state.pendingScores = state.pendingScores.slice(-20);
+  save();
+}
+/* 補上傳之前沒送成功的分數；全部試完後呼叫 done(成功筆數) */
+function lbFlushPending(done){
+  if (lbFlushing || !state.pendingScores.length){ if (done) done(0); return; }
+  lbFlushing = true;
+  var queue = state.pendingScores.slice();
+  var sent = 0;
+  function next(i){
+    if (i >= queue.length){
+      lbFlushing = false;
+      if (sent) save();
+      if (done) done(sent);
+      return;
+    }
+    lbPost(queue[i]).then(function(key){
+      lbRememberKey(key);
+      state.pendingScores = state.pendingScores.filter(function(p){ return p.id !== queue[i].id; });
+      sent++;
+      next(i + 1);
+    }).catch(function(){ next(i + 1); });
+  }
+  next(0);
+}
+function lbFetchBoard(mode){
+  return fetch(LB_BASE + "/" + mode + ".json?orderBy=%22score%22&limitToLast=50")
+    .then(function(res){
+      if (!res.ok) throw new Error("lb " + res.status);
+      return res.json();
+    })
+    .then(function(data){
+      var rows = [];
+      if (data) Object.keys(data).forEach(function(key){
+        var r = data[key] || {};
+        var score = Math.floor(Number(r.score) || 0);
+        if (score <= 0) return;
+        rows.push({ key: key, name: lbCleanName(r.name) || "匿名攤主", score: score,
+                    caught: Math.max(0, Math.floor(Number(r.caught) || 0)),
+                    ts: Number(r.ts) || 0 });
+      });
+      /* 分數高到低；同分先上傳的排前面 */
+      rows.sort(function(a, b){ return b.score - a.score || a.ts - b.ts; });
+      return rows.slice(0, 50);
+    });
+}
+function lbRenderRows(rows){
+  var list = $("lbList");
+  list.innerHTML = "";
+  rows.forEach(function(r, i){
+    var mine = state.myRankKeys.indexOf(r.key) >= 0;
+    var li = document.createElement("li");
+    li.className = "lb-row" + (i < 3 ? " top" + (i + 1) : "") + (mine ? " mine" : "");
+    var rank = document.createElement("span");
+    rank.className = "lb-rank"; rank.textContent = i + 1;
+    var who = document.createElement("span");
+    who.className = "lb-who";
+    var nm = document.createElement("span");
+    nm.className = "lb-name"; nm.textContent = r.name;
+    if (mine){
+      var you = document.createElement("span");
+      you.className = "lb-you"; you.textContent = "你";
+      nm.appendChild(you);
+    }
+    var meta = document.createElement("span");
+    meta.className = "lb-meta";
+    var d = r.ts ? new Date(r.ts) : null;
+    meta.textContent = "撈到 " + r.caught + " 隻" +
+      (d && !isNaN(d.getTime()) ? "・" + (d.getMonth() + 1) + "/" + d.getDate() : "");
+    who.appendChild(nm); who.appendChild(meta);
+    var sc = document.createElement("span");
+    sc.className = "lb-score"; sc.textContent = r.score.toLocaleString();
+    var unit = document.createElement("small"); unit.textContent = " 分";
+    sc.appendChild(unit);
+    li.appendChild(rank); li.appendChild(who); li.appendChild(sc);
+    list.appendChild(li);
+  });
+}
+function lbSyncNameInputs(){
+  $("lbName").value = state.playerName || "";
+  $("resLbName").value = state.playerName || "";
+}
+function lbSaveName(v){
+  var name = lbCleanName(v);
+  if (name !== state.playerName){ state.playerName = name; save(); }
+  lbSyncNameInputs();
+  return name;
+}
+function lbRenderMine(){
+  $("lbMine").innerHTML =
+    "我的最佳：限時狂熱 <b>" + state.bestScore.toLocaleString() + " 分</b>・經典模式 <b>" +
+    state.bestClassic.toLocaleString() + " 分</b>" +
+    (state.pendingScores.length
+      ? "<br>有 " + state.pendingScores.length + " 筆分數還沒上傳成功，連上排行榜後會自動補上傳。"
+      : "");
+}
+function renderRank(){
+  $("lbModeTimed").setAttribute("aria-pressed", lbMode === "timed" ? "true" : "false");
+  $("lbModeClassic").setAttribute("aria-pressed", lbMode === "classic" ? "true" : "false");
+  lbSyncNameInputs();
+  lbRenderMine();
+  lbLoadBoard();
+}
+function lbLoadBoard(){
+  if (lbLoading) return;
+  lbLoading = true;
+  var mode = lbMode;
+  $("lbStatus").hidden = false;
+  $("lbStatus").textContent = "排行榜載入中…";
+  lbFlushPending(function(){
+    lbRenderMine();
+    lbFetchBoard(mode).then(function(rows){
+      lbLoading = false;
+      if (mode !== lbMode || currentView !== "rank") return;
+      if (!rows.length){
+        $("lbList").innerHTML = "";
+        $("lbStatus").hidden = false;
+        $("lbStatus").textContent = "還沒有人上榜——" + lbModeLabel(mode) +
+          "第一名等你來拿！撈完一局，在結算畫面輸入暱稱就能上傳分數。";
+      } else {
+        $("lbStatus").hidden = true;
+        lbRenderRows(rows);
+      }
+    }).catch(function(){
+      lbLoading = false;
+      if (mode !== lbMode || currentView !== "rank") return;
+      $("lbList").innerHTML = "";
+      $("lbStatus").hidden = false;
+      $("lbStatus").textContent = "目前連不上排行榜伺服器，請確認網路後按「重新整理排行榜」。" +
+        "你的分數不會不見：上傳失敗的分數會先存在這台裝置，連上後自動補上傳。";
+    });
+  });
+}
+$("lbModeTimed").addEventListener("click", function(){ lbMode = "timed"; sfx("pop"); renderRank(); });
+$("lbModeClassic").addEventListener("click", function(){ lbMode = "classic"; sfx("pop"); renderRank(); });
+$("lbRefreshBtn").addEventListener("click", function(){ sfx("pop"); lbLoadBoard(); });
+$("lbName").addEventListener("change", function(){
+  var name = lbSaveName(this.value);
+  if (name) toast("暱稱已存好：" + name);
+});
+
+/* 結算畫面的上傳區：每局重置，分數大於 0 才出現 */
+function prepareLbSubmit(){
+  lbRound = { mode: game.mode, score: game.score, caught: game.caught.length };
+  lbRoundDone = false;
+  $("resLbBox").hidden = game.score <= 0;
+  $("resLbTitle").textContent = "本局 " + game.score.toLocaleString() + " 分，上" + lbModeLabel(game.mode) + "排行榜";
+  lbSyncNameInputs();
+  var btn = $("resLbBtn");
+  btn.disabled = false; btn.textContent = "上傳分數";
+  $("resLbStatus").textContent = "";
+  $("resLbViewBtn").hidden = true;
+}
+$("resLbBtn").addEventListener("click", function(){
+  if (!lbRound || lbRoundDone) return;
+  var name = lbSaveName($("resLbName").value);
+  if (!name){ toast("先輸入暱稱，才能上排行榜喔"); $("resLbName").focus(); return; }
+  lbRoundDone = true;
+  var entry = { mode: lbRound.mode, name: name, score: lbRound.score,
+                caught: lbRound.caught, ts: Date.now() };
+  var btn = $("resLbBtn");
+  btn.disabled = true; btn.textContent = "上傳中…";
+  lbPost(entry).then(function(key){
+    lbRememberKey(key); save();
+    btn.textContent = "已上傳 ✓";
+    $("resLbStatus").textContent = "上傳成功！去排行榜看看你排第幾名。";
+    $("resLbViewBtn").hidden = false;
+    sfx("pop");
+  }).catch(function(){
+    lbQueue(entry);
+    btn.textContent = "已保存，待上傳";
+    $("resLbStatus").textContent = "目前連不上排行榜伺服器，分數已先存在這台裝置，之後連上會自動補上傳，不會不見。";
+    $("resLbViewBtn").hidden = false;
+  });
+});
+$("resLbViewBtn").addEventListener("click", function(){
+  if (lbRound) lbMode = lbRound.mode;
+  $("resultBack").hidden = true;
+  switchView("rank");
+});
+/* 開遊戲時默默補上傳之前沒送成功的分數 */
+setTimeout(function(){ lbFlushPending(); }, 1500);
 
 /* ================= 主迴圈 ================= */
 var lastTs = null;
