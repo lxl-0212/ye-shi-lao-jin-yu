@@ -687,6 +687,12 @@
   .name-form input::placeholder{ color:var(--muted); font-weight:500; font-size:16px; }
   .name-err{ margin:0; min-height:1.4em; text-align:center; color:#ffb3ba;
     font-size:13.5px; font-weight:800; }
+  /* 暱稱已經有人用過的提醒 */
+  .name-warn{ margin:0; text-align:left; color:#ffe1a8;
+    background:rgba(255,170,0,.14); border:1px solid rgba(255,201,60,.6);
+    border-radius:12px; padding:10px 12px; font-size:13.5px; font-weight:700; line-height:1.65;
+    white-space:pre-line; }
+  .name-warn[hidden]{ display:none; }
 
   /* 魚缸自由裝潢＋神秘寶箱 */
   .chest-card{ display:flex; gap:16px; align-items:center; flex-wrap:wrap;
@@ -859,7 +865,7 @@
             <li><b>魚網</b>是商店買的一次性道具（和可重複用的紙網不同），按魚池上方的「使用魚網」按鈕就能<b>抓起整個魚池的魚</b>，用完就沒了，留給夢幻、詩意、傳說魚出現時。</li>
             <li><b>魚飼料</b>也是商店的一次性道具（1150 金幣），按魚池上方的「撒魚飼料」撒下去，<b>立刻吸引 3 隻魚游進來</b>，接下來 <b>20 秒內新游進來的魚，稀有魚出現機率大增</b>（越稀有加成越多，傳說魚機率約變 3.5 倍）——撒完趕快撈，池裡的舊魚不會變，補進來的才是重點！生效中再撒一把可以延長。</li>
             <li>撈到的魚進圖鑑、賺金幣；<b>重複的魚可以賣掉</b>，換更耐用的紙網、魚網、魚飼料和漂亮魚缸。</li>
-            <li><b>分數排行榜</b>：限時狂熱和經典模式各有一張<b>前 50 名</b>榜。第一次進入遊戲先取暱稱，之後撈完一局分數會<b>自動更新</b>排行榜，不用再按上傳；每人每張榜只占一名、保留最佳成績，前 50 名都是不同人。到<b>「排行榜」</b>分頁看自己排第幾名，自己的名次會標「你」。</li>
+            <li><b>分數排行榜</b>：限時狂熱和經典模式各有一張<b>前 50 名</b>榜。第一次進入遊戲先取暱稱（如果已經有人用過同一個暱稱，遊戲會先提醒你），之後撈完一局分數會<b>自動更新</b>排行榜，不用再按上傳；每人每張榜只占一名、保留最佳成績，前 50 名都是不同人。之後改暱稱，排行榜上原本的名字也會一起改成新的。到<b>「排行榜」</b>分頁看自己排第幾名，自己的名次會標「你」。</li>
             <li>不用等玩完一局：隨時到<b>「分享魚缸」</b>分頁，選自己喜歡的魚和魚缸，複製文案或下載圖片分享到脆。</li>
             <li><b>魚缸自由裝潢</b>：到「裝潢寶箱」開<b>神秘寶箱</b>（第一次免費，之後越開越貴：550、750、1000、1250、1500，再之後每次漲 300），隨機解鎖 40 種裝飾——水草、石頭、貝殼、燈籠、燈光、氣泡六類，每類選 1 種自由搭配，圖鑑魚缸、結算和分享圖都會換上你的風格。圖鑑裡還會記下每種魚的<b>首次捕獲日期</b>。</li>
           </ol>
@@ -1032,7 +1038,8 @@
       <label for="lbName">我的暱稱</label>
       <input class="lb-name-input" id="lbName" maxlength="12" placeholder="輸入暱稱（最多 12 個字）" autocomplete="off" />
     </div>
-    <p class="lb-note">暱稱會公開顯示在排行榜上，也是你在榜上的身分：同一個暱稱只會占一名。想改名在這裡改就可以，之後撈完一局會用新名字自動更新（舊名字的最佳成績仍會留在榜上）。</p>
+    <p class="name-warn" id="lbNameWarn" aria-live="polite" style="margin:6px 0 10px" hidden></p>
+    <p class="lb-note">暱稱會公開顯示在排行榜上，也是你在榜上的身分：同一個暱稱只會占一名。想改名在這裡改就可以，排行榜上你原本的成績也會一起改成新名字，之後撈完一局會用新名字自動更新。如果新名字已經有人用過，遊戲會先提醒你。</p>
     <div class="lb-status" id="lbStatus">排行榜載入中…</div>
     <!-- 排行榜欄位標題：名次、暱稱、分數 -->
     <div class="lb-head" id="lbHead" aria-hidden="true" hidden>
@@ -1134,6 +1141,7 @@
       之後撈完一局，分數會自動用這個名字更新<br>排行榜（前 50 名），也能在排行榜分頁改名。</p>
     <div class="name-form">
       <input id="firstName" maxlength="12" placeholder="輸入暱稱（最多 12 個字）" autocomplete="off" aria-label="你的暱稱" />
+      <p class="name-warn" id="firstNameWarn" aria-live="polite" hidden></p>
       <button class="btn big" id="firstNameBtn" style="font-size:18px;padding:13px 30px">就用這個名字，開始玩！</button>
       <p class="name-err" id="firstNameErr" aria-live="polite"></p>
       <button class="reset-link" id="firstNameSkip">先跳過，之後再取</button>
@@ -1442,7 +1450,7 @@ function defaultState(){
            ownedTanks:["tank0"], equippedTank:"tank0", bestScore:0, bestClassic:0, games:0, totalCaught:0,
            achievements:{}, mode:"timed", shareFish:null, shareTank:null,
            firstCaught:{}, decorsOwned:[], chestsOpened:0, resetAt:0, savedAt:0,
-           playerName:"", nameSkipped:false, pendingScores:[], myRankKeys:[],
+           playerName:"", nameSkipped:false, pendingScores:[], myRankKeys:[], lbRenamePending:false,
            lbSubmitted:{ timed:{ name:"", score:0 }, classic:{ name:"", score:0 } },
            decorEquipped:{ plant:null, stone:null, shell:null, lantern:null, light:null, bubble:null } };
 }
@@ -1485,6 +1493,7 @@ function normalizeState(s){
   if (typeof s.playerName !== "string") s.playerName = "";
   s.playerName = s.playerName.slice(0, 12);
   if (typeof s.nameSkipped !== "boolean") s.nameSkipped = false;
+  if (typeof s.lbRenamePending !== "boolean") s.lbRenamePending = false;
   if (!Array.isArray(s.pendingScores)) s.pendingScores = [];
   s.pendingScores = s.pendingScores.filter(function(p){
     return p && (p.mode === "timed" || p.mode === "classic") && Number(p.score) > 0;
@@ -1555,6 +1564,7 @@ function mergeSaveInto(t, s){
   if (!t.shareTank && s.shareTank) t.shareTank = s.shareTank;
   if (!t.playerName && s.playerName) t.playerName = s.playerName;
   t.nameSkipped = !!(t.nameSkipped || s.nameSkipped);
+  t.lbRenamePending = !!(t.lbRenamePending || s.lbRenamePending);
   if (!Array.isArray(t.pendingScores)) t.pendingScores = [];
   (s.pendingScores || []).forEach(function(p){
     if (!t.pendingScores.some(function(q){ return q.id === p.id; })) t.pendingScores.push(p);
@@ -9950,7 +9960,14 @@ $("resultBack").hidden = true; switchView("game");
    為了湊滿 50 個不同人，抓榜時多抓原始成績再去重。
    連不上（離線或資料庫權限未開）時分數先存在存檔 pendingScores，
    之後開遊戲／開排行榜會自動補上傳，不會遺失。
-   資料庫規則只允許新增格式合法的成績，不能修改或刪除別人的。
+   取暱稱時先查兩張榜：已經有人用過同一個暱稱就先提醒玩家
+   （同名只占一名，撞名會跟對方算同一人），玩家堅持要用也可以。
+   改暱稱時，自己已上傳的成績（myRankKeys 記的那些）會一起改成新名字，
+   榜上不會再留舊名字；別人的成績（包括同名的）不會被動到。
+   資料庫規則只允許新增格式合法的成績；已上傳的成績只能改暱稱，
+   分數／隻數／時間不能改、也不能刪除。改名更新沒有身分驗證，
+   知道成績編號的人技術上能改別人的暱稱，但改不了分數、刪不掉成績，
+   這是無帳號系統下讓改名能同步到榜上的取捨。
    注意：$other 的 .validate:false 只排除「有明確列出」的欄位以外的欄位，
    所以 name／score／caught／ts 必須各自列一條 .validate；
    若只寫 $other 而沒列欄位，四個欄位全會被當成其他欄位拒絕（上傳一律 401）。
@@ -9958,7 +9975,7 @@ $("resultBack").hidden = true; switchView("game");
    { "rules": { "leaderboard": { "$mode": {
        ".read": true, ".indexOn": ["score"],
        "$entry": {
-         ".write": "newData.exists() && !data.exists()",
+         ".write": "newData.exists() && (!data.exists() || (newData.child('score').val() === data.child('score').val() && newData.child('caught').val() === data.child('caught').val() && newData.child('ts').val() === data.child('ts').val()))",
          ".validate": "newData.hasChildren(['name','score','caught','ts'])",
          "name":   { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 12" },
          "score":  { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 100000" },
@@ -10001,6 +10018,146 @@ function lbRecordSubmitted(entry){
   var score = Math.floor(Number(entry.score) || 0);
   if (!r || lbNameKey(r.name) !== lbNameKey(entry.name) || score > (r.score || 0))
     state.lbSubmitted[entry.mode] = { name: lbCleanName(entry.name), score: score };
+}
+/* 暱稱有沒有人用過：查兩張榜上已上傳的成績（同名只占一名，
+   撞名會跟對方算同一人），自己這台裝置上傳過的成績不算別人用過。
+   結果先快取起來，第一次取暱稱的視窗一打開就預先查好，
+   打字時能即時提醒；真正送出時再查一次最新狀態。
+   查不到（離線／逾時）回傳 null，不擋玩家開始玩。 */
+var lbTakenNames = null;    /* 正規化暱稱 -> 該暱稱在榜上的成績編號陣列 */
+var lbTakenPromise = null;
+function lbFetchTakenNames(force){
+  if (!force && lbTakenNames) return Promise.resolve(lbTakenNames);
+  if (lbTakenPromise) return lbTakenPromise;
+  function fetchMode(mode){
+    var opts = {}, timer = null;
+    if (window.AbortController){
+      var ctl = new AbortController();
+      opts.signal = ctl.signal;
+      timer = setTimeout(function(){ ctl.abort(); }, 6000); /* 查太久就先放行，不要卡住取暱稱 */
+    }
+    return fetch(LB_BASE + "/" + mode + ".json?orderBy=%22score%22&limitToLast=1000", opts)
+      .then(function(res){
+        if (timer) clearTimeout(timer);
+        if (!res.ok) throw new Error("lb " + res.status);
+        return res.json();
+      })
+      .catch(function(err){ if (timer) clearTimeout(timer); throw err; });
+  }
+  lbTakenPromise = Promise.all([fetchMode("timed"), fetchMode("classic")])
+    .then(function(results){
+      var taken = {};
+      results.forEach(function(data){
+        if (!data) return;
+        Object.keys(data).forEach(function(key){
+          var r = data[key] || {};
+          if (Math.floor(Number(r.score) || 0) <= 0) return;
+          var k = lbNameKey(r.name);
+          if (!k) return;
+          if (!taken[k]) taken[k] = [];
+          taken[k].push(key);
+        });
+      });
+      lbTakenNames = taken;
+      lbTakenPromise = null;
+      return taken;
+    })
+    .catch(function(err){ lbTakenPromise = null; throw err; });
+  return lbTakenPromise;
+}
+/* 回傳 Promise：true=已經有人用過、false=沒人用過、null=查不到（離線等） */
+function lbNameTaken(name, force){
+  var key = lbNameKey(name);
+  if (!key) return Promise.resolve(false);
+  return lbFetchTakenNames(force).then(function(taken){
+    var keys = taken[key];
+    if (!keys) return false;
+    /* 榜上這個名字的成績全是自己上傳的，就不算撞到別人 */
+    return keys.some(function(k){ return state.myRankKeys.indexOf(k) < 0; });
+  }).catch(function(){ return null; });
+}
+function lbTakenWarnText(name){
+  return "提醒：「" + name + "」這個暱稱已經有人用過了！排行榜上同一個暱稱只會占一名，" +
+    "你的分數會和對方算在一起、只留最高分。建議換一個名字，或加個數字區分；" +
+    "如果這就是你之前的暱稱，可以繼續用。";
+}
+/* 改暱稱時，把自己已上傳到排行榜的成績一起改成新名字：
+   只改這台裝置上傳過的成績（myRankKeys），不會動到別人同名的成績。
+   需要資料庫規則允許「只改 name、分數不變」的更新（見上方規則）；
+   改失敗（離線，或規則還沒更新）先記 lbRenamePending，
+   之後開遊戲／開排行榜會自動再試，直到榜上舊名字都改掉。 */
+var lbRenamePromise = null;
+function lbRenameOwnEntries(newName){
+  var name = lbCleanName(newName);
+  if (!name || !state.myRankKeys.length)
+    return Promise.resolve({ renamed:0, failed:0, found:0 });
+  if (lbRenamePromise) return lbRenamePromise;
+  var key = lbNameKey(name);
+  function fetchJson(url, opts){
+    opts = opts || {};
+    var timer = null;
+    if (window.AbortController){
+      var ctl = new AbortController();
+      opts.signal = ctl.signal;
+      timer = setTimeout(function(){ ctl.abort(); }, 8000);
+    }
+    return fetch(url, opts).then(function(res){
+      if (timer) clearTimeout(timer);
+      if (!res.ok){ var err = new Error("lb " + res.status); err.status = res.status; throw err; }
+      return res.json();
+    }).catch(function(err){ if (timer) clearTimeout(timer); throw err; });
+  }
+  function fetchMode(mode){
+    return fetchJson(LB_BASE + "/" + mode + ".json?orderBy=%22score%22&limitToLast=1000");
+  }
+  lbRenamePromise = Promise.all([fetchMode("timed"), fetchMode("classic")])
+    .then(function(results){
+      var jobs = [];
+      ["timed", "classic"].forEach(function(mode, i){
+        var data = results[i];
+        if (!data) return;
+        Object.keys(data).forEach(function(k){
+          if (state.myRankKeys.indexOf(k) < 0) return; /* 不是自己上傳的，不動 */
+          if (lbNameKey((data[k] || {}).name) === key) return; /* 已經是新名字 */
+          jobs.push({ mode: mode, key: k });
+        });
+      });
+      var renamed = 0, failed = 0;
+      return Promise.all(jobs.map(function(job){
+        return fetchJson(LB_BASE + "/" + job.mode + "/" + encodeURIComponent(job.key) + ".json", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: name })
+        }).then(function(){ renamed++; })
+          .catch(function(){ failed++; });
+      })).then(function(){ return { renamed: renamed, failed: failed, found: jobs.length }; });
+    })
+    .catch(function(){ return { renamed:0, failed:1, found:0 }; })
+    .then(function(result){
+      lbRenamePromise = null;
+      lbTakenNames = null; /* 榜上名字變了，撞名快取要重查 */
+      var pending = result.failed > 0;
+      if (state.lbRenamePending !== pending){ state.lbRenamePending = pending; save(); }
+      return result;
+    });
+  return lbRenamePromise;
+}
+/* 暱稱從 oldName 改成 newName 後的善後：個人最佳紀錄與待補傳分數
+   跟著改用新名字（不會重複送同一筆最佳、讓榜上出現兩個自己），
+   榜上自己舊名字的成績也一起改成新名字。回傳改名結果 Promise。 */
+function lbHandleRename(oldName, newName){
+  var oldKey = lbNameKey(oldName);
+  if (oldKey){
+    if (state.lbSubmitted) ["timed", "classic"].forEach(function(m){
+      var r = state.lbSubmitted[m];
+      if (r && lbNameKey(r.name) === oldKey) r.name = newName;
+    });
+    state.pendingScores.forEach(function(p){
+      if (lbNameKey(p.name) === oldKey) p.name = newName;
+    });
+    save();
+  }
+  return lbRenameOwnEntries(newName);
 }
 function lbPost(entry){
   /* 送出前先夾進資料庫規則允許的範圍（分數 1~100000、隻數 0~500、暱稱 1~12 字），
@@ -10178,6 +10335,12 @@ function lbLoadBoard(){
   $("lbStatus").textContent = "排行榜載入中…";
   lbFlushPending(function(){
     lbRenderMine();
+    /* 之前改名還沒同步到榜上（離線或伺服器還沒開放改名）：先再試一次，
+       改好再讀榜，看到的就是新名字 */
+    if (state.lbRenamePending && state.playerName)
+      lbRenameOwnEntries(state.playerName).then(fetchBoard);
+    else fetchBoard();
+    function fetchBoard(){
     lbFetchBoard(mode).then(function(rows){
       lbLoading = false;
       if (mode !== lbMode || currentView !== "rank") return;
@@ -10198,39 +10361,133 @@ function lbLoadBoard(){
       $("lbStatus").textContent = "目前連不上排行榜伺服器，請確認網路後按「重新整理排行榜」。" +
         "你的分數不會不見：上傳失敗的分數會先存在這台裝置，連上後自動補上傳。";
     });
+    }
   });
 }
 $("lbModeTimed").addEventListener("click", function(){ lbMode = "timed"; sfx("pop"); renderRank(); });
 $("lbModeClassic").addEventListener("click", function(){ lbMode = "classic"; sfx("pop"); renderRank(); });
 $("lbRefreshBtn").addEventListener("click", function(){ sfx("pop"); lbLoadBoard(); });
 $("lbName").addEventListener("change", function(){
+  var oldName = state.playerName;
   var name = lbSaveName(this.value);
-  if (name) toast("暱稱已存好：" + name);
+  var warn = $("lbNameWarn");
+  warn.hidden = true; warn.textContent = "";
+  if (!name) return;
+  if (lbNameKey(name) === lbNameKey(oldName)){ toast("暱稱已存好：" + name); return; }
+  function checkTaken(){
+    /* 新名字已經有人用過就提醒（自己榜上的成績不算別人用過） */
+    lbNameTaken(name, true).then(function(taken){
+      if (!taken || lbNameKey(state.playerName) !== lbNameKey(name)) return;
+      warn.textContent = (warn.hidden ? "" : warn.textContent + "\n") + lbTakenWarnText(name);
+      warn.hidden = false;
+    });
+  }
+  if (oldName){
+    /* 改名：排行榜上原本的暱稱也一起改成現在的 */
+    toast("暱稱改好了，正在把排行榜上的舊名字一起改…");
+    lbHandleRename(oldName, name).then(function(result){
+      if (result.failed){
+        warn.textContent = "暱稱已經改成「" + name + "」，但排行榜上原本的名字還沒改成功" +
+          "（可能離線，或伺服器還沒開放改名）。之後打開遊戲或排行榜會自動再試一次，不用重新改名。";
+        warn.hidden = false;
+      } else if (result.renamed){
+        toast("排行榜上的舊暱稱也改成「" + name + "」了");
+        if (currentView === "rank") lbLoadBoard(); /* 重新讀榜，馬上看到新名字 */
+      } else {
+        toast("暱稱已存好：" + name);
+      }
+      checkTaken();
+    });
+  } else {
+    /* 第一次在這裡取暱稱：有人用過就提醒 */
+    toast("暱稱已存好：" + name);
+    lbRenameOwnEntries(name); /* 萬一這台裝置之前用別的名字上傳過，一起改過來 */
+    checkTaken();
+  }
 });
 
 /* 第一次進入遊戲先輸入暱稱：還沒有暱稱、也沒按過跳過就跳出視窗，
    取好名字存進存檔，之後結算上傳與排行榜都自動帶入；
    按跳過只記這一次選擇，之後可在排行榜分頁補取或改名。
    已有進度的舊玩家若還沒取暱稱，下次進入也會先被問一次。 */
+var firstNameConfirmedKey = ""; /* 已看過撞名提醒、堅持要用這個名字（再按一次才真的採用） */
+var firstNameCheckTimer = null;
+function firstNameSetWarn(name){
+  var warn = $("firstNameWarn");
+  if (name){
+    warn.textContent = lbTakenWarnText(name);
+    warn.hidden = false;
+    $("firstNameBtn").textContent = "還是要用這個名字，開始玩！";
+  } else {
+    warn.textContent = "";
+    warn.hidden = true;
+    $("firstNameBtn").textContent = "就用這個名字，開始玩！";
+  }
+}
 function maybeShowFirstName(){
   if (state.playerName || state.nameSkipped){ $("nameBack").hidden = true; return; }
   $("firstNameErr").textContent = "";
+  firstNameConfirmedKey = "";
+  firstNameSetWarn("");
   $("nameBack").hidden = false;
+  /* 先查好哪些暱稱已經有人用過，打字時就能即時提醒；查不到也不影響開始玩 */
+  lbFetchTakenNames().catch(function(){});
 }
-function submitFirstName(){
-  var name = lbSaveName($("firstName").value);
-  if (!name){
-    $("firstNameErr").textContent = "先輸入暱稱喔，最多 12 個字";
-    sfx("error"); $("firstName").focus();
-    return;
-  }
+function finishFirstName(name){
+  lbSaveName(name);
   state.nameSkipped = false; save();
+  lbRenameOwnEntries(name); /* 萬一這台裝置之前用別的名字上傳過，榜上一起改過來 */
   $("nameBack").hidden = true;
   updateStats();
   sfx("ding");
   toast("歡迎光臨，" + name + "！開始撈金魚吧");
 }
+function submitFirstName(){
+  var name = lbCleanName($("firstName").value);
+  if (!name){
+    $("firstNameErr").textContent = "先輸入暱稱喔，最多 12 個字";
+    sfx("error"); $("firstName").focus();
+    return;
+  }
+  $("firstNameErr").textContent = "";
+  var key = lbNameKey(name);
+  if (firstNameConfirmedKey === key){ finishFirstName(name); return; } /* 已提醒過，玩家堅持用這個名字 */
+  var btn = $("firstNameBtn");
+  btn.disabled = true;
+  btn.textContent = "檢查暱稱有沒有人用過…";
+  lbNameTaken(name, true).then(function(taken){
+    btn.disabled = false;
+    if (lbNameKey($("firstName").value) !== key){ firstNameSetWarn(""); return; } /* 檢查中改打了別的名字 */
+    if (taken){
+      firstNameConfirmedKey = key;
+      firstNameSetWarn(name);
+      sfx("error");
+      $("firstName").focus();
+      return;
+    }
+    finishFirstName(name); /* 沒人用過，或查不到（離線）就先放行，不擋玩家 */
+  });
+}
 $("firstNameBtn").addEventListener("click", submitFirstName);
+$("firstName").addEventListener("input", function(){
+  var name = lbCleanName(this.value);
+  var key = lbNameKey(name);
+  if (key !== firstNameConfirmedKey){ firstNameConfirmedKey = ""; firstNameSetWarn(""); }
+  if (firstNameCheckTimer) clearTimeout(firstNameCheckTimer);
+  if (!name) return;
+  firstNameCheckTimer = setTimeout(function(){
+    lbNameTaken(name).then(function(taken){
+      if (lbNameKey($("firstName").value) !== key) return; /* 已經改打別的名字了 */
+      if (taken){
+        firstNameConfirmedKey = key; /* 提醒已經顯示出來，按送出就是堅持用這個名字 */
+        firstNameSetWarn(name);
+      } else if (taken === false){
+        firstNameSetWarn("");
+      }
+      /* taken === null 是查不到：先不顯示提醒，送出時會再查一次 */
+    });
+  }, 500);
+});
 $("firstName").addEventListener("keydown", function(e){
   if (e.key === "Enter"){ e.preventDefault(); submitFirstName(); }
 });
@@ -10247,6 +10504,7 @@ $("firstNameSkip").addEventListener("click", function(){
    取好這局立刻上榜，之後每局自動。分數 <=0 也顯示並說明原因
    （例如撈到檸檬水母 -1500 分），不讓整塊消失、玩家以為成績上傳不了 */
 var lbRoundEntryId = null; /* 本局失敗後排進待補傳佇列的編號，重試時認這筆 */
+var resNameConfirmedKey = ""; /* 結算時取暱稱已看過撞名提醒、堅持要用這個名字 */
 function lbRoundUi(status, showRetry){
   $("resLbStatus").textContent = status;
   $("resLbRow").hidden = !showRetry;
@@ -10294,6 +10552,7 @@ function prepareLbSubmit(){
   lbRound = { mode: game.mode, score: game.score, caught: game.caught.length };
   lbRoundDone = false;
   lbRoundEntryId = null;
+  resNameConfirmedKey = "";
   var canUpload = game.score > 0;
   $("resLbBox").hidden = false;
   lbSyncNameInputs();
@@ -10346,26 +10605,55 @@ $("resLbBtn").addEventListener("click", function(){
     return;
   }
   if (lbRoundDone) return;
-  var name = lbSaveName($("resLbName").value);
+  var name = lbCleanName($("resLbName").value);
   if (!name){
     $("resLbStatus").textContent = "先輸入暱稱，才能上排行榜喔（最多 12 個字）。";
     toast("先輸入暱稱，才能上排行榜喔");
     $("resLbName").focus();
     return;
   }
-  state.nameSkipped = false; save();
-  $("resLbRow").hidden = true;
-  $("resLbStatus").textContent = "正在自動更新排行榜…";
-  lbAutoSubmitRound();
+  function proceed(){
+    var oldName = state.playerName;
+    lbSaveName(name);
+    state.nameSkipped = false; save();
+    $("resLbRow").hidden = true;
+    $("resLbStatus").textContent = "正在自動更新排行榜…";
+    /* 榜上自己舊名字的成績一起改成新名字（第一次取暱稱通常沒有舊成績） */
+    if (oldName && lbNameKey(oldName) !== lbNameKey(name)) lbHandleRename(oldName, name);
+    else lbRenameOwnEntries(name);
+    lbAutoSubmitRound();
+  }
+  if (resNameConfirmedKey === lbNameKey(name)){ proceed(); return; } /* 已提醒過，玩家堅持用 */
+  btn.disabled = true;
+  btn.textContent = "檢查暱稱有沒有人用過…";
+  lbNameTaken(name, true).then(function(taken){
+    btn.disabled = false;
+    if (lbNameKey($("resLbName").value) !== lbNameKey(name)){
+      btn.textContent = "取暱稱並上榜"; return; /* 檢查中改打了別的名字 */
+    }
+    if (taken){
+      resNameConfirmedKey = lbNameKey(name);
+      $("resLbStatus").textContent = lbTakenWarnText(name);
+      btn.textContent = "還是要用這個名字上榜";
+      sfx("error");
+      return;
+    }
+    proceed(); /* 沒人用過，或查不到（離線）就先放行 */
+  });
 });
 $("resLbViewBtn").addEventListener("click", function(){
   if (lbRound) lbMode = lbRound.mode;
   $("resultBack").hidden = true;
   switchView("rank");
 });
-/* 開遊戲時默默補上傳之前沒送成功的分數；網路恢復時也自動補傳 */
-setTimeout(function(){ lbFlushPending(); }, 1500);
-window.addEventListener("online", function(){ lbFlushPending(); });
+/* 開遊戲時默默補上傳之前沒送成功的分數、補改還沒同步到榜上的暱稱；
+   網路恢復時也自動補 */
+function lbRetryPending(){
+  lbFlushPending();
+  if (state.lbRenamePending && state.playerName) lbRenameOwnEntries(state.playerName);
+}
+setTimeout(lbRetryPending, 1500);
+window.addEventListener("online", lbRetryPending);
 
 /* ================= 主迴圈 ================= */
 var lastTs = null;
