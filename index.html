@@ -667,6 +667,7 @@
   }
   .lb-submit .t{ font-weight:900; margin-bottom:9px; }
   .lb-submit .row{ display:flex; gap:8px; }
+  .lb-submit .row[hidden]{ display:none; }
   .lb-submit input{
     flex:1; min-width:0; border-radius:12px; border:1px solid var(--line);
     background:rgba(0,0,0,.3); color:#efe9ff; padding:11px 13px; font:inherit; font-size:16px;
@@ -1065,7 +1066,7 @@
     <p class="newfish" id="resNew" hidden></p>
     <div class="lb-submit" id="resLbBox" hidden>
       <div class="t" id="resLbTitle">本局分數，上排行榜</div>
-      <div class="row">
+      <div class="row" id="resLbRow">
         <input id="resLbName" maxlength="12" placeholder="輸入暱稱（最多 12 個字）" autocomplete="off" aria-label="排行榜暱稱" />
         <button class="btn" id="resLbBtn">上傳分數</button>
       </div>
@@ -4258,13 +4259,13 @@ seedPond();
 
 /* 特殊訪客：偶爾游進魚池（同一種同時只出現一隻，池裡最多兩隻特殊）
    閃電黑金魚只在 60 秒限時挑戰出現；修網小螃蟹只在經典模式出現；
-   檸檬水母兩種模式都會出現，是扣 1500 分＋600 金幣的陷阱 */
+   檸檬水母兩種模式都會出現，是 -1500 分、金幣 -600 的陷阱 */
 var SPECIAL_SPAWN = [
 { name:"巨無霸錦鯉", w:15, modes:["timed","classic"], msg:"巨無霸錦鯉！1000 分，紙網耐久 -130！" },
 { name:"閃電黑金魚", w:25, modes:["timed"], msg:"閃電黑金魚出現！撈到 +5 秒，抓得住嗎？" },
 { name:"修網小螃蟹", w:40, modes:["classic"], msg:"修網小螃蟹出現！撈到修復紙網耐久 +15" },
 { name:"小綠龜", w:30, modes:["timed","classic"], msg:"小綠龜游過來了！撈到解鎖成就" },
-{ name:"檸檬水母", w:35, modes:["timed","classic"], msg:"檸檬水母出現！撈到扣 1500 分＋600 金幣，小心避開！" }
+{ name:"檸檬水母", w:35, modes:["timed","classic"], msg:"檸檬水母出現！撈到 -1500 分、金幣 -600，小心避開！" }
 ];
 function spawnSpecial(){
 var present = fishes.filter(function(f){ return f.sp.kind; });
@@ -5209,7 +5210,7 @@ if (jellyHere && elapsed >= bigNetArmedUntil){
 bigNetArmedUntil = elapsed + 3;
 updateBigNetBtn();
 sfx("warn");
-toast("池裡有檸檬水母！魚網抓全池也會撈到牠，扣 1500 分和 600 金幣，確定要用再點一次");
+toast("池裡有檸檬水母！魚網抓全池也會撈到牠，-1500 分、金幣 -600，確定要用再點一次");
 return;
 }
 /* 池裡有夢幻／詩意／傳說魚就立刻用；沒有的話先二次確認，避免誤觸浪費 */
@@ -9936,18 +9937,50 @@ var lbLoading = false;
 var lbFlushing = false;
 
 function lbCleanName(v){
-  return String(v || "").replace(/\s+/g, " ").trim().slice(0, 12);
+  var str = String(v || "").replace(/[\u0000-\u001f\u007f]/g, "").replace(/\s+/g, " ").trim();
+  var out = "", units = 0;
+  for (var i = 0; i < str.length; i++){
+    var c = str.charCodeAt(i), w = 1, ch = str[i];
+    if (c >= 0xD800 && c <= 0xDBFF){
+      var c2 = i + 1 < str.length ? str.charCodeAt(i + 1) : 0;
+      if (c2 >= 0xDC00 && c2 <= 0xDFFF){ w = 2; ch = str.slice(i, i + 2); i++; }
+      else continue; /* 落單的高代理字元丟掉，避免送出壞掉的文字被伺服器拒絕 */
+    } else if (c >= 0xDC00 && c <= 0xDFFF) continue;
+    if (units + w > 12) break;
+    out += ch; units += w;
+  }
+  return out.trim();
 }
 function lbModeLabel(mode){ return mode === "classic" ? "經典模式" : "限時狂熱"; }
 function lbPost(entry){
-  return fetch(LB_BASE + "/" + entry.mode + ".json", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name: entry.name, score: entry.score, caught: entry.caught, ts: entry.ts })
-  }).then(function(res){
-    if (!res.ok) throw new Error("lb " + res.status);
+  /* 送出前先夾進資料庫規則允許的範圍（分數 1~100000、隻數 0~500、暱稱 1~12 字），
+     避免極端分數或壞掉的暱稱被規則整筆拒絕，看起來像上傳不了 */
+  var payload = { name: lbCleanName(entry.name) || "匿名攤主",
+                  score: clamp(Math.floor(Number(entry.score) || 0), 1, 100000),
+                  caught: clamp(Math.floor(Number(entry.caught) || 0), 0, 500),
+                  ts: Math.floor(Number(entry.ts) || Date.now()) };
+  var opts = { method: "POST",
+               headers: { "Content-Type": "application/json" },
+               body: JSON.stringify(payload) };
+  var timer = null;
+  if (window.AbortController){
+    var ctl = new AbortController();
+    opts.signal = ctl.signal;
+    timer = setTimeout(function(){ ctl.abort(); }, 12000); /* 連線卡住不要無限等，逾時先保存待補傳 */
+  }
+  return fetch(LB_BASE + "/" + entry.mode + ".json", opts).then(function(res){
+    if (timer) clearTimeout(timer);
+    if (!res.ok){ var err = new Error("lb " + res.status); err.status = res.status; throw err; }
     return res.json();
-  }).then(function(data){ return data && data.name; });
+  }).then(function(data){ return data && data.name; })
+    .catch(function(err){ if (timer) clearTimeout(timer); throw err; });
+}
+function lbErrText(err){
+  if (err && (err.status === 401 || err.status === 403))
+    return "伺服器拒絕上傳（錯誤 " + err.status + "），分數已先存在這台裝置，不會不見。按「再試一次上傳」再試，或之後連上會自動補上傳。";
+  if (err && err.status)
+    return "上傳失敗（錯誤 " + err.status + "），分數已先存在這台裝置，不會不見。按「再試一次上傳」再試一次。";
+  return "目前連不上排行榜伺服器，分數已先存在這台裝置，不會不見。按「再試一次上傳」再試，或之後連上會自動補上傳。";
 }
 function lbRememberKey(key){
   if (!key) return;
@@ -9962,15 +9995,15 @@ function lbQueue(entry){
 }
 /* 補上傳之前沒送成功的分數；全部試完後呼叫 done(成功筆數) */
 function lbFlushPending(done){
-  if (lbFlushing || !state.pendingScores.length){ if (done) done(0); return; }
+  if (lbFlushing || !state.pendingScores.length){ if (done) done(0, null); return; }
   lbFlushing = true;
   var queue = state.pendingScores.slice();
-  var sent = 0;
+  var sent = 0, lastErr = null;
   function next(i){
     if (i >= queue.length){
       lbFlushing = false;
       if (sent) save();
-      if (done) done(sent);
+      if (done) done(sent, lastErr);
       return;
     }
     lbPost(queue[i]).then(function(key){
@@ -9978,7 +10011,7 @@ function lbFlushPending(done){
       state.pendingScores = state.pendingScores.filter(function(p){ return p.id !== queue[i].id; });
       sent++;
       next(i + 1);
-    }).catch(function(){ next(i + 1); });
+    }).catch(function(err){ lastErr = err; next(i + 1); });
   }
   next(0);
 }
@@ -10133,37 +10166,68 @@ $("firstNameSkip").addEventListener("click", function(){
   toast("沒問題，之後到「排行榜」分頁取暱稱就可以上榜");
 });
 
-/* 結算畫面的上傳區：每局重置，分數大於 0 才出現 */
+/* 結算畫面的上傳區：每局重置。分數 <=0 也顯示並說明原因（例如撈到檸檬水母 -1500 分），
+   不讓上傳區整塊消失、玩家以為成績上傳不了 */
+var lbRoundEntryId = null; /* 本局失敗後排進待補傳佇列的編號，重試時認這筆 */
 function prepareLbSubmit(){
   lbRound = { mode: game.mode, score: game.score, caught: game.caught.length };
   lbRoundDone = false;
-  $("resLbBox").hidden = game.score <= 0;
-  $("resLbTitle").textContent = "本局 " + game.score.toLocaleString() + " 分，上" + lbModeLabel(game.mode) + "排行榜";
+  lbRoundEntryId = null;
+  var canUpload = game.score > 0;
+  $("resLbBox").hidden = false;
+  $("resLbRow").hidden = !canUpload;
+  $("resLbTitle").textContent = canUpload
+    ? "本局 " + game.score.toLocaleString() + " 分，上" + lbModeLabel(game.mode) + "排行榜"
+    : "本局 " + game.score.toLocaleString() + " 分，還不能上排行榜";
   lbSyncNameInputs();
   var btn = $("resLbBtn");
   btn.disabled = false; btn.textContent = "上傳分數";
-  $("resLbStatus").textContent = "";
-  $("resLbViewBtn").hidden = true;
+  $("resLbStatus").textContent = canUpload ? ""
+    : "分數要大於 0 才能上榜（撈到檸檬水母會 -1500 分）。再撈一局把分數拚回來，就能上傳了！";
+  $("resLbViewBtn").hidden = canUpload;
+}
+function lbSubmitOk(btn){
+  lbRoundEntryId = null;
+  btn.disabled = true; btn.textContent = "已上傳 ✓";
+  $("resLbStatus").textContent = "上傳成功！去排行榜看看你排第幾名。";
+  $("resLbViewBtn").hidden = false;
+  sfx("pop");
 }
 $("resLbBtn").addEventListener("click", function(){
-  if (!lbRound || lbRoundDone) return;
+  if (!lbRound) return;
+  var btn = $("resLbBtn");
+  if (lbRoundEntryId){
+    /* 重試：送待補傳佇列裡同一筆，成功才算上榜，不會重複送出兩筆 */
+    btn.disabled = true; btn.textContent = "上傳中…";
+    lbFlushPending(function(sent, err){
+      var still = state.pendingScores.some(function(p){ return p.id === lbRoundEntryId; });
+      if (!still){ save(); lbSubmitOk(btn); return; }
+      btn.disabled = false; btn.textContent = "再試一次上傳";
+      $("resLbStatus").textContent = lbErrText(err);
+      $("resLbViewBtn").hidden = false;
+    });
+    return;
+  }
+  if (lbRoundDone) return;
   var name = lbSaveName($("resLbName").value);
-  if (!name){ toast("先輸入暱稱，才能上排行榜喔"); $("resLbName").focus(); return; }
+  if (!name){
+    $("resLbStatus").textContent = "先輸入暱稱，才能上排行榜喔（最多 12 個字）。";
+    toast("先輸入暱稱，才能上排行榜喔");
+    $("resLbName").focus();
+    return;
+  }
   lbRoundDone = true;
   var entry = { mode: lbRound.mode, name: name, score: lbRound.score,
                 caught: lbRound.caught, ts: Date.now() };
-  var btn = $("resLbBtn");
   btn.disabled = true; btn.textContent = "上傳中…";
   lbPost(entry).then(function(key){
     lbRememberKey(key); save();
-    btn.textContent = "已上傳 ✓";
-    $("resLbStatus").textContent = "上傳成功！去排行榜看看你排第幾名。";
-    $("resLbViewBtn").hidden = false;
-    sfx("pop");
-  }).catch(function(){
+    lbSubmitOk(btn);
+  }).catch(function(err){
     lbQueue(entry);
-    btn.textContent = "已保存，待上傳";
-    $("resLbStatus").textContent = "目前連不上排行榜伺服器，分數已先存在這台裝置，之後連上會自動補上傳，不會不見。";
+    lbRoundEntryId = entry.id;
+    btn.disabled = false; btn.textContent = "再試一次上傳";
+    $("resLbStatus").textContent = lbErrText(err);
     $("resLbViewBtn").hidden = false;
   });
 });
@@ -10172,8 +10236,9 @@ $("resLbViewBtn").addEventListener("click", function(){
   $("resultBack").hidden = true;
   switchView("rank");
 });
-/* 開遊戲時默默補上傳之前沒送成功的分數 */
+/* 開遊戲時默默補上傳之前沒送成功的分數；網路恢復時也自動補傳 */
 setTimeout(function(){ lbFlushPending(); }, 1500);
+window.addEventListener("online", function(){ lbFlushPending(); });
 
 /* ================= 主迴圈 ================= */
 var lastTs = null;
