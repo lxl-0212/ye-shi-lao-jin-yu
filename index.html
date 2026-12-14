@@ -617,6 +617,15 @@
     background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line);
     border-radius:var(--radius); padding:22px 16px; text-align:center; line-height:1.85; color:#e9e2ff;
   }
+  /* 排行榜欄位：名次／暱稱／分數，與下方每一列對齊 */
+  .lb-head{
+    display:flex; align-items:center; gap:11px; padding:0 13px;
+    margin:0 0 7px; color:var(--muted); font-size:12.5px; font-weight:900;
+  }
+  .lb-head[hidden]{ display:none; }
+  .lb-head .h-rank{ flex:none; width:34px; text-align:center; }
+  .lb-head .h-name{ flex:1; min-width:0; }
+  .lb-head .h-score{ flex:none; text-align:right; }
   .lb-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px; }
   .lb-row{
     display:flex; align-items:center; gap:11px; background:rgba(255,255,255,.06);
@@ -1022,7 +1031,13 @@
     </div>
     <p class="lb-note">暱稱會公開顯示在排行榜上，想改名在這裡改就可以，之後上傳的分數會用新名字。</p>
     <div class="lb-status" id="lbStatus">排行榜載入中…</div>
-    <ol class="lb-list" id="lbList"></ol>
+    <!-- 排行榜欄位標題：名次、暱稱、分數 -->
+    <div class="lb-head" id="lbHead" aria-hidden="true" hidden>
+      <span class="h-rank">名次</span>
+      <span class="h-name">暱稱</span>
+      <span class="h-score">分數</span>
+    </div>
+    <ol class="lb-list" id="lbList" aria-label="排行榜：名次、暱稱、分數"></ol>
     <p class="lb-mine-line" id="lbMine"></p>
     <div class="lb-refresh-row">
       <button class="btn ghost small" id="lbRefreshBtn">重新整理排行榜</button>
@@ -9906,6 +9921,7 @@ $("resultBack").hidden = true; switchView("game");
 
 
 /* ================= 分數排行榜（前 50 名） =================
+   每一列依序顯示：名次、暱稱、分數（欄位標題在 #lbHead）。
    成績放在 Firebase Realtime Database（專案 ye-shi-lao-jin-yu）的
    leaderboard/timed 與 leaderboard/classic，兩個模式各一張前 50 名榜，
    所有玩家看的是同一張榜。結算時玩家輸入暱稱上傳本局分數；
@@ -9990,6 +10006,7 @@ function lbFetchBoard(mode){
 function lbRenderRows(rows){
   var list = $("lbList");
   list.innerHTML = "";
+  $("lbHead").hidden = !rows.length; /* 有名次時才顯示「名次／暱稱／分數」標題 */
   rows.forEach(function(r, i){
     var mine = state.myRankKeys.indexOf(r.key) >= 0;
     var li = document.createElement("li");
@@ -10048,6 +10065,7 @@ function lbLoadBoard(){
   if (lbLoading) return;
   lbLoading = true;
   var mode = lbMode;
+  $("lbHead").hidden = true;
   $("lbStatus").hidden = false;
   $("lbStatus").textContent = "排行榜載入中…";
   lbFlushPending(function(){
