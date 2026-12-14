@@ -672,6 +672,8 @@
     flex:1; min-width:0; border-radius:12px; border:1px solid var(--line);
     background:rgba(0,0,0,.3); color:#efe9ff; padding:11px 13px; font:inherit; font-size:16px;
   }
+  .lb-submit input[hidden]{ display:none; }
+  .lb-submit .btn.solo{ flex:1; }
   .lb-submit .st{ font-size:13px; color:#8be9e2; line-height:1.65; }
   .lb-submit .st:not(:empty){ margin-top:8px; }
   .lb-submit .view-btn{ margin-top:9px; width:100%; }
@@ -857,7 +859,7 @@
             <li><b>魚網</b>是商店買的一次性道具（和可重複用的紙網不同），按魚池上方的「使用魚網」按鈕就能<b>抓起整個魚池的魚</b>，用完就沒了，留給夢幻、詩意、傳說魚出現時。</li>
             <li><b>魚飼料</b>也是商店的一次性道具（1150 金幣），按魚池上方的「撒魚飼料」撒下去，<b>立刻吸引 3 隻魚游進來</b>，接下來 <b>20 秒內新游進來的魚，稀有魚出現機率大增</b>（越稀有加成越多，傳說魚機率約變 3.5 倍）——撒完趕快撈，池裡的舊魚不會變，補進來的才是重點！生效中再撒一把可以延長。</li>
             <li>撈到的魚進圖鑑、賺金幣；<b>重複的魚可以賣掉</b>，換更耐用的紙網、魚網、魚飼料和漂亮魚缸。</li>
-            <li><b>分數排行榜</b>：限時狂熱和經典模式各有一張<b>前 50 名</b>榜。第一次進入遊戲先取暱稱，撈完一局在結算畫面按上傳就能把本局分數送上榜，到<b>「排行榜」</b>分頁看自己排第幾名，自己的名次會標「你」。</li>
+            <li><b>分數排行榜</b>：限時狂熱和經典模式各有一張<b>前 50 名</b>榜。第一次進入遊戲先取暱稱，之後撈完一局分數會<b>自動更新</b>排行榜，不用再按上傳；每人每張榜只占一名、保留最佳成績，前 50 名都是不同人。到<b>「排行榜」</b>分頁看自己排第幾名，自己的名次會標「你」。</li>
             <li>不用等玩完一局：隨時到<b>「分享魚缸」</b>分頁，選自己喜歡的魚和魚缸，複製文案或下載圖片分享到脆。</li>
             <li><b>魚缸自由裝潢</b>：到「裝潢寶箱」開<b>神秘寶箱</b>（第一次免費，之後越開越貴：550、750、1000、1250、1500，再之後每次漲 300），隨機解鎖 40 種裝飾——水草、石頭、貝殼、燈籠、燈光、氣泡六類，每類選 1 種自由搭配，圖鑑魚缸、結算和分享圖都會換上你的風格。圖鑑裡還會記下每種魚的<b>首次捕獲日期</b>。</li>
           </ol>
@@ -1020,7 +1022,7 @@
   <section id="view-rank" hidden>
     <div class="section-head">
       <h2>分數排行榜</h2>
-      <p>兩個模式各取前 50 名。撈完一局，在結算畫面按「上傳分數」就能用你的暱稱上榜。</p>
+      <p>兩個模式各取前 50 名。撈完一局分數會自動更新排行榜，不用按上傳；每人只占一名、保留最佳成績，前 50 名都是不同人。</p>
     </div>
     <div class="lb-modes" role="group" aria-label="選擇排行榜模式">
       <button id="lbModeTimed" aria-pressed="true">限時狂熱榜</button>
@@ -1030,7 +1032,7 @@
       <label for="lbName">我的暱稱</label>
       <input class="lb-name-input" id="lbName" maxlength="12" placeholder="輸入暱稱（最多 12 個字）" autocomplete="off" />
     </div>
-    <p class="lb-note">暱稱會公開顯示在排行榜上，想改名在這裡改就可以，之後上傳的分數會用新名字。</p>
+    <p class="lb-note">暱稱會公開顯示在排行榜上，也是你在榜上的身分：同一個暱稱只會占一名。想改名在這裡改就可以，之後撈完一局會用新名字自動更新（舊名字的最佳成績仍會留在榜上）。</p>
     <div class="lb-status" id="lbStatus">排行榜載入中…</div>
     <!-- 排行榜欄位標題：名次、暱稱、分數 -->
     <div class="lb-head" id="lbHead" aria-hidden="true" hidden>
@@ -1068,7 +1070,7 @@
       <div class="t" id="resLbTitle">本局分數，上排行榜</div>
       <div class="row" id="resLbRow">
         <input id="resLbName" maxlength="12" placeholder="輸入暱稱（最多 12 個字）" autocomplete="off" aria-label="排行榜暱稱" />
-        <button class="btn" id="resLbBtn">上傳分數</button>
+        <button class="btn" id="resLbBtn">取暱稱並上榜</button>
       </div>
       <div class="st" id="resLbStatus" aria-live="polite"></div>
       <button class="btn teal view-btn" id="resLbViewBtn" hidden>查看排行榜</button>
@@ -1129,7 +1131,7 @@
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="nameTitle" style="width:min(420px,100%)">
     <h2 id="nameTitle">先取個暱稱吧！</h2>
     <p class="sub">第一次來夜市撈金魚，先輸入你的暱稱。<br>
-      之後分數排行榜（前 50 名）就會用這個名字，<br>之後也能在排行榜分頁改名。</p>
+      之後撈完一局，分數會自動用這個名字更新<br>排行榜（前 50 名），也能在排行榜分頁改名。</p>
     <div class="name-form">
       <input id="firstName" maxlength="12" placeholder="輸入暱稱（最多 12 個字）" autocomplete="off" aria-label="你的暱稱" />
       <button class="btn big" id="firstNameBtn" style="font-size:18px;padding:13px 30px">就用這個名字，開始玩！</button>
@@ -1441,6 +1443,7 @@ function defaultState(){
            achievements:{}, mode:"timed", shareFish:null, shareTank:null,
            firstCaught:{}, decorsOwned:[], chestsOpened:0, resetAt:0, savedAt:0,
            playerName:"", nameSkipped:false, pendingScores:[], myRankKeys:[],
+           lbSubmitted:{ timed:{ name:"", score:0 }, classic:{ name:"", score:0 } },
            decorEquipped:{ plant:null, stone:null, shell:null, lantern:null, light:null, bubble:null } };
 }
 function normalizeState(s){
@@ -1488,6 +1491,16 @@ function normalizeState(s){
   }).slice(-20);
   if (!Array.isArray(s.myRankKeys)) s.myRankKeys = [];
   s.myRankKeys = s.myRankKeys.filter(function(k){ return typeof k === "string"; }).slice(-100);
+  /* 已自動上傳到排行榜的個人最佳（每模式一筆）：結算時只送刷新最佳的那局 */
+  if (!s.lbSubmitted || typeof s.lbSubmitted !== "object" || Array.isArray(s.lbSubmitted)) s.lbSubmitted = {};
+  ["timed", "classic"].forEach(function(m){
+    var r = s.lbSubmitted[m];
+    if (!r || typeof r !== "object" || typeof r.name !== "string") r = { name:"", score:0 };
+    r.name = r.name.slice(0, 12);
+    r.score = num(r.score);
+    if (!r.name) r.score = 0;
+    s.lbSubmitted[m] = r;
+  });
   if (typeof s.soundMusic !== "boolean") s.soundMusic = true;
   if (typeof s.soundSfx !== "boolean") s.soundSfx = true;
   return s;
@@ -1548,6 +1561,11 @@ function mergeSaveInto(t, s){
   });
   if (!Array.isArray(t.myRankKeys)) t.myRankKeys = [];
   (s.myRankKeys || []).forEach(function(k){ if (t.myRankKeys.indexOf(k) < 0) t.myRankKeys.push(k); });
+  if (!t.lbSubmitted || typeof t.lbSubmitted !== "object") t.lbSubmitted = {};
+  ["timed", "classic"].forEach(function(m){
+    var a = t.lbSubmitted[m], b = s.lbSubmitted && s.lbSubmitted[m];
+    if (b && (!a || (b.score || 0) > (a.score || 0))) t.lbSubmitted[m] = { name:b.name || "", score:b.score || 0 };
+  });
   return normalizeState(t);
 }
 function loadState(){
@@ -9925,10 +9943,29 @@ $("resultBack").hidden = true; switchView("game");
    每一列依序顯示：名次、暱稱、分數（欄位標題在 #lbHead）。
    成績放在 Firebase Realtime Database（專案 ye-shi-lao-jin-yu）的
    leaderboard/timed 與 leaderboard/classic，兩個模式各一張前 50 名榜，
-   所有玩家看的是同一張榜。結算時玩家輸入暱稱上傳本局分數；
+   所有玩家看的是同一張榜。結算時不用按上傳：有暱稱就自動更新排行榜，
+   只送刷新自己最佳的那局（lbSubmitted 記錄已上傳的個人最佳，
+   沒刷新最佳的局不會改變名次，不必送）。一人只占一名：以暱稱為身分，
+   讀榜時同一暱稱只保留最高分那筆，前 50 名都是不同暱稱；
+   為了湊滿 50 個不同人，抓榜時多抓原始成績再去重。
    連不上（離線或資料庫權限未開）時分數先存在存檔 pendingScores，
    之後開遊戲／開排行榜會自動補上傳，不會遺失。
-   資料庫規則只允許新增格式合法的成績，不能修改或刪除別人的。 */
+   資料庫規則只允許新增格式合法的成績，不能修改或刪除別人的。
+   注意：$other 的 .validate:false 只排除「有明確列出」的欄位以外的欄位，
+   所以 name／score／caught／ts 必須各自列一條 .validate；
+   若只寫 $other 而沒列欄位，四個欄位全會被當成其他欄位拒絕（上傳一律 401）。
+   Firebase Realtime Database 規則（貼到主控台「規則」分頁後按發布）：
+   { "rules": { "leaderboard": { "$mode": {
+       ".read": true, ".indexOn": ["score"],
+       "$entry": {
+         ".write": "newData.exists() && !data.exists()",
+         ".validate": "newData.hasChildren(['name','score','caught','ts'])",
+         "name":   { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 12" },
+         "score":  { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 100000" },
+         "caught": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 500" },
+         "ts":     { ".validate": "newData.isNumber() && newData.val() <= now + 86400000" },
+         "$other": { ".validate": false }
+       } } } } } */
 var LB_BASE = "https://ye-shi-lao-jin-yu-default-rtdb.asia-southeast1.firebasedatabase.app/leaderboard";
 var lbMode = state.mode === "classic" ? "classic" : "timed";
 var lbRound = null;       /* 結算畫面待上傳的本局成績 */
@@ -9952,6 +9989,19 @@ function lbCleanName(v){
   return out.trim();
 }
 function lbModeLabel(mode){ return mode === "classic" ? "經典模式" : "限時狂熱"; }
+/* 暱稱就是榜上身分：去重與個人最佳都用正規化後的暱稱比對（英文不分大小寫） */
+function lbNameKey(name){ return lbCleanName(name).toLowerCase(); }
+function lbSubmittedBest(mode, name){
+  var r = state.lbSubmitted && state.lbSubmitted[mode];
+  return (r && lbNameKey(r.name) === lbNameKey(name)) ? (r.score || 0) : 0;
+}
+function lbRecordSubmitted(entry){
+  if (!state.lbSubmitted) state.lbSubmitted = {};
+  var r = state.lbSubmitted[entry.mode];
+  var score = Math.floor(Number(entry.score) || 0);
+  if (!r || lbNameKey(r.name) !== lbNameKey(entry.name) || score > (r.score || 0))
+    state.lbSubmitted[entry.mode] = { name: lbCleanName(entry.name), score: score };
+}
 function lbPost(entry){
   /* 送出前先夾進資料庫規則允許的範圍（分數 1~100000、隻數 0~500、暱稱 1~12 字），
      避免極端分數或壞掉的暱稱被規則整筆拒絕，看起來像上傳不了 */
@@ -9977,7 +10027,7 @@ function lbPost(entry){
 }
 function lbErrText(err){
   if (err && (err.status === 401 || err.status === 403))
-    return "伺服器拒絕上傳（錯誤 " + err.status + "），分數已先存在這台裝置，不會不見。按「再試一次上傳」再試，或之後連上會自動補上傳。";
+    return "排行榜伺服器目前拒絕上傳（錯誤 " + err.status + "），不是你的分數有問題。分數已先存在這台裝置，不會不見；伺服器修好後重新打開遊戲，就會自動補上傳。";
   if (err && err.status)
     return "上傳失敗（錯誤 " + err.status + "），分數已先存在這台裝置，不會不見。按「再試一次上傳」再試一次。";
   return "目前連不上排行榜伺服器，分數已先存在這台裝置，不會不見。按「再試一次上傳」再試，或之後連上會自動補上傳。";
@@ -9997,7 +10047,15 @@ function lbQueue(entry){
 function lbFlushPending(done){
   if (lbFlushing || !state.pendingScores.length){ if (done) done(0, null); return; }
   lbFlushing = true;
-  var queue = state.pendingScores.slice();
+  /* 同一人同一模式待補傳多筆時只送最高分那筆（一人只占一名，低分送了也不會上榜），
+     被最高分蓋掉的直接從佇列移除 */
+  var bestByPerson = {};
+  state.pendingScores.forEach(function(p){
+    var k = p.mode + "|" + lbNameKey(p.name);
+    if (!bestByPerson[k] || p.score > bestByPerson[k].score) bestByPerson[k] = p;
+  });
+  var queue = Object.keys(bestByPerson).map(function(k){ return bestByPerson[k]; });
+  state.pendingScores = state.pendingScores.filter(function(p){ return queue.indexOf(p) >= 0; });
   var sent = 0, lastErr = null;
   function next(i){
     if (i >= queue.length){
@@ -10008,6 +10066,7 @@ function lbFlushPending(done){
     }
     lbPost(queue[i]).then(function(key){
       lbRememberKey(key);
+      lbRecordSubmitted(queue[i]);
       state.pendingScores = state.pendingScores.filter(function(p){ return p.id !== queue[i].id; });
       sent++;
       next(i + 1);
@@ -10016,23 +10075,39 @@ function lbFlushPending(done){
   next(0);
 }
 function lbFetchBoard(mode){
-  return fetch(LB_BASE + "/" + mode + ".json?orderBy=%22score%22&limitToLast=50")
+  /* 多抓原始成績再以暱稱去重：同一人歷史上傳再多筆也只占一名，
+     前 50 名湊滿 50 個不同暱稱，而不是被少數人的多筆成績占滿 */
+  return fetch(LB_BASE + "/" + mode + ".json?orderBy=%22score%22&limitToLast=1000")
     .then(function(res){
       if (!res.ok) throw new Error("lb " + res.status);
       return res.json();
     })
     .then(function(data){
-      var rows = [];
+      var bestByName = {};
       if (data) Object.keys(data).forEach(function(key){
         var r = data[key] || {};
         var score = Math.floor(Number(r.score) || 0);
         if (score <= 0) return;
-        rows.push({ key: key, name: lbCleanName(r.name) || "匿名攤主", score: score,
+        var row = { key: key, name: lbCleanName(r.name) || "匿名攤主", score: score,
                     caught: Math.max(0, Math.floor(Number(r.caught) || 0)),
-                    ts: Number(r.ts) || 0 });
+                    ts: Number(r.ts) || 0 };
+        var k = lbNameKey(row.name);
+        var cur = bestByName[k];
+        /* 同一暱稱只留最高分；同分留先上傳的那筆 */
+        if (!cur || row.score > cur.score || (row.score === cur.score && row.ts < cur.ts))
+          bestByName[k] = row;
       });
+      var rows = Object.keys(bestByName).map(function(k){ return bestByName[k]; });
       /* 分數高到低；同分先上傳的排前面 */
       rows.sort(function(a, b){ return b.score - a.score || a.ts - b.ts; });
+      /* 順手同步自己已在榜上的最佳：之後結算只送刷新最佳的局，不重複送低分 */
+      if (state.playerName){
+        var mine = bestByName[lbNameKey(state.playerName)];
+        if (mine && mine.score > lbSubmittedBest(mode, state.playerName)){
+          lbRecordSubmitted({ mode: mode, name: state.playerName, score: mine.score });
+          save();
+        }
+      }
       return rows.slice(0, 50);
     });
 }
@@ -10110,7 +10185,7 @@ function lbLoadBoard(){
         $("lbList").innerHTML = "";
         $("lbStatus").hidden = false;
         $("lbStatus").textContent = "還沒有人上榜——" + lbModeLabel(mode) +
-          "第一名等你來拿！撈完一局，在結算畫面按「上傳分數」就能用你的暱稱上榜。";
+          "第一名等你來拿！撈完一局分數會自動更新排行榜，用你的暱稱上榜。";
       } else {
         $("lbStatus").hidden = true;
         lbRenderRows(rows);
@@ -10166,32 +10241,90 @@ $("firstNameSkip").addEventListener("click", function(){
   toast("沒問題，之後到「排行榜」分頁取暱稱就可以上榜");
 });
 
-/* 結算畫面的上傳區：每局重置。分數 <=0 也顯示並說明原因（例如撈到檸檬水母 -1500 分），
-   不讓上傳區整塊消失、玩家以為成績上傳不了 */
+/* 結算畫面的排行榜區：每局重置，有暱稱就自動更新排行榜，不用按上傳。
+   只送刷新自己最佳的那局：沒刷新最佳時榜上保留舊最佳、名次不變，
+   狀態文字會說明，不讓玩家以為沒上傳。還沒取暱稱的玩家先在這裡取，
+   取好這局立刻上榜，之後每局自動。分數 <=0 也顯示並說明原因
+   （例如撈到檸檬水母 -1500 分），不讓整塊消失、玩家以為成績上傳不了 */
 var lbRoundEntryId = null; /* 本局失敗後排進待補傳佇列的編號，重試時認這筆 */
+function lbRoundUi(status, showRetry){
+  $("resLbStatus").textContent = status;
+  $("resLbRow").hidden = !showRetry;
+  $("resLbName").hidden = true;
+  var btn = $("resLbBtn");
+  btn.className = "btn solo";
+  btn.disabled = false; btn.textContent = "再試一次上傳";
+  $("resLbViewBtn").hidden = false;
+}
+function lbAutoSubmitRound(){
+  if (!lbRound || lbRoundDone) return;
+  lbRoundDone = true;
+  var name = state.playerName;
+  var mode = lbRound.mode, score = lbRound.score;
+  function decide(){
+    var best = lbSubmittedBest(mode, name);
+    if (score <= best){
+      lbRoundUi("排行榜已自動更新：本局 " + score.toLocaleString() + " 分沒超過你在" +
+        lbModeLabel(mode) + "榜的最佳 " + best.toLocaleString() +
+        " 分，名次以最佳成績為準，每人只占一名。", false);
+      return;
+    }
+    $("resLbStatus").textContent = "正在自動更新排行榜…";
+    var entry = { mode: mode, name: name, score: score,
+                  caught: lbRound.caught, ts: Date.now() };
+    lbPost(entry).then(function(key){
+      lbRememberKey(key);
+      lbRecordSubmitted(entry);
+      save();
+      lbRoundUi("已自動更新排行榜！這是你目前在" + lbModeLabel(mode) +
+        "榜的最佳成績，去看看排第幾名。", false);
+      sfx("pop");
+    }).catch(function(err){
+      lbQueue(entry);
+      lbRoundEntryId = entry.id;
+      lbRoundUi(lbErrText(err), true);
+    });
+  }
+  /* 還不知道自己在榜上的最佳（舊玩家第一次用自動更新）時，
+     先讀一次榜同步最佳再決定要不要送，避免重複送低分 */
+  if (lbSubmittedBest(mode, name) > 0) decide();
+  else lbFetchBoard(mode).then(decide).catch(decide);
+}
 function prepareLbSubmit(){
   lbRound = { mode: game.mode, score: game.score, caught: game.caught.length };
   lbRoundDone = false;
   lbRoundEntryId = null;
   var canUpload = game.score > 0;
   $("resLbBox").hidden = false;
-  $("resLbRow").hidden = !canUpload;
-  $("resLbTitle").textContent = canUpload
-    ? "本局 " + game.score.toLocaleString() + " 分，上" + lbModeLabel(game.mode) + "排行榜"
-    : "本局 " + game.score.toLocaleString() + " 分，還不能上排行榜";
   lbSyncNameInputs();
   var btn = $("resLbBtn");
-  btn.disabled = false; btn.textContent = "上傳分數";
-  $("resLbStatus").textContent = canUpload ? ""
-    : "分數要大於 0 才能上榜（撈到檸檬水母會 -1500 分）。再撈一局把分數拚回來，就能上傳了！";
-  $("resLbViewBtn").hidden = canUpload;
-}
-function lbSubmitOk(btn){
-  lbRoundEntryId = null;
-  btn.disabled = true; btn.textContent = "已上傳 ✓";
-  $("resLbStatus").textContent = "上傳成功！去排行榜看看你排第幾名。";
-  $("resLbViewBtn").hidden = false;
-  sfx("pop");
+  btn.className = "btn";
+  btn.disabled = false;
+  if (!canUpload){
+    $("resLbRow").hidden = true;
+    $("resLbTitle").textContent =
+      "本局 " + game.score.toLocaleString() + " 分，還不能上排行榜";
+    $("resLbStatus").textContent =
+      "分數要大於 0 才能上榜（撈到檸檬水母會 -1500 分）。再撈一局把分數拚回來，就會自動上榜了！";
+    $("resLbViewBtn").hidden = false;
+    return;
+  }
+  $("resLbTitle").textContent = "本局 " + game.score.toLocaleString() +
+    " 分，自動更新" + lbModeLabel(game.mode) + "排行榜";
+  if (state.playerName){
+    $("resLbRow").hidden = true;
+    $("resLbStatus").textContent = "正在自動更新排行榜…";
+    $("resLbViewBtn").hidden = true;
+    lbAutoSubmitRound();
+  } else {
+    /* 還沒取暱稱：取好這局立刻上榜，之後每局自動更新 */
+    $("resLbRow").hidden = false;
+    $("resLbName").hidden = false;
+    btn.textContent = "取暱稱並上榜";
+    $("resLbStatus").textContent =
+      "先取個暱稱，這局分數就會上榜；之後每局都會自動更新排行榜，不用再按上傳。";
+    $("resLbViewBtn").hidden = false;
+  }
 }
 $("resLbBtn").addEventListener("click", function(){
   if (!lbRound) return;
@@ -10201,10 +10334,14 @@ $("resLbBtn").addEventListener("click", function(){
     btn.disabled = true; btn.textContent = "上傳中…";
     lbFlushPending(function(sent, err){
       var still = state.pendingScores.some(function(p){ return p.id === lbRoundEntryId; });
-      if (!still){ save(); lbSubmitOk(btn); return; }
-      btn.disabled = false; btn.textContent = "再試一次上傳";
-      $("resLbStatus").textContent = lbErrText(err);
-      $("resLbViewBtn").hidden = false;
+      if (!still){
+        lbRoundEntryId = null;
+        save();
+        lbRoundUi("已自動更新排行榜！去排行榜看看你排第幾名。", false);
+        sfx("pop");
+        return;
+      }
+      lbRoundUi(lbErrText(err), true);
     });
     return;
   }
@@ -10216,20 +10353,10 @@ $("resLbBtn").addEventListener("click", function(){
     $("resLbName").focus();
     return;
   }
-  lbRoundDone = true;
-  var entry = { mode: lbRound.mode, name: name, score: lbRound.score,
-                caught: lbRound.caught, ts: Date.now() };
-  btn.disabled = true; btn.textContent = "上傳中…";
-  lbPost(entry).then(function(key){
-    lbRememberKey(key); save();
-    lbSubmitOk(btn);
-  }).catch(function(err){
-    lbQueue(entry);
-    lbRoundEntryId = entry.id;
-    btn.disabled = false; btn.textContent = "再試一次上傳";
-    $("resLbStatus").textContent = lbErrText(err);
-    $("resLbViewBtn").hidden = false;
-  });
+  state.nameSkipped = false; save();
+  $("resLbRow").hidden = true;
+  $("resLbStatus").textContent = "正在自動更新排行榜…";
+  lbAutoSubmitRound();
 });
 $("resLbViewBtn").addEventListener("click", function(){
   if (lbRound) lbMode = lbRound.mode;
