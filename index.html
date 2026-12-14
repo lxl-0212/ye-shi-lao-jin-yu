@@ -914,7 +914,7 @@
     </div>
   </section>
 
-  <p class="foot">一般 → 少見 → 稀有 → 美食 → 甜夢 → 夢幻 → 詩意 → 傳說，再加上 5 種特殊彩蛋，集滿 66 種就是夜市傳說攤主！再開神秘寶箱集滿 37 種魚缸裝飾，打造只屬於你的魚缸。</p>
+  <p class="foot">一般 → 少見 → 稀有 → 美食 → 甜夢 → 夢幻 → 詩意 → 傳說，再加上 5 種特殊彩蛋，集滿 68 種就是夜市傳說攤主！再開神秘寶箱集滿 37 種魚缸裝飾，打造只屬於你的魚缸。</p>
 </div>
 
 <!-- result modal -->
@@ -987,7 +987,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 "use strict";
-/* ================= 資料：八分類 61 種金魚＋特殊彩蛋 5 種（美食介於稀有與甜夢之間，是夜市小吃變成的金魚；甜夢介於美食與夢幻之間，詩意介於夢幻與傳說之間；楊巴是稀有分類的哈巴狗金魚、豚寶是稀有分類的小豬蝶尾；檸檬水母是扣分陷阱） ================= */
+/* ================= 資料：八分類 63 種金魚＋特殊彩蛋 5 種（美食介於稀有與甜夢之間，是夜市小吃變成的金魚；甜夢介於美食與夢幻之間，詩意介於夢幻與傳說之間；楊巴是稀有分類的哈巴狗金魚、豚寶是稀有分類的小豬蝶尾；檸檬水母是扣分陷阱） ================= */
 /* 逃跑參數：sense=警覺範圍、flee=逃離方向強度、fleeBoost=受驚加速、
    burstRange/Time/Cd/Power/Boost=爆發逃跑（有冷卻空檔可下手）、zig=之字形閃躲幅度 */
 /* 金幣收益（撈到 coins＋賣重複魚 sell）依攤主指定數值：一般 7/5、少見 15/10、稀有 30/20、美食 45/30、甜夢 60/42、夢幻 75/53、詩意 115/80、傳說 175/105；分數不動 */
@@ -1080,7 +1080,9 @@ var FISH_DATA = [
   [ ["珍珠奶茶珍珠鱗","#e6b17e","#f7d9b0","#3d2314","boba","pearl","圓鼓鼓的魚身呈現溫潤香濃的焦糖奶茶色，身上立體晶瑩的珍珠狀鱗片呈深邃黑糖色澤，游動時圓肚皮一搖一晃，彷彿一顆顆在鮮奶裡歡快翻滾的Q彈黑糖珍珠。"],
     ["糖葫蘆紅白蘭壽","#fff5ec","#ffb3ba","#e63946","tanghulu","ranchu","圓潤飽滿的短胖身軀如一串串起的糖葫蘆，通體覆著亮晶晶的豔紅與雪白斑紋，鱗片在燈光下折射出如冰糖糖衣般的晶瑩光澤，憨態可掬又甜美誘人。"],
     ["章魚燒柴魚蝶尾","#c47a3a","#f2c078","#5a3421","takoyaki","butterfly","圓滾滾的焦糖褐色魚身上點綴著醬汁般的深棕與美乃滋奶白花紋，薄透蓬鬆的鰭邊如同受熱舞動的金黃柴魚片，在水波中輕盈搖曳、靈動十足。"],
-    ["抹茶玉露珍珠鱗","#a9cf8f","#e6f2d8","#5f9e6e","matcha","pearl","圓滾滾的魚身呈現罕見的淡雅青綠與奶白漸層，立體晶瑩的珍珠鱗片在燈光下泛著溫潤微光，就像一顆裹著宇治抹茶粉的精緻和菓子。"] ],
+    ["抹茶玉露珍珠鱗","#a9cf8f","#e6f2d8","#5f9e6e","matcha","pearl","圓滾滾的魚身呈現罕見的淡雅青綠與奶白漸層，立體晶瑩的珍珠鱗片在燈光下泛著溫潤微光，就像一顆裹著宇治抹茶粉的精緻和菓子。"],
+    ["提拉米蘇","#f7ead2","#e8c39a","#5a3822","tiramisu","ranchu","奶油白與可可褐交織的身軀層次分明，厚實蓬鬆的深棕色頭瘤就像撒滿無糖可可粉的馬斯卡彭乳酪，游動時沉穩憨厚，彷彿一塊在水中緩緩漂浮的義式提拉米蘇。"],
+    ["藍莓優格蝶尾","#d9c8f5","#f3ecff","#6b3fa0","blueberry","butterfly","夢幻的淡紫與乳白漸層魚身如同攪拌均勻的藍莓優格，寬大輕薄的蝶尾邊緣帶著深紫色暈染，在水中展開時宛如絲滑的優格醬汁與果醬波紋，清新又酸甜靈動。"] ],
   [ ["水晶球","#e8fbff","#bde0fe","#ffafcc","crystal","pearl","圓滾滾又晶瑩剔透的感覺，特別適合水泡眼或珍珠鱗。"],
     ["妖精","#d8f7e3","#ffc8dd","#2ec4b6","fairy","butterfly","輕盈靈動，很適合尾巴飄逸、游起來像在飛的品種。"],
     ["舒芙蕾","#fff3d6","#ffe5b4","#ffb26b","souffle","butterfly","蓬鬆軟綿綿的空氣感，適合尾巴又大又軟的蝶尾或獅頭。"],
@@ -2408,6 +2410,8 @@ function drawFish(ctx, sp, x, y, angle, len, t, silhouette){
   if (sp.pattern === "boba")     { bw = 14.0; bh = 12.9; }  /* 珍珠奶茶：圓鼓鼓的杯身肚 */
   if (sp.pattern === "tanghulu") { bw = 14.6; bh = 12.4; }  /* 糖葫蘆：短胖飽滿如串起的山楂 */
   if (sp.pattern === "takoyaki") { bw = 14.8; bh = 12.1; }  /* 章魚燒：圓滾滾的小丸子身 */
+  if (sp.pattern === "tiramisu") { bw = 15.0; bh = 12.6; }  /* 提拉米蘇：厚實蓬鬆的蛋糕身 */
+  if (sp.pattern === "blueberry") { bw = 15.6; bh = 10.8; }  /* 藍莓優格：絲滑柔軟的蝶尾身 */
 
   /* 鰭長：越稀有越飄逸；蘭壽／珍珠／水泡天生短尾 */
   var fin = [0.72, 0.92, 1.14, 1.22, 1.28, 1.42, 1.52, 1.6][cat];
@@ -2429,6 +2433,8 @@ function drawFish(ctx, sp, x, y, angle, len, t, silhouette){
   if (sp.pattern === "boba") fin *= 1.02;      /* 奶茶色薄紗尾 */
   if (sp.pattern === "tanghulu") fin *= 1.08;  /* 糖衣般亮晶晶的短尾 */
   if (sp.pattern === "takoyaki") fin *= 1.24;  /* 柴魚片般薄透蓬鬆的蝶尾 */
+  if (sp.pattern === "tiramisu") fin *= 0.96;  /* 提拉米蘇：短短圓圓的奶油尾 */
+  if (sp.pattern === "blueberry") fin *= 1.22;  /* 藍莓優格：寬大輕薄的蝶尾 */
   if (isPug) fin = 0.58;                 /* 楊巴：尾巴短小蓬鬆，不走飄逸路線 */
   if (isPiggy) fin *= 1.3;               /* 豚寶：薄紗蝴蝶般寬大輕盈的蝶尾 */
   var tailLen = 14.5 + 9.5 * fin;
@@ -2439,6 +2445,7 @@ function drawFish(ctx, sp, x, y, angle, len, t, silhouette){
   if (!silhouette && sp.name === "仙氣奶油蝶尾") finAlpha *= 0.85; /* 薄如白紗 */
   if (!silhouette && isPiggy) finAlpha *= 0.82; /* 豚寶鰭邊薄紗感 */
   if (!silhouette && sp.pattern === "takoyaki") finAlpha *= 0.85; /* 柴魚片鰭邊薄透感 */
+  if (!silhouette && sp.pattern === "blueberry") finAlpha *= 0.88; /* 優格醬汁般輕薄透亮 */
 
   var bodyC   = silhouette ? "#241a4d" : sp.body;
   var tailC   = silhouette ? "#241a4d" : sp.tail;
@@ -2451,6 +2458,8 @@ function drawFish(ctx, sp, x, y, angle, len, t, silhouette){
   if (sp.name === "布丁") freq = 8.2;              /* 布丁晃來晃去 */
   if (sp.pattern === "boba") freq = 7.0;           /* 珍珠在鮮奶裡歡快翻滾 */
   if (sp.pattern === "takoyaki") freq = 7.4;       /* 柴魚片受熱舞動 */
+  if (sp.pattern === "tiramisu") freq = 4.9;       /* 提拉米蘇沉穩憨厚，緩緩漂浮 */
+  if (sp.pattern === "blueberry") freq = 6.4;      /* 藍莓優格清新酸甜、靈動擺尾 */
   if (sp.name.indexOf("皮克西") === 0) freq = 9.2; /* 皮克西快速擺尾 */
   var wag = Math.sin(t * freq) * (isPug ? 0.22 : isPiggy ? 0.16 : cat < 2 ? 0.17 : (sp.name === "布丁" ? 0.22 : (cat === 3 ? 0.17 : 0.13)));
   var wave = Math.sin(t * freq - 1.3) * 2.4;      /* 尾鰭末端波浪 */
@@ -2514,13 +2523,13 @@ function drawFish(ctx, sp, x, y, angle, len, t, silhouette){
       brocade:["#d90429","#b01e32","#ffd166"], peony:["#f2b04a","#e4572e","#c1121f"],
       matcha:["#cde7b8","#eef7dc","#fffdf2"], goldleaf:["#fdf6e3","#f7ead0","#e9c46a"],
       boba:["#f7d9b0","#eec39a","#c98a4b"], tanghulu:["#fff5ec","#ffb3ba","#e63946"],
-      takoyaki:["#f7cf8f","#f2c078","#e0a458"]
+      takoyaki:["#f7cf8f","#f2c078","#e0a458"], blueberry:["#f6f0ff","#cdb4f0","#6b3fa0"]
     }[sp.pattern];
     if (craftFin){
       g.addColorStop(0, rgbaHex(craftFin[0], alpha));
       g.addColorStop(0.55, rgbaHex(craftFin[1], alpha * 0.9));
       /* 青花尾梢的靛青、錦緞鰭邊的金絲都要看得見，末端不淡出 */
-      g.addColorStop(1, rgbaHex(craftFin[2], alpha * (sp.pattern === "porcelain" || sp.pattern === "brocade" ? 0.92 : 0.5)));
+      g.addColorStop(1, rgbaHex(craftFin[2], alpha * (sp.pattern === "porcelain" || sp.pattern === "brocade" || sp.pattern === "blueberry" ? 0.92 : 0.5))); /* 藍莓優格鰭邊的深紫暈染也要看得見 */
       return g;
     }
     g.addColorStop(0, rgbaHex(tailC, alpha));
@@ -2533,6 +2542,9 @@ function drawFish(ctx, sp, x, y, angle, len, t, silhouette){
     if (sp.pattern === "brocade"){   /* 鰭邊鑲一縷金絲光暈 */
       ctx.strokeStyle = "rgba(255,209,102,.8)";
       ctx.lineWidth = 0.95;
+    } else if (sp.pattern === "blueberry"){   /* 蝶尾邊緣的深紫色暈染 */
+      ctx.strokeStyle = "rgba(107,63,160,.8)";
+      ctx.lineWidth = 1.05;
     } else {
       ctx.strokeStyle = "rgba(255,255,255,.38)";
       ctx.lineWidth = 0.65;
@@ -3206,6 +3218,74 @@ function drawFish(ctx, sp, x, y, angle, len, t, silhouette){
       ctx.restore();
       sparkle4(-bw * 0.2, -bh * 0.4, 2.3, "#ffe9a8", 0.4 + 0.4 * Math.abs(Math.sin(t * 3.4)));
     }
+    if (sp.pattern === "tiramisu"){
+      /* 提拉米蘇：奶油白與可可褐一層一層疊起來的蛋糕身，邊緣微微波浪像擠出的乳酪 */
+      var tiraLayers = [
+        [-1.15, -0.62, "#5a3822"],  /* 頂層：撒滿無糖可可粉 */
+        [-0.62, -0.18, "#fff8ea"],  /* 馬斯卡彭奶油層 */
+        [-0.18,  0.22, "#8a5a33"],  /* 浸了咖啡的手指餅乾層 */
+        [ 0.22,  0.62, "#fdf1dc"],  /* 第二層奶油 */
+        [ 0.62,  1.15, "#c98d54"]   /* 底層手指餅乾 */
+      ];
+      tiraLayers.forEach(function(ly, li){
+        ctx.fillStyle = ly[2];
+        ctx.beginPath();
+        ctx.moveTo(-bw * 1.05, ly[0] * bh);
+        for (var tx = 0; tx <= 6; tx++){
+          var txx = -bw * 1.05 + tx * bw * 0.35;
+          var tyy = ly[0] * bh + (li === 0 ? 0 : Math.sin(tx * 1.9 + li * 2.2) * bh * 0.045);
+          if (tx === 0) ctx.lineTo(txx, tyy); else ctx.quadraticCurveTo(txx - bw * 0.17, tyy + bh * 0.07, txx, tyy);
+        }
+        ctx.lineTo(bw * 1.05, ly[1] * bh);
+        ctx.lineTo(-bw * 1.05, ly[1] * bh);
+        ctx.closePath(); ctx.fill();
+      });
+      /* 可可粉灑在奶油層上的細碎斑點 */
+      ctx.fillStyle = "rgba(90,56,34,.55)";
+      [[-0.72,-0.42],[-0.38,-0.3],[-0.05,-0.46],[0.28,-0.32],[0.58,-0.44],[-0.55,0.42],[-0.12,0.36],[0.34,0.46],[0.66,0.38],[-0.28,0.52]].forEach(function(p, i){
+        ctx.beginPath(); ctx.arc(p[0] * bw, p[1] * bh, 0.75 + (i % 3) * 0.3, 0, Math.PI * 2); ctx.fill();
+      });
+      /* 頂層可可粉的霧面高光 */
+      ctx.fillStyle = "rgba(255,240,214,.28)";
+      ctx.beginPath(); ctx.ellipse(-bw * 0.18, -bh * 0.88, bw * 0.5, bh * 0.2, -0.1, 0, Math.PI * 2); ctx.fill();
+      sparkle4(-bw * 0.3, -bh * 0.4, 2.2, "#ffffff", 0.35 + 0.35 * Math.abs(Math.sin(t * 2.6)));
+    }
+    if (sp.pattern === "blueberry"){
+      /* 藍莓優格：乳白優格與淡紫果醬攪拌出的絲滑漩渦 */
+      blob(-bw * 0.5, -bh * 0.55, bh * 0.55, "#ffffff", 0.85, 1.2);
+      blob(bw * 0.25, bh * 0.55, bh * 0.52, "#fffafc", 0.9, 3.8);
+      blob(bw * 0.55, -bh * 0.45, bh * 0.4, "#efe6ff", 0.9, 5.4);
+      blob(-bw * 0.15, bh * 0.1, bh * 0.46, "#b794e0", 0.55, 2.6);
+      ctx.save();
+      ctx.lineCap = "round";
+      /* 果醬波紋：一道道深紫漩渦紋 */
+      [[-0.55,-0.15,0.34],[0.05,0.3,0.4],[0.42,-0.35,0.28]].forEach(function(p){
+        ctx.strokeStyle = "rgba(107,63,160,.55)"; ctx.lineWidth = 2.1;
+        ctx.beginPath();
+        ctx.arc(p[0] * bw, p[1] * bh, p[2] * bh, Math.PI * 0.15, Math.PI * 1.45);
+        ctx.stroke();
+        ctx.strokeStyle = "rgba(146,104,200,.5)"; ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(p[0] * bw, p[1] * bh, p[2] * bh * 0.58, Math.PI * 0.7, Math.PI * 2.05);
+        ctx.stroke();
+      });
+      /* 攪進優格裡的小藍莓粒 */
+      [[-0.68,0.42,2.3],[-0.22,-0.58,2.0],[0.3,0.08,2.4],[0.62,0.42,1.9],[-0.4,0.05,1.7]].forEach(function(p){
+        var bg2 = ctx.createRadialGradient(p[0] * bw - p[2] * 0.35, p[1] * bh - p[2] * 0.4, p[2] * 0.15, p[0] * bw, p[1] * bh, p[2]);
+        bg2.addColorStop(0, "#a583d9");
+        bg2.addColorStop(0.55, "#6b3fa0");
+        bg2.addColorStop(1, "#45256e");
+        ctx.fillStyle = bg2;
+        ctx.beginPath(); ctx.arc(p[0] * bw, p[1] * bh, p[2], 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "rgba(255,255,255,.9)";
+        ctx.beginPath(); ctx.arc(p[0] * bw - p[2] * 0.38, p[1] * bh - p[2] * 0.42, p[2] * 0.24, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.restore();
+      [[-0.45,-0.55],[0.15,-0.2],[0.55,0.3]].forEach(function(p, i){
+        sparkle4(p[0] * bw, p[1] * bh, 2.3, "#ffffff",
+                 0.5 + 0.5 * Math.abs(Math.sin(t * 3.4 + i * 2.0)));
+      });
+    }
 
     if (cat === 4){
       /* 甜夢系列專屬花紋 */
@@ -3360,11 +3440,11 @@ function drawFish(ctx, sp, x, y, angle, len, t, silhouette){
   /* ---------- 頭部特徵：蘭壽頭瘤／獅頭／紅帽 ---------- */
   if (isRanchu || sp.name === "舒芙蕾"){
     var wen = silhouette ? bodyC :
-      (sp.name === "布丁" ? "#b06a2c" : (sp.pattern === "tanghulu" ? "#e63946" : (sp.name === "舒芙蕾" ? "#fff6e0" :
-       (sp.name === "錦繡牡丹獅" ? "#cf2e2e" : mixHex(bodyC, "#ffffff", 0.14))))); /* 牡丹獅：朱紅肉瘤；糖葫蘆：豔紅糖衣頭 */
+      (sp.name === "布丁" ? "#b06a2c" : (sp.pattern === "tanghulu" ? "#e63946" : (sp.pattern === "tiramisu" ? "#5a3822" : (sp.name === "舒芙蕾" ? "#fff6e0" :
+       (sp.name === "錦繡牡丹獅" ? "#cf2e2e" : mixHex(bodyC, "#ffffff", 0.14)))))); /* 牡丹獅：朱紅肉瘤；糖葫蘆：豔紅糖衣頭；提拉米蘇：撒滿可可粉的深棕頭瘤 */
     var bumps = [[0.34,-0.86,0.34],[0.62,-0.72,0.4],[0.84,-0.38,0.42],
                  [0.88,0.08,0.4],[0.68,0.48,0.36],[0.4,0.66,0.3],[0.52,-0.3,0.38]];
-    var wenScale = sp.name === "錦繡牡丹獅" ? 1.24 : 1;  /* 飽滿如盛開牡丹 */
+    var wenScale = sp.name === "錦繡牡丹獅" ? 1.24 : (sp.pattern === "tiramisu" ? 1.18 : 1);  /* 飽滿如盛開牡丹；提拉米蘇厚實蓬鬆 */
     bumps.forEach(function(p){
       ctx.fillStyle = wen;
       ctx.beginPath(); ctx.arc(p[0] * bw, p[1] * bh, p[2] * bh * wenScale, 0, Math.PI * 2); ctx.fill();
@@ -3490,6 +3570,121 @@ function drawFish(ctx, sp, x, y, angle, len, t, silhouette){
       }
       ctx.restore();
     });
+  }
+
+  /* ---------- 提拉米蘇：頭上頂著一小塊提拉米蘇裝飾 ---------- */
+  if (sp.pattern === "tiramisu"){
+    if (!silhouette){
+      /* 頭瘤上灑落的可可粉 */
+      ctx.fillStyle = "rgba(46,28,16,.6)";
+      [[0.3,-1.02],[0.52,-1.12],[0.72,-0.98],[0.44,-0.88],[0.86,-0.72],[0.2,-0.8]].forEach(function(p, i){
+        ctx.beginPath(); ctx.arc(p[0] * bw, p[1] * bh, 0.7 + (i % 3) * 0.28, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+    ctx.save();
+    ctx.translate(bw * 0.4, -bh * 0.98);
+    ctx.rotate(-0.07 + Math.sin(t * 2.2) * 0.035); /* 跟著沉穩的游動輕輕晃 */
+    if (silhouette){
+      ctx.fillStyle = bodyC;
+      ctx.beginPath();
+      ctx.moveTo(-8, 6); ctx.lineTo(8, 6); ctx.lineTo(11, -6); ctx.lineTo(-5, -6); ctx.lineTo(-8, -2);
+      ctx.closePath(); ctx.fill();
+    } else {
+      /* 右側面：同一層一層，顏色深一階 */
+      var tiraSide = [[-6,-4.6,"#4a2c1a"],[-4.6,-2.6,"#e8dcc4"],[-2.6,-0.4,"#74481f"],[-0.4,1.8,"#e2d2b2"],[1.8,6,"#a8743c"]];
+      tiraSide.forEach(function(ly){
+        ctx.fillStyle = ly[2];
+        ctx.beginPath();
+        ctx.moveTo(8, ly[0] + 4); ctx.lineTo(11, ly[0]); ctx.lineTo(11, ly[1]); ctx.lineTo(8, ly[1] + 4);
+        ctx.closePath(); ctx.fill();
+      });
+      /* 正面：一層奶油、一層手指餅乾，層次分明 */
+      var tiraFront = [[-2,-0.6,"#5a3822"],[-0.6,1.4,"#fff8ea"],[1.4,3.4,"#8a5a33"],[3.4,5,"#fdf1dc"],[5,6.4,"#c98d54"]];
+      tiraFront.forEach(function(ly){
+        ctx.fillStyle = ly[2];
+        ctx.fillRect(-8, ly[0], 16, ly[1] - ly[0]);
+      });
+      /* 頂面：撒滿無糖可可粉 */
+      ctx.fillStyle = "#5a3822";
+      ctx.beginPath();
+      ctx.moveTo(-8, -2); ctx.lineTo(8, -2); ctx.lineTo(11, -6); ctx.lineTo(-5, -6);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "rgba(255,240,214,.3)";
+      [[-4,-4.6],[0,-3.4],[4.5,-4.8],[7,-3.2],[-1.5,-5.2]].forEach(function(p){
+        ctx.beginPath(); ctx.arc(p[0], p[1], 0.65, 0, Math.PI * 2); ctx.fill();
+      });
+      /* 頂上裝飾：一顆咖啡豆＋一片薄荷葉 */
+      ctx.save(); ctx.translate(1.2, -4.4); ctx.rotate(-0.5);
+      ctx.fillStyle = "#3d2314";
+      ctx.beginPath(); ctx.ellipse(0, 0, 2.3, 1.6, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "rgba(255,240,214,.75)"; ctx.lineWidth = 0.7;
+      ctx.beginPath(); ctx.moveTo(-1.9, 0); ctx.quadraticCurveTo(0, 0.9, 1.9, 0); ctx.stroke();
+      ctx.restore();
+      ctx.save(); ctx.translate(5.4, -4.9); ctx.rotate(0.55 + Math.sin(t * 2.2) * 0.06);
+      ctx.fillStyle = "#57a773";
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(2.6, -2.2, 5, -0.6);
+      ctx.quadraticCurveTo(2.8, 1.4, 0, 0);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "rgba(47,93,62,.8)"; ctx.lineWidth = 0.55;
+      ctx.beginPath(); ctx.moveTo(0.3, -0.1); ctx.quadraticCurveTo(2.6, -0.9, 4.6, -0.6); ctx.stroke();
+      ctx.restore();
+      /* 切片外框 */
+      ctx.strokeStyle = "rgba(90,56,34,.55)"; ctx.lineWidth = 0.75;
+      ctx.beginPath();
+      ctx.moveTo(-8, 6.4); ctx.lineTo(8, 6.4); ctx.lineTo(11, -6); ctx.lineTo(-5, -6); ctx.lineTo(-8, -2);
+      ctx.closePath(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(8, -2); ctx.lineTo(8, 6.4); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  /* ---------- 藍莓優格：頭上頂著新鮮藍莓 ---------- */
+  if (sp.pattern === "blueberry"){
+    ctx.save();
+    ctx.translate(bw * 0.42, -bh * 0.92);
+    ctx.rotate(Math.sin(t * 3.1) * 0.045); /* 跟著靈動的游動輕輕晃 */
+    if (!silhouette){
+      /* 藍莓後面襯一片薄荷葉 */
+      ctx.save(); ctx.translate(2.5, -3.4); ctx.rotate(-0.65 + Math.sin(t * 3.1) * 0.07);
+      ctx.fillStyle = "#57a773";
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(3.4, -3.0, 7, -1.2);
+      ctx.quadraticCurveTo(3.8, 1.8, 0, 0);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "rgba(47,93,62,.8)"; ctx.lineWidth = 0.6;
+      ctx.beginPath(); ctx.moveTo(0.4, -0.15); ctx.quadraticCurveTo(3.6, -1.2, 6.4, -1.1); ctx.stroke();
+      ctx.restore();
+    }
+    /* 三顆藍莓：中間最大，左右各一顆小的 */
+    [[-4.6, 1.2, 3.3], [4.4, 1.6, 3.7], [0, -1.6, 4.7]].forEach(function(b){
+      if (silhouette){
+        ctx.fillStyle = bodyC;
+        ctx.beginPath(); ctx.arc(b[0], b[1], b[2], 0, Math.PI * 2); ctx.fill();
+        return;
+      }
+      var bgr3 = ctx.createRadialGradient(b[0] - b[2] * 0.36, b[1] - b[2] * 0.42, b[2] * 0.14, b[0], b[1], b[2]);
+      bgr3.addColorStop(0, "#b79ae3");
+      bgr3.addColorStop(0.45, "#7a4fb0");
+      bgr3.addColorStop(1, "#45256e");
+      ctx.fillStyle = bgr3;
+      ctx.beginPath(); ctx.arc(b[0], b[1], b[2], 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "rgba(69,37,110,.55)"; ctx.lineWidth = 0.6; ctx.stroke();
+      /* 藍莓頂端的星形花萼 */
+      ctx.strokeStyle = "rgba(230,218,250,.9)"; ctx.lineWidth = 0.75;
+      for (var bs = 0; bs < 5; bs++){
+        var ba = bs / 5 * Math.PI * 2 - Math.PI / 2;
+        ctx.beginPath();
+        ctx.moveTo(b[0] + Math.cos(ba) * b[2] * 0.1, b[1] - b[2] * 0.42 + Math.sin(ba) * b[2] * 0.1);
+        ctx.lineTo(b[0] + Math.cos(ba) * b[2] * 0.34, b[1] - b[2] * 0.42 + Math.sin(ba) * b[2] * 0.34);
+        ctx.stroke();
+      }
+      ctx.fillStyle = "rgba(255,255,255,.92)";
+      ctx.beginPath(); ctx.arc(b[0] - b[2] * 0.4, b[1] - b[2] * 0.46, b[2] * 0.2, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.restore();
   }
 
   /* ---------- 楊巴：小垂耳＋柔柔的額頭摺痕 ---------- */
@@ -3971,6 +4166,8 @@ if (f.sp.name === "楊巴") f.angle += Math.sin(elapsed*6.4 + f.wob*3) * dt * 0.
 if (f.sp.name === "豚寶") f.angle += Math.sin(elapsed*5.2 + f.wob*3) * dt * 0.55; /* 豚寶搖著彈簧尾巴，呆萌地左右晃 */
 if (f.sp.pattern === "boba") f.angle += Math.sin(elapsed*5.6 + f.wob*3) * dt * 0.5; /* 珍珠奶茶圓肚皮一搖一晃 */
 if (f.sp.pattern === "takoyaki") f.angle += Math.sin(elapsed*6.8 + f.wob*3) * dt * 0.45; /* 章魚燒頂著柴魚片靈動搖曳 */
+if (f.sp.pattern === "tiramisu") f.angle += Math.sin(elapsed*2.2 + f.wob*3) * dt * 0.22; /* 提拉米蘇沉穩憨厚，像蛋糕在水中緩緩漂浮 */
+if (f.sp.pattern === "blueberry") f.angle += Math.sin(elapsed*4.6 + f.wob*3) * dt * 0.38; /* 藍莓優格清新酸甜，靈動地左右擺 */
 if (f.sp.name.indexOf("皮克西") === 0) f.angle += Math.sin(elapsed*3.4 + f.wob*4) * dt * 1.1; /* 皮克西靈活轉向 */
 if (f.sp.kind === "jelly") f.angle += Math.sin(elapsed*2.7 + f.wob*3) * dt * 1.7; /* 檸檬水母搖頭晃腦，漂移方向飄忽不定 */
 /* 閃電黑金魚：突然轉向竄游，方向完全猜不到 */
@@ -4061,6 +4258,7 @@ if (f.sp.name === "布丁") sp *= 0.92;
 if (f.sp.name === "楊巴") sp *= 0.8; /* 楊巴短圓肥厚又呆愣，逃跑也慢半拍 */
 if (f.sp.name === "豚寶") sp *= 0.86; /* 豚寶無辜呆萌，逃跑也慢半拍，但蝶尾還是飄得起來 */
 if (f.sp.pattern === "boba" || f.sp.pattern === "tanghulu") sp *= 0.9; /* 圓鼓鼓的美食魚逃跑慢半拍 */
+if (f.sp.pattern === "tiramisu") sp *= 0.87; /* 提拉米蘇厚實沉穩，逃跑更慢半拍 */
 if (f.sp.kind === "jelly") sp *= 0.72 + Math.max(0, Math.sin(elapsed*4.2 + f.wob)) * 0.62; /* 水母傘蓋一縮一放，一陣一陣往前漂 */
 if (f.dash > 0) sp *= f.sp.kind === "crab" ? 1.35 : 1.5 + f.sp.rank*0.18;
 sp = Math.min(sp, f.sp.kind === "lightning" ? 330 : 340);
