@@ -570,7 +570,7 @@ touch-action:pan-x pan-y; }
 .lb-modes{ display:flex; gap:10px; margin:4px 0 15px; }
   .lb-modes button{
     flex:1; border:1.5px solid var(--line); background:rgba(26,61,53,.82); color:var(--muted);
-    border-radius:14px 14px 9px 9px; padding:12px 6px; font-family:"LXGW WenKai TC","Noto Sans TC",serif; font-weight:700; font-size:17.5px;
+    border-radius:14px 14px 9px 9px; padding:12px 2px; font-family:"LXGW WenKai TC","Noto Sans TC",serif; font-weight:700; font-size:16.5px;
     transition:background .18s, color .18s;
   }
   .lb-modes button[aria-pressed="true"]{
@@ -822,7 +822,7 @@ touch-action:pan-x pan-y; }
             <li><b>魚網</b>是商店買的一次性道具（和可重複用的紙網不同），按魚池上方的「使用魚網」按鈕就能<b>抓起整個魚池的魚</b>，用完就沒了，留給夢幻、詩意、天氣、傳說魚出現時。</li>
             <li><b>魚飼料</b>也是商店的一次性道具（1150 金幣），按魚池上方的「撒魚飼料」撒下去，<b>立刻吸引 3 隻魚游進來</b>，接下來 <b>20 秒內新游進來的魚，稀有魚出現機率大增</b>（越稀有加成越多，傳說魚機率約變 3.5 倍）——撒完趕快撈，池裡的舊魚不會變，補進來的才是重點！生效中再撒一把可以延長。</li>
             <li>撈到的魚進圖鑑、賺金幣；<b>重複的魚可以賣掉</b>，換更耐用的紙網、魚網、魚飼料和漂亮魚缸。</li>
-            <li><b>分數排行榜</b>：限時狂熱和經典模式各有一張<b>前 50 名</b>榜。第一次進入遊戲先取暱稱（如果已經有人用過同一個暱稱，遊戲會先提醒你），之後撈完一局分數會<b>自動更新</b>排行榜，不用再按上傳；每人每張榜只占一名、保留最佳成績，前 50 名都是不同人。之後改暱稱，排行榜上原本的名字也會一起改成新的。到<b>「排行榜」</b>分頁看自己排第幾名，自己的名次會標「你」。</li>
+            <li><b>排行榜</b>：限時狂熱、經典模式和圖鑑收集各有一張<b>前 100 名</b>榜，圖鑑收集榜比的是收集到的魚種數。第一次進入遊戲先取暱稱（如果已經有人用過同一個暱稱，遊戲會先提醒你），之後撈完一局分數、圖鑑種數都會<b>自動更新</b>排行榜，不用再按上傳；每人每張榜只占一名、保留最佳成績，前 100 名都是不同人。之後改暱稱，排行榜上原本的名字也會一起改成新的。到<b>「排行榜」</b>分頁看自己排第幾名，自己的名次會標「你」。</li>
             <li>不用等玩完一局：隨時到<b>「分享魚缸」</b>分頁，選自己喜歡的魚和魚缸，複製文案或下載圖片分享到脆。</li>
             <li><b>魚缸自由裝潢</b>：到「裝潢寶箱」開<b>神秘寶箱</b>（第一次免費，之後越開越貴：550、750、1000、1250、1500，再之後每次漲 300），隨機解鎖 40 種裝飾——水草、石頭、貝殼、燈籠、燈光、氣泡六類，每類選 1 種自由搭配，圖鑑魚缸、結算和分享圖都會換上你的風格。圖鑑裡還會記下每種魚的<b>首次捕獲日期</b>。</li>
           </ol>
@@ -1006,12 +1006,13 @@ touch-action:pan-x pan-y; }
 
 <section id="view-rank" hidden>
     <div class="section-head">
-      <h2>分數排行榜</h2>
-      <p>兩個模式各取前 50 名。撈完一局分數會自動更新排行榜，不用按上傳；每人只占一名、保留最佳成績，前 50 名都是不同人。</p>
+      <h2>排行榜</h2>
+      <p>三張榜各取前 100 名：限時狂熱、經典模式比總分，圖鑑收集榜比收集到的魚種數。撈完一局、圖鑑有新魚時都會自動更新，不用按上傳；每人每張榜只占一名、保留最佳成績，前 100 名都是不同人。</p>
     </div>
     <div class="lb-modes" role="group" aria-label="選擇排行榜模式">
       <button id="lbModeTimed" aria-pressed="true">限時狂熱榜</button>
       <button id="lbModeClassic" aria-pressed="false">經典模式榜</button>
+      <button id="lbModeAlbum" aria-pressed="false">圖鑑收集榜</button>
     </div>
     <div class="lb-name-row">
       <label for="lbName">我的暱稱</label>
@@ -1024,9 +1025,9 @@ touch-action:pan-x pan-y; }
 <div class="lb-head" id="lbHead" aria-hidden="true" hidden>
       <span class="h-rank">名次</span>
       <span class="h-name">暱稱</span>
-      <span class="h-score">分數</span>
+      <span class="h-score" id="lbHeadScore">分數</span>
     </div>
-    <ol class="lb-list" id="lbList" aria-label="排行榜：名次、暱稱、分數"></ol>
+    <ol class="lb-list" id="lbList" aria-label="排行榜：名次、暱稱、成績"></ol>
     <p class="lb-mine-line" id="lbMine"></p>
     <div class="lb-refresh-row">
       <button class="btn ghost small" id="lbRefreshBtn">重新整理排行榜</button>
@@ -1112,7 +1113,7 @@ touch-action:pan-x pan-y; }
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="nameTitle" style="width:min(420px,100%)">
     <h2 id="nameTitle">先取個暱稱吧！</h2>
     <p class="sub">第一次來夜市撈金魚，先輸入你的暱稱。<br>
-      之後撈完一局，分數會自動用這個名字更新<br>排行榜（前 50 名），也能在排行榜分頁改名。</p>
+      之後撈完一局，分數和圖鑑種數會自動用這個名字<br>更新排行榜（前 100 名），也能在排行榜分頁改名。</p>
     <div class="name-form">
       <input id="firstName" maxlength="12" placeholder="輸入暱稱（最多 12 個字）" autocomplete="off" aria-label="你的暱稱" />
       <p class="name-warn" id="firstNameWarn" aria-live="polite" hidden></p>
@@ -1460,7 +1461,7 @@ function defaultState(){
            achievements:{}, mode:"timed", shareFish:null, shareTank:null,
            firstCaught:{}, decorsOwned:[], chestsOpened:0, resetAt:0, savedAt:0,
            playerName:"", nameSkipped:false, pendingScores:[], myRankKeys:[], lbRenamePending:false,
-           lbSubmitted:{ timed:{ name:"", score:0 }, classic:{ name:"", score:0 } },
+           lbSubmitted:{ timed:{ name:"", score:0 }, classic:{ name:"", score:0 }, album:{ name:"", score:0 } },
            decorEquipped:{ plant:null, stone:null, shell:null, lantern:null, light:null, bubble:null } };
 }
 function normalizeState(s){
@@ -1505,13 +1506,13 @@ if (typeof s.playerName !== "string") s.playerName = "";
   if (typeof s.lbRenamePending !== "boolean") s.lbRenamePending = false;
   if (!Array.isArray(s.pendingScores)) s.pendingScores = [];
   s.pendingScores = s.pendingScores.filter(function(p){
-    return p && (p.mode === "timed" || p.mode === "classic") && Number(p.score) > 0;
+    return p && (p.mode === "timed" || p.mode === "classic" || p.mode === "album") && Number(p.score) > 0;
   }).slice(-20);
   if (!Array.isArray(s.myRankKeys)) s.myRankKeys = [];
   s.myRankKeys = s.myRankKeys.filter(function(k){ return typeof k === "string"; }).slice(-100);
 
 if (!s.lbSubmitted || typeof s.lbSubmitted !== "object" || Array.isArray(s.lbSubmitted)) s.lbSubmitted = {};
-  ["timed", "classic"].forEach(function(m){
+  ["timed", "classic", "album"].forEach(function(m){
     var r = s.lbSubmitted[m];
     if (!r || typeof r !== "object" || typeof r.name !== "string") r = { name:"", score:0 };
     r.name = r.name.slice(0, 12);
@@ -1579,7 +1580,7 @@ function mergeSaveInto(t, s){
   if (!Array.isArray(t.myRankKeys)) t.myRankKeys = [];
   (s.myRankKeys || []).forEach(function(k){ if (t.myRankKeys.indexOf(k) < 0) t.myRankKeys.push(k); });
   if (!t.lbSubmitted || typeof t.lbSubmitted !== "object") t.lbSubmitted = {};
-  ["timed", "classic"].forEach(function(m){
+  ["timed", "classic", "album"].forEach(function(m){
     var a = t.lbSubmitted[m], b = s.lbSubmitted && s.lbSubmitted[m];
     if (b && (!a || (b.score || 0) > (a.score || 0))) t.lbSubmitted[m] = { name:b.name || "", score:b.score || 0 };
   });
@@ -6327,6 +6328,7 @@ askConfirm("用備份碼還原進度？",
 function(){
 mergeSaveInto(state, incoming);
 save(); updateStats(); updateHud();
+lbSyncAlbum();
 if (currentView === "album") renderAlbum();
 if (currentView === "shop") renderShop();
 if (currentView === "decor") renderDecor();
@@ -10538,7 +10540,7 @@ function lbCleanName(v){
   }
   return out.trim();
 }
-function lbModeLabel(mode){ return mode === "classic" ? "經典模式" : "限時狂熱"; }
+function lbModeLabel(mode){ return mode === "classic" ? "經典模式" : mode === "album" ? "圖鑑收集" : "限時狂熱"; }
 
 function lbNameKey(name){ return lbCleanName(name).toLowerCase(); }
 function lbSubmittedBest(mode, name){
@@ -10573,7 +10575,7 @@ function lbFetchTakenNames(force){
       })
       .catch(function(err){ if (timer) clearTimeout(timer); throw err; });
   }
-  lbTakenPromise = Promise.all([fetchMode("timed"), fetchMode("classic")])
+  lbTakenPromise = Promise.all([fetchMode("timed"), fetchMode("classic"), fetchMode("album")])
     .then(function(results){
       var taken = {};
       results.forEach(function(data){
@@ -10635,10 +10637,10 @@ function lbRenameOwnEntries(newName){
   function fetchMode(mode){
     return fetchJson(LB_BASE + "/" + mode + ".json?orderBy=%22score%22&limitToLast=1000");
   }
-  lbRenamePromise = Promise.all([fetchMode("timed"), fetchMode("classic")])
+  lbRenamePromise = Promise.all([fetchMode("timed"), fetchMode("classic"), fetchMode("album")])
     .then(function(results){
       var jobs = [];
-      ["timed", "classic"].forEach(function(mode, i){
+      ["timed", "classic", "album"].forEach(function(mode, i){
         var data = results[i];
         if (!data) return;
         Object.keys(data).forEach(function(k){
@@ -10671,7 +10673,7 @@ function lbRenameOwnEntries(newName){
 function lbHandleRename(oldName, newName){
   var oldKey = lbNameKey(oldName);
   if (oldKey){
-    if (state.lbSubmitted) ["timed", "classic"].forEach(function(m){
+    if (state.lbSubmitted) ["timed", "classic", "album"].forEach(function(m){
       var r = state.lbSubmitted[m];
       if (r && lbNameKey(r.name) === oldKey) r.name = newName;
     });
@@ -10754,7 +10756,7 @@ var bestByPerson = {};
 }
 function lbFetchBoard(mode){
 
-return fetch(LB_BASE + "/" + mode + ".json?orderBy=%22score%22&limitToLast=1000")
+return fetch(LB_BASE + "/" + mode + ".json?orderBy=%22score%22&limitToLast=5000")
     .then(function(res){
       if (!res.ok) throw new Error("lb " + res.status);
       return res.json();
@@ -10765,6 +10767,7 @@ return fetch(LB_BASE + "/" + mode + ".json?orderBy=%22score%22&limitToLast=1000"
         var r = data[key] || {};
         var score = Math.floor(Number(r.score) || 0);
         if (score <= 0) return;
+        if (mode === "album") score = Math.min(score, SPECIES.length);
         var row = { key: key, name: lbCleanName(r.name) || "匿名攤主", score: score,
                     caught: Math.max(0, Math.floor(Number(r.caught) || 0)),
                     ts: Number(r.ts) || 0 };
@@ -10785,8 +10788,46 @@ if (state.playerName){
           save();
         }
       }
-      return rows.slice(0, 50);
+      return rows.slice(0, 100);
     });
+}
+var lbAlbumSyncing = false;
+var lbAlbumSyncWaiters = [];
+function lbAlbumCount(){
+  return SPECIES.filter(function(sp){ return state.album[sp.id]; }).length;
+}
+function lbSyncAlbum(done){
+  var name = state.playerName;
+  if (!name || lbAlbumCount() <= 0){ if (done) done(false); return; }
+  if (lbAlbumSyncing){ if (done) lbAlbumSyncWaiters.push(done); return; }
+  lbAlbumSyncing = true;
+  function finish(ok, err){
+    lbAlbumSyncing = false;
+    var waiters = lbAlbumSyncWaiters; lbAlbumSyncWaiters = [];
+    if (done) done(ok, err);
+    waiters.forEach(function(w){ w(ok, err); });
+  }
+  function decide(){
+    if (lbNameKey(state.playerName) !== lbNameKey(name)){ finish(false); return; }
+    var count = lbAlbumCount();
+    if (count <= lbSubmittedBest("album", name)){ finish(false); return; }
+    var queued = state.pendingScores.some(function(p){
+      return p.mode === "album" && lbNameKey(p.name) === lbNameKey(name) && p.score >= count;
+    });
+    if (queued){ finish(false); return; }
+    var entry = { mode:"album", name:name, score:count, caught:count, ts:Date.now() };
+    lbPost(entry).then(function(key){
+      lbRememberKey(key);
+      lbRecordSubmitted(entry);
+      save();
+      finish(true);
+    }).catch(function(err){
+      lbQueue(entry);
+      finish(false, err);
+    });
+  }
+  if (lbSubmittedBest("album", name) > 0) decide();
+  else lbFetchBoard("album").then(decide).catch(decide);
 }
 function lbRenderRows(rows){
   var list = $("lbList");
@@ -10810,12 +10851,16 @@ function lbRenderRows(rows){
     var meta = document.createElement("span");
     meta.className = "lb-meta";
     var d = r.ts ? new Date(r.ts) : null;
-    meta.textContent = "撈到 " + r.caught + " 隻" +
-      (d && !isNaN(d.getTime()) ? "・" + (d.getMonth() + 1) + "/" + d.getDate() : "");
+    meta.textContent = lbMode === "album"
+      ? "完成度 " + Math.round(r.score / SPECIES.length * 100) + "%" +
+        (d && !isNaN(d.getTime()) ? "・" + (d.getMonth() + 1) + "/" + d.getDate() + " 達成" : "")
+      : "撈到 " + r.caught + " 隻" +
+        (d && !isNaN(d.getTime()) ? "・" + (d.getMonth() + 1) + "/" + d.getDate() : "");
     who.appendChild(nm); who.appendChild(meta);
     var sc = document.createElement("span");
     sc.className = "lb-score"; sc.textContent = r.score.toLocaleString();
-    var unit = document.createElement("small"); unit.textContent = " 分";
+    var unit = document.createElement("small");
+    unit.textContent = lbMode === "album" ? " / " + SPECIES.length + " 種" : " 分";
     sc.appendChild(unit);
     li.appendChild(rank); li.appendChild(who); li.appendChild(sc);
     list.appendChild(li);
@@ -10834,14 +10879,17 @@ function lbSaveName(v){
 function lbRenderMine(){
   $("lbMine").innerHTML =
     "我的最佳：限時狂熱 <b>" + state.bestScore.toLocaleString() + " 分</b>・經典模式 <b>" +
-    state.bestClassic.toLocaleString() + " 分</b>" +
+    state.bestClassic.toLocaleString() + " 分</b>・圖鑑收集 <b>" +
+    lbAlbumCount() + " / " + SPECIES.length + " 種</b>" +
     (state.pendingScores.length
-      ? "<br>有 " + state.pendingScores.length + " 筆分數還沒上傳成功，連上排行榜後會自動補上傳。"
+      ? "<br>有 " + state.pendingScores.length + " 筆成績還沒上傳成功，連上排行榜後會自動補上傳。"
       : "");
 }
 function renderRank(){
   $("lbModeTimed").setAttribute("aria-pressed", lbMode === "timed" ? "true" : "false");
   $("lbModeClassic").setAttribute("aria-pressed", lbMode === "classic" ? "true" : "false");
+  $("lbModeAlbum").setAttribute("aria-pressed", lbMode === "album" ? "true" : "false");
+  $("lbHeadScore").textContent = lbMode === "album" ? "圖鑑種數" : "分數";
   lbSyncNameInputs();
   lbRenderMine();
   lbLoadBoard();
@@ -10855,10 +10903,12 @@ function lbLoadBoard(){
   $("lbStatus").textContent = "排行榜載入中…";
   lbFlushPending(function(){
     lbRenderMine();
-
-if (state.lbRenamePending && state.playerName)
-      lbRenameOwnEntries(state.playerName).then(fetchBoard);
-    else fetchBoard();
+    lbSyncAlbum(function(){
+      lbRenderMine();
+      if (state.lbRenamePending && state.playerName)
+        lbRenameOwnEntries(state.playerName).then(fetchBoard);
+      else fetchBoard();
+    });
     function fetchBoard(){
     lbFetchBoard(mode).then(function(rows){
       lbLoading = false;
@@ -10866,8 +10916,10 @@ if (state.lbRenamePending && state.playerName)
       if (!rows.length){
         $("lbList").innerHTML = "";
         $("lbStatus").hidden = false;
-        $("lbStatus").textContent = "還沒有人上榜——" + lbModeLabel(mode) +
-          "第一名等你來拿！撈完一局分數會自動更新排行榜，用你的暱稱上榜。";
+        $("lbStatus").textContent = mode === "album"
+          ? "還沒有人上榜——圖鑑收集榜第一名等你來拿！取好暱稱後，圖鑑種數會自動更新上榜，不用按上傳。"
+          : "還沒有人上榜——" + lbModeLabel(mode) +
+            "第一名等你來拿！撈完一局分數會自動更新排行榜，用你的暱稱上榜。";
       } else {
         $("lbStatus").hidden = true;
         lbRenderRows(rows);
@@ -10878,13 +10930,14 @@ if (state.lbRenamePending && state.playerName)
       $("lbList").innerHTML = "";
       $("lbStatus").hidden = false;
       $("lbStatus").textContent = "目前連不上排行榜伺服器，請確認網路後按「重新整理排行榜」。" +
-        "你的分數不會不見：上傳失敗的分數會先存在這台裝置，連上後自動補上傳。";
+        "你的成績不會不見：上傳失敗的成績會先存在這台裝置，連上後自動補上傳。";
     });
     }
   });
 }
 $("lbModeTimed").addEventListener("click", function(){ lbMode = "timed"; sfx("pop"); renderRank(); });
 $("lbModeClassic").addEventListener("click", function(){ lbMode = "classic"; sfx("pop"); renderRank(); });
+$("lbModeAlbum").addEventListener("click", function(){ lbMode = "album"; sfx("pop"); renderRank(); });
 $("lbRefreshBtn").addEventListener("click", function(){ sfx("pop"); lbLoadBoard(); });
 $("lbName").addEventListener("change", function(){
   var oldName = state.playerName;
@@ -10892,7 +10945,7 @@ $("lbName").addEventListener("change", function(){
   var warn = $("lbNameWarn");
   warn.hidden = true; warn.textContent = "";
   if (!name) return;
-  if (lbNameKey(name) === lbNameKey(oldName)){ toast("暱稱已存好：" + name); return; }
+  if (lbNameKey(name) === lbNameKey(oldName)){ toast("暱稱已存好：" + name); lbSyncAlbum(); return; }
   function checkTaken(){
 
 lbNameTaken(name, true).then(function(taken){
@@ -10915,12 +10968,14 @@ toast("暱稱改好了，正在把排行榜上的舊名字一起改…");
       } else {
         toast("暱稱已存好：" + name);
       }
+      lbSyncAlbum();
       checkTaken();
     });
   } else {
 
 toast("暱稱已存好：" + name);
     lbRenameOwnEntries(name);
+    lbSyncAlbum();
     checkTaken();
   }
 });
@@ -10952,6 +11007,7 @@ function finishFirstName(name){
   lbSaveName(name);
   state.nameSkipped = false; save();
   lbRenameOwnEntries(name);
+  lbSyncAlbum();
   $("nameBack").hidden = true;
   updateStats();
   sfx("ding");
@@ -11058,6 +11114,7 @@ if (lbSubmittedBest(mode, name) > 0) decide();
   else lbFetchBoard(mode).then(decide).catch(decide);
 }
 function prepareLbSubmit(){
+  lbSyncAlbum();
   lbRound = { mode: game.mode, score: game.score, caught: game.caught.length };
   lbRoundDone = false;
   lbRoundEntryId = null;
@@ -11128,8 +11185,9 @@ btn.disabled = true; btn.textContent = "上傳中…";
     $("resLbRow").hidden = true;
     $("resLbStatus").textContent = "正在自動更新排行榜…";
 
-if (oldName && lbNameKey(oldName) !== lbNameKey(name)) lbHandleRename(oldName, name);
+    if (oldName && lbNameKey(oldName) !== lbNameKey(name)) lbHandleRename(oldName, name);
     else lbRenameOwnEntries(name);
+    lbSyncAlbum();
     lbAutoSubmitRound();
   }
   if (resNameConfirmedKey === lbNameKey(name)){ proceed(); return; }
@@ -11158,6 +11216,7 @@ $("resLbViewBtn").addEventListener("click", function(){
 
 function lbRetryPending(){
   lbFlushPending();
+  lbSyncAlbum();
   if (state.lbRenamePending && state.playerName) lbRenameOwnEntries(state.playerName);
 }
 setTimeout(lbRetryPending, 1500);
