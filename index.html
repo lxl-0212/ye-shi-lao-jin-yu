@@ -1034,7 +1034,7 @@ touch-action:pan-x pan-y; }
     </div>
   </section>
 
-<p class="foot">一般 → 少見 → 稀有 → 美食 → 甜夢 → 夢幻 → 詩意 → 天氣 → 傳說，再加上 5 種特殊彩蛋，集滿 77 種就是夜市傳說攤主！再開神秘寶箱集滿 40 種魚缸裝飾，打造只屬於你的魚缸。</p>
+<p class="foot">一般 → 少見 → 稀有 → 美食 → 甜夢 → 夢幻 → 詩意 → 天氣 → 傳說，再加上 5 種特殊彩蛋，集滿 80 種就是夜市傳說攤主！再開神秘寶箱集滿 40 種魚缸裝飾，打造只屬於你的魚缸。</p>
 </div>
 
 <div class="modal-back" id="resultBack" hidden>
@@ -1216,7 +1216,9 @@ var FISH_DATA = [
     ["章魚燒柴魚蝶尾","#c47a3a","#f2c078","#5a3421","takoyaki","butterfly","圓滾滾的焦糖褐色魚身上點綴著醬汁般的深棕與美乃滋奶白花紋，薄透蓬鬆的鰭邊如同受熱舞動的金黃柴魚片，在水波中輕盈搖曳、靈動十足。"],
     ["抹茶玉露珍珠鱗","#a9cf8f","#e6f2d8","#5f9e6e","matcha","pearl","圓滾滾的魚身呈現罕見的淡雅青綠與奶白漸層，立體晶瑩的珍珠鱗片在燈光下泛著溫潤微光，就像一顆裹著宇治抹茶粉的精緻和菓子。"],
     ["提拉米蘇","#f7ead2","#e8c39a","#5a3822","tiramisu","ranchu","奶油白與可可褐交織的身軀層次分明，厚實蓬鬆的深棕色頭瘤就像撒滿無糖可可粉的馬斯卡彭乳酪，游動時沉穩憨厚，彷彿一塊在水中緩緩漂浮的義式提拉米蘇。"],
-    ["藍莓優格蝶尾","#d9c8f5","#f3ecff","#6b3fa0","blueberry","butterfly","夢幻的淡紫與乳白漸層魚身如同攪拌均勻的藍莓優格，寬大輕薄的蝶尾邊緣帶著深紫色暈染，在水中展開時宛如絲滑的優格醬汁與果醬波紋，清新又酸甜靈動。"] ],
+    ["藍莓優格蝶尾","#d9c8f5","#f3ecff","#6b3fa0","blueberry","butterfly","夢幻的淡紫與乳白漸層魚身如同攪拌均勻的藍莓優格，寬大輕薄的蝶尾邊緣帶著深紫色暈染，在水中展開時宛如絲滑的優格醬汁與果醬波紋，清新又酸甜靈動。"],
+    ["波爾多紅絲絨","#8e1230","#c21847","#ff8fab","bordeaux","butterfly","魚身呈現如陳年波爾多紅酒般深邃濃郁的寶石紅，鱗片在光線折射下泛著溫潤的絲絨光澤，寬大薄透如紗的蝶尾隨水流優雅舒展，宛如紅酒在水晶高腳杯中輕輕晃動時留下的迷人酒痕與酒淚。"],
+    ["香草聖代水泡眼","#fff1cf","#ffe9b8","#d90429","vanillasundae","bubble","兩頰托著兩顆如融化香草奶昔般乳白透亮的飽滿水泡，魚身呈現溫柔的奶油黃與象牙白漸層，尾鰭末梢點綴著一抹櫻桃般的緋紅光澤，游水時水泡輕輕晃動，宛如一杯頂著紅櫻桃的復古香草聖代。"] ],
   [ ["水晶球","#e8fbff","#bde0fe","#ffafcc","crystal","pearl","圓滾滾又晶瑩剔透的感覺，特別適合水泡眼或珍珠鱗。"],
     ["妖精","#d8f7e3","#ffc8dd","#2ec4b6","fairy","butterfly","輕盈靈動，很適合尾巴飄逸、游起來像在飛的品種。"],
     ["舒芙蕾","#fff3d6","#ffe5b4","#ffb26b","souffle","butterfly","蓬鬆軟綿綿的空氣感，適合尾巴又大又軟的蝶尾或獅頭。"],
@@ -1253,7 +1255,8 @@ var FISH_DATA = [
     ["神話水泡眼","#fff5fb","#e3b8ff","#9d4edd","glow","bubble"],
     ["赤焰錦緞琉金","#b01e32","#d90429","#ffd166","brocade","ranchu","高聳圓潤的身軀披著一襲流光溢彩的絳紅長尾，鰭邊鑲著一縷淡淡的金絲光暈，在水中緩緩游弋時，如同舞動在宮燈下的華麗雲錦。"],
     ["錦繡牡丹獅","#e8a13a","#d64533","#c1121f","peony","ranchu","頭頂生著飽滿如盛開牡丹般的朱紅肉瘤，通體鱗片泛著絲綢般的暖金與正紅光澤，遊動時雍容華貴，宛如宮廷畫卷中躍水而出的富貴瑞獸。"],
-    ["黃帶魚","#f5f1e6","#e9c46a","#b7791f","goldribbon","ribbon","宛如一匹被裁成細長流蘇的頂級白銀錦緞，魚身光滑無鱗卻自帶絲綢光澤，長長的背鰭與胸鰭泛著溫潤的香檳金色，靜止懸浮時如同一道凝固在水中的金色閃電。"] ],
+    ["黃帶魚","#f5f1e6","#e9c46a","#b7791f","goldribbon","ribbon","宛如一匹被裁成細長流蘇的頂級白銀錦緞，魚身光滑無鱗卻自帶絲綢光澤，長長的背鰭與胸鰭泛著溫潤的香檳金色，靜止懸浮時如同一道凝固在水中的金色閃電。"],
+    ["碎鑽星河蝶尾","#eaf9ff","#cdeffd","#7fd4f7","diamondstar","butterfly","通體呈極致純淨的冰透琉璃色，鱗片如精密切割的鑽石切面般閃耀著冷冽璀璨的銀白光芒，寬大薄透如紗的蝶尾上灑滿細碎鑽粉，每一次擺動都彷彿在深邃水中撒下一片流動的星河。"] ],
   [ ["巨無霸錦鯉","#fff7ec","#ffb7a5","#e63946","koi","koi","紅白相間的優雅巨人，鰭像絲綢一樣飄。分數是全池最高之一，但重量一樣驚人：紙網撈一隻扣 130 耐久，夜市紙網（耐久 100）根本撈不起來，升級紙網或用魚網才行。"],
     ["閃電黑金魚","#17141f","#2b2438","#ffd43b","lightning","lightning","通體漆黑、身上有金色閃電紋，游速極快還會突然轉向。只在 60 秒限時挑戰出現，撈到牠 +5 秒！"],
     ["小綠龜","#57a773","#3d7a52","#2f5d3e","turtle","turtle","夜市撈烏龜攤的逃家小龜，划著四隻小腳慢慢游。撈到牠解鎖特殊成就「撈龜達人」。"],
@@ -2615,6 +2618,9 @@ var bw = 16, bh = 10.2;
   if (sp.pattern === "duskglow") { bw = 15.4; bh = 12.3; }
   if (sp.pattern === "thunder") { bw = 14.2; bh = 12.7; }
   if (sp.pattern === "rainbowtail") { bw = 15.6; bh = 10.6; }
+  if (sp.pattern === "bordeaux") { bw = 15.7; bh = 10.6; }
+  if (sp.pattern === "vanillasundae") { bw = 15.0; bh = 11.4; }
+  if (sp.pattern === "diamondstar") { bw = 15.9; bh = 10.3; }
   if (isGoldRibbon) { bw = 17.2; bh = 7.4; }
   if (isTilapia)    { bw = 15.8; bh = 12.9; }
 
@@ -2646,12 +2652,15 @@ var fin = [0.72, 0.92, 1.14, 1.22, 1.28, 1.42, 1.52, 1.56, 1.6][cat];
   if (sp.pattern === "duskglow") fin *= 1.15;
   if (sp.pattern === "thunder") fin *= 1.02;
   if (sp.pattern === "rainbowtail") fin *= 1.28;
+  if (sp.pattern === "bordeaux") fin *= 1.24;
+  if (sp.pattern === "vanillasundae") fin *= 1.1;
+  if (sp.pattern === "diamondstar") fin *= 1.32;
   if (isGoldRibbon) fin *= 1.05;
   if (isTilapia) fin = 0.92;
   if (isPug) fin = 0.58;
   if (isPiggy) fin *= 1.3;
   var tailLen = 14.5 + 9.5 * fin;
-  var spreadF = isGoldRibbon ? 0.46 : isTilapia ? 0.72 : isPug ? 0.72 : isPiggy ? 0.8 : sp.name === "仙氣奶油蝶尾" ? 0.8 : sp.pattern === "rainbowtail" ? 0.88 : sp.pattern === "aurora" ? 0.78 : isButterfly ? 0.68 : isRanchu ? 0.6 : chibi ? 0.56 : 0.6;
+  var spreadF = isGoldRibbon ? 0.46 : isTilapia ? 0.72 : isPug ? 0.72 : isPiggy ? 0.8 : sp.name === "仙氣奶油蝶尾" ? 0.8 : sp.pattern === "rainbowtail" ? 0.88 : sp.pattern === "diamondstar" ? 0.8 : sp.pattern === "bordeaux" ? 0.76 : sp.pattern === "aurora" ? 0.78 : isButterfly ? 0.68 : isRanchu ? 0.6 : chibi ? 0.56 : 0.6;
   var tailSpread = tailLen * spreadF;
   var finAlpha = silhouette ? 1 : [0.92, 0.88, 0.8, 0.75, 0.72, 0.62, 0.66, 0.7, 0.74][cat];
   if (!silhouette && sp.name === "金箋雲紗蝶") finAlpha *= 0.72;
@@ -2665,6 +2674,8 @@ var fin = [0.72, 0.92, 1.14, 1.22, 1.28, 1.42, 1.52, 1.56, 1.6][cat];
   if (!silhouette && sp.pattern === "snowfrost") finAlpha *= 0.85;
   if (!silhouette && sp.pattern === "aurora") finAlpha *= 0.92;
   if (!silhouette && sp.pattern === "rainbowtail") finAlpha *= 0.9;
+  if (!silhouette && sp.pattern === "bordeaux") finAlpha *= 0.94;
+  if (!silhouette && sp.pattern === "diamondstar") finAlpha *= 0.92;
 
 var bodyC   = silhouette ? "#241a4d" : sp.body;
   var tailC   = silhouette ? "#241a4d" : sp.tail;
@@ -2686,6 +2697,9 @@ var freq = isPug ? 8.2 : isPiggy ? 6.6 : cat < 2 ? 7.6 : (cat === 3 || cat === 4
   if (sp.pattern === "duskglow") freq = 4.8;
   if (sp.pattern === "thunder") freq = 5.6;
   if (sp.pattern === "rainbowtail") freq = 4.8;
+  if (sp.pattern === "bordeaux") freq = 5.9;
+  if (sp.pattern === "vanillasundae") freq = 6.2;
+  if (sp.pattern === "diamondstar") freq = 4.6;
   if (isGoldRibbon) freq = 4.3;
   if (isTilapia) freq = 4.5;
   if (sp.name.indexOf("皮克西") === 0) freq = 9.2;
@@ -2757,6 +2771,13 @@ function finGradient(x0, x1, alpha){
       g.addColorStop(1, rgbaHex("#f72585", alpha * 0.45));
       return g;
     }
+    if (sp.pattern === "vanillasundae"){
+      g.addColorStop(0, rgbaHex("#fff8e6", alpha));
+      g.addColorStop(0.68, rgbaHex("#ffe9b8", alpha * 0.92));
+      g.addColorStop(0.9, rgbaHex("#ffb7c9", alpha * 0.92));
+      g.addColorStop(1, rgbaHex("#e5385a", alpha * 0.95));
+      return g;
+    }
     if (sp.pattern === "rainbow"){
       g.addColorStop(0, rgbaHex("#ff5964", alpha));
       g.addColorStop(0.35, rgbaHex("#ffd166", alpha));
@@ -2782,13 +2803,15 @@ g.addColorStop(0, rgbaHex("#ffffff", alpha));
       goldribbon:["#fff8e6","#f0d48a","#c9972f"],
       skycloud:["#ffffff","#ffe9a8","#ffb703"], mistrain:["#ffffff","#d7e8e4","#8fb8b0"],
       snowfrost:["#ffffff","#eef6fb","#a8d0ea"], duskglow:["#ffd9a0","#ff8c69","#9775fa"],
-      thunder:["#c9d9e8","#7d93ad","#ffd43b"]
+      thunder:["#c9d9e8","#7d93ad","#ffd43b"],
+      bordeaux:["#8e1230","#4d0a1e","#a4133c"], vanillasundae:["#fff8e6","#ffe9b8","#d90429"],
+      diamondstar:["#ffffff","#cdeffd","#7fd4f7"]
     }[sp.pattern];
     if (craftFin){
       g.addColorStop(0, rgbaHex(craftFin[0], alpha));
       g.addColorStop(0.55, rgbaHex(craftFin[1], alpha * 0.9));
 
-g.addColorStop(1, rgbaHex(craftFin[2], alpha * (sp.pattern === "porcelain" || sp.pattern === "brocade" || sp.pattern === "blueberry" || sp.pattern === "goldribbon" || sp.pattern === "thunder" || sp.pattern === "duskglow" ? 0.94 : 0.5)));
+g.addColorStop(1, rgbaHex(craftFin[2], alpha * (sp.pattern === "porcelain" || sp.pattern === "brocade" || sp.pattern === "blueberry" || sp.pattern === "goldribbon" || sp.pattern === "thunder" || sp.pattern === "duskglow" || sp.pattern === "bordeaux" || sp.pattern === "vanillasundae" || sp.pattern === "diamondstar" ? 0.94 : 0.5)));
       return g;
     }
     g.addColorStop(0, rgbaHex(tailC, alpha));
@@ -2822,6 +2845,15 @@ g.addColorStop(1, rgbaHex(craftFin[2], alpha * (sp.pattern === "porcelain" || sp
     } else if (sp.pattern === "rainbowtail"){
       ctx.strokeStyle = "rgba(255,143,171,.7)";
       ctx.lineWidth = 0.9;
+    } else if (sp.pattern === "bordeaux"){
+      ctx.strokeStyle = "rgba(255,143,171,.85)";
+      ctx.lineWidth = 1.0;
+    } else if (sp.pattern === "vanillasundae"){
+      ctx.strokeStyle = "rgba(217,4,41,.55)";
+      ctx.lineWidth = 1.0;
+    } else if (sp.pattern === "diamondstar"){
+      ctx.strokeStyle = "rgba(255,255,255,.95)";
+      ctx.lineWidth = 1.05;
     } else {
       ctx.strokeStyle = "rgba(255,255,255,.38)";
       ctx.lineWidth = 0.65;
@@ -2924,7 +2956,7 @@ ctx.strokeStyle = "rgba(255,158,181,.78)";
     tailLobe( 1, 1.16, 0.62, finAlpha * 0.62);
   }
   if ((sp.name === "舒芙蕾" || sp.name === "妖精" || sp.name.indexOf("奧菲莉亞") === 0 ||
-       sp.name === "仙氣奶油蝶尾" || sp.name === "金箋雲紗蝶" || sp.name === "赤焰錦緞琉金" || isPiggy || sp.pattern === "skycloud" || sp.pattern === "aurora" || sp.pattern === "rainbowtail" || sp.pattern === "duskglow") && !silhouette){
+       sp.name === "仙氣奶油蝶尾" || sp.name === "金箋雲紗蝶" || sp.name === "赤焰錦緞琉金" || isPiggy || sp.pattern === "skycloud" || sp.pattern === "aurora" || sp.pattern === "rainbowtail" || sp.pattern === "duskglow" || sp.pattern === "bordeaux" || sp.pattern === "diamondstar") && !silhouette){
     tailLobe(-1, 1.22, 1.05, finAlpha * 0.45);
     tailLobe( 1, 1.22, 1.05, finAlpha * 0.45);
     tailLobe(-1, 1.1, 0.78, finAlpha * 0.55);
@@ -3067,6 +3099,47 @@ ctx.save();
       ctx.fillRect(-1.5, -0.8, 3, 1.6);
       ctx.restore();
     });
+  }
+  if (!silhouette && sp.pattern === "diamondstar"){
+    [[-0.3,-0.6],[-0.5,0.35],[-0.68,-0.85],[-0.85,0.6],[-1.0,-0.3],[-0.42,0.85],[-1.12,0.08],[-0.62,-0.1]].forEach(function(p, i){
+      var fx = -bw + p[0] * tailLen * 0.85, fy = p[1] * tailSpread * 0.62 + wave * 0.4;
+      ctx.save();
+      ctx.globalAlpha = 0.45 + 0.55 * Math.abs(Math.sin(t * 4.2 + i * 1.9));
+      ctx.fillStyle = i % 3 === 0 ? "#ffffff" : (i % 3 === 1 ? "#bde6fb" : "#ffe9a8");
+      ctx.translate(fx, fy);
+      var sr3 = 2.0 + (i % 3) * 0.8;
+      ctx.beginPath();
+      ctx.moveTo(0, -sr3);
+      ctx.quadraticCurveTo(0, 0, sr3, 0);
+      ctx.quadraticCurveTo(0, 0, 0, sr3);
+      ctx.quadraticCurveTo(0, 0, -sr3, 0);
+      ctx.quadraticCurveTo(0, 0, 0, -sr3);
+      ctx.fill();
+      ctx.restore();
+    });
+    ctx.save();
+    ctx.fillStyle = "#ffffff";
+    [[-0.38,-0.25],[-0.58,0.55],[-0.78,-0.5],[-0.95,0.3],[-1.08,-0.65],[-0.48,-0.95]].forEach(function(p, i){
+      ctx.globalAlpha = 0.4 + 0.6 * Math.abs(Math.sin(t * 5.0 + i * 2.3));
+      ctx.beginPath();
+      ctx.arc(-bw + p[0] * tailLen * 0.85, p[1] * tailSpread * 0.62 + wave * 0.4, 1.05, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.restore();
+  }
+  if (!silhouette && sp.pattern === "bordeaux"){
+    ctx.save();
+    [[-0.45,-0.55],[-0.7,0.4],[-0.92,-0.3],[-0.6,0.8]].forEach(function(p, i){
+      var fx = -bw + p[0] * tailLen * 0.85, fy = p[1] * tailSpread * 0.6 + wave * 0.4;
+      ctx.globalAlpha = 0.5 + 0.5 * Math.abs(Math.sin(t * 3.4 + i * 2.0));
+      ctx.fillStyle = "#ff8fab";
+      ctx.beginPath();
+      ctx.moveTo(fx, fy - 2.4);
+      ctx.quadraticCurveTo(fx + 1.5, fy + 0.6, fx, fy + 1.9);
+      ctx.quadraticCurveTo(fx - 1.5, fy + 0.6, fx, fy - 2.4);
+      ctx.fill();
+    });
+    ctx.restore();
   }
   if (!silhouette && sp.pattern === "porcelain"){
 
@@ -3318,7 +3391,7 @@ ctx.bezierCurveTo(bw * 0.7, bh * 0.9, bw * 0.95, bh * 0.54, bw * 0.98, bh * 0.02
     skg.addColorStop(0.66, "#8fd0f5");
     skg.addColorStop(1, "#3a86c8");
     ctx.fillStyle = skg;
-  } else if (["creamveil","porcelain","brocade","peony","matcha","goldleaf","boba","tanghulu","takoyaki","goldribbon","jadefin","mistrain","snowfrost","aurora","duskglow","thunder","rainbowtail"].indexOf(sp.pattern) >= 0){
+  } else if (["creamveil","porcelain","brocade","peony","matcha","goldleaf","boba","tanghulu","takoyaki","goldribbon","jadefin","mistrain","snowfrost","aurora","duskglow","thunder","rainbowtail","bordeaux","vanillasundae","diamondstar"].indexOf(sp.pattern) >= 0){
     var craftBody = {
       creamveil:["#fffdf6","#fff3e2","#ffd9e4"], porcelain:["#ffffff","#fdfbf5","#e8eef7"],
       brocade:["#e5383b","#b01e32","#7f1d2d"], peony:["#f6c453","#e88f3a","#c1442e"],
@@ -3330,7 +3403,9 @@ ctx.bezierCurveTo(bw * 0.7, bh * 0.9, bw * 0.95, bh * 0.54, bw * 0.98, bh * 0.02
       mistrain:["#f2f6f4","#c3d5d1","#8aa8a2"], snowfrost:["#ffffff","#f4f8fb","#d9e8f2"],
       aurora:["#232c63","#141b45","#070b26"], duskglow:["#ffb26b","#e4572e","#7b4b94"],
       thunder:["#8aa3ba","#4a6178","#2c3e52"],
-      rainbowtail:["rgba(255,255,255,.96)","rgba(224,247,255,.85)","rgba(255,214,232,.7)"]
+      rainbowtail:["rgba(255,255,255,.96)","rgba(224,247,255,.85)","rgba(255,214,232,.7)"],
+      bordeaux:["#8e1230","#4d0a1e","#2a040f"], vanillasundae:["#fffdf4","#fff1cf","#ffe3a3"],
+      diamondstar:["rgba(255,255,255,.98)","rgba(234,249,255,.92)","rgba(168,216,245,.78)"]
     }[sp.pattern];
     var cbg = ctx.createLinearGradient(bw, -bh, -bw, bh);
     cbg.addColorStop(0, craftBody[0]); cbg.addColorStop(0.52, craftBody[1]); cbg.addColorStop(1, craftBody[2]);
@@ -3689,6 +3764,104 @@ blob(-bw * 0.5, -bh * 0.45, bh * 0.52, "#c1442e", 0.7, 1.1);
       [[-0.55,-0.55],[0.0,0.1],[0.5,-0.3]].forEach(function(p, i){
         sparkle4(p[0] * bw, p[1] * bh, 2.4, "#ffffff", 0.5 + 0.5 * Math.abs(Math.sin(t * 3.3 + i * 2.2)));
       });
+    }
+if (sp.pattern === "bordeaux"){
+      blob(-bw * 0.55, bh * 0.42, bh * 0.52, "#4d0a1e", 0.62, 0.9);
+      blob(bw * 0.42, -bh * 0.58, bh * 0.42, "#8e1230", 0.4, 4.2);
+      blob(-bw * 0.1, -bh * 0.35, bh * 0.46, "#6d0d26", 0.55, 2.6);
+      ctx.save(); ctx.rotate(-0.34);
+      var velvet = ctx.createLinearGradient(-bw, 0, bw, 0);
+      velvet.addColorStop(0, "rgba(255,143,171,0)");
+      velvet.addColorStop(0.4, "rgba(255,143,171,.34)");
+      velvet.addColorStop(0.55, "rgba(255,214,224,.2)");
+      velvet.addColorStop(0.7, "rgba(255,143,171,.18)");
+      velvet.addColorStop(1, "rgba(255,143,171,0)");
+      ctx.fillStyle = velvet; ctx.fillRect(-bw, -bh * 1.3, bw * 2, bh * 2.6);
+      ctx.restore();
+      ctx.save();
+      ctx.lineCap = "round";
+      [[-0.62,-0.62,-0.5,0.28],[-0.2,-0.72,-0.1,0.18],[0.24,-0.66,0.32,0.12],[0.58,-0.5,0.62,0.22]].forEach(function(p){
+        ctx.strokeStyle = "rgba(255,183,197,.5)"; ctx.lineWidth = 1.7;
+        ctx.beginPath();
+        ctx.moveTo(p[0] * bw, p[1] * bh);
+        ctx.quadraticCurveTo((p[0] + p[2]) / 2 * bw + 2.2, (p[1] + p[3]) / 2 * bh, p[2] * bw, p[3] * bh);
+        ctx.stroke();
+        ctx.fillStyle = "rgba(255,214,224,.85)";
+        ctx.beginPath();
+        ctx.moveTo(p[2] * bw, p[3] * bh - 2.2);
+        ctx.quadraticCurveTo(p[2] * bw + 1.4, p[3] * bh + 0.8, p[2] * bw, p[3] * bh + 1.9);
+        ctx.quadraticCurveTo(p[2] * bw - 1.4, p[3] * bh + 0.8, p[2] * bw, p[3] * bh - 2.2);
+        ctx.fill();
+      });
+      ctx.restore();
+      [[-0.48,-0.45],[0.02,0.42],[0.46,-0.3]].forEach(function(p, i){
+        sparkle4(p[0] * bw, p[1] * bh, 2.5, "#ffd6e0",
+                 0.5 + 0.5 * Math.abs(Math.sin(t * 3.1 + i * 2.1)));
+      });
+    }
+    if (sp.pattern === "vanillasundae"){
+      blob(-bw * 0.48, -bh * 0.52, bh * 0.52, "#ffffff", 0.9, 1.3);
+      blob(bw * 0.2, bh * 0.52, bh * 0.52, "#fff8e6", 0.92, 3.7);
+      blob(bw * 0.56, -bh * 0.45, bh * 0.4, "#ffffff", 0.95, 5.3);
+      blob(-bw * 0.15, bh * 0.08, bh * 0.46, "#ffe9b8", 0.6, 2.5);
+      ctx.save();
+      ctx.lineCap = "round";
+      [[-0.5,-0.12,0.34],[0.08,0.32,0.4],[0.44,-0.34,0.27]].forEach(function(p){
+        ctx.strokeStyle = "rgba(232,184,96,.55)"; ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        ctx.arc(p[0] * bw, p[1] * bh, p[2] * bh, Math.PI * 0.15, Math.PI * 1.5);
+        ctx.stroke();
+        ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(p[0] * bw, p[1] * bh, p[2] * bh * 0.58, Math.PI * 0.7, Math.PI * 2.05);
+        ctx.stroke();
+      });
+      ctx.fillStyle = "rgba(122,82,40,.55)";
+      [[-0.66,0.4],[-0.3,-0.58],[0.02,-0.05],[0.34,0.55],[0.62,-0.15],[-0.45,0.62]].forEach(function(p, i){
+        ctx.save();
+        ctx.translate(p[0] * bw, p[1] * bh); ctx.rotate(i * 1.2);
+        ctx.fillRect(-1.15, -0.45, 2.3, 0.9);
+        ctx.restore();
+      });
+      ctx.restore();
+      [[-0.42,-0.52],[0.18,-0.18],[0.52,0.32]].forEach(function(p, i){
+        sparkle4(p[0] * bw, p[1] * bh, 2.3, "#ffffff",
+                 0.5 + 0.5 * Math.abs(Math.sin(t * 3.3 + i * 2.0)));
+      });
+    }
+    if (sp.pattern === "diamondstar"){
+      ctx.save();
+      var facets = [
+        [[-0.92,-0.3],[-0.45,-0.78],[-0.2,-0.25],[-0.55,0.25]],
+        [[-0.45,-0.78],[0.05,-0.92],[0.28,-0.35],[-0.2,-0.25]],
+        [[0.05,-0.92],[0.6,-0.7],[0.72,-0.15],[0.28,-0.35]],
+        [[-0.55,0.25],[-0.2,-0.25],[0.28,-0.35],[0.1,0.3],[-0.3,0.62]],
+        [[0.28,-0.35],[0.72,-0.15],[0.62,0.45],[0.1,0.3]],
+        [[-0.92,-0.3],[-0.55,0.25],[-0.3,0.62],[-0.78,0.55]],
+        [[-0.3,0.62],[0.1,0.3],[0.62,0.45],[0.25,0.88]]
+      ];
+      facets.forEach(function(f, fi){
+        ctx.fillStyle = fi % 3 === 0 ? "rgba(255,255,255,.5)" : (fi % 3 === 1 ? "rgba(168,216,245,.34)" : "rgba(255,214,232,.3)");
+        ctx.beginPath();
+        f.forEach(function(p, pi){
+          if (pi === 0) ctx.moveTo(p[0] * bw, p[1] * bh);
+          else ctx.lineTo(p[0] * bw, p[1] * bh);
+        });
+        ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.lineWidth = 0.8; ctx.stroke();
+      });
+      ctx.restore();
+      [[-0.68,-0.5],[-0.28,0.35],[0.12,-0.58],[0.48,0.18],[-0.45,-0.05],[0.66,-0.42],[0.0,0.62],[-0.8,0.42]].forEach(function(p, i){
+        sparkle4(p[0] * bw, p[1] * bh, 2.2 + (i % 3) * 0.8, i % 3 === 2 ? "#ffe9a8" : "#ffffff",
+                 0.5 + 0.5 * Math.abs(Math.sin(t * 4.4 + i * 1.8)));
+      });
+      ctx.save();
+      ctx.fillStyle = "#ffffff";
+      [[-0.58,-0.68],[-0.12,-0.3],[0.34,-0.72],[0.58,0.55],[-0.38,0.72],[0.22,0.05]].forEach(function(p, i){
+        ctx.globalAlpha = 0.45 + 0.55 * Math.abs(Math.sin(t * 5.2 + i * 2.4));
+        ctx.beginPath(); ctx.arc(p[0] * bw, p[1] * bh, 1.05, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.restore();
     }
 if (sp.pattern === "boba"){
 
@@ -4070,9 +4243,9 @@ if (sp.pattern === "star"){
       });
     }
 
-ctx.fillStyle = "rgba(255,255,255,.34)";
+ctx.fillStyle = sp.pattern === "bordeaux" ? "rgba(255,183,197,.16)" : "rgba(255,255,255,.34)";
     ctx.beginPath(); ctx.ellipse(bw * 0.08, -bh * 0.62, bw * 0.52, bh * 0.3, -0.12, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "rgba(255,255,255,.2)";
+    ctx.fillStyle = sp.pattern === "bordeaux" ? "rgba(255,183,197,.08)" : "rgba(255,255,255,.2)";
     ctx.beginPath(); ctx.ellipse(bw * 0.1, bh * 0.62, bw * 0.55, bh * 0.34, 0, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
 
@@ -4132,19 +4305,25 @@ ctx.strokeStyle = "rgba(255,183,197,.75)"; ctx.lineWidth = 0.8;
 
 if (isBubble){
     [-1, 1].forEach(function(dir){
-      var bx = bw * 0.42, by = dir * bh * 0.92, br2 = bh * (sp.name === "泡影" ? 0.74 : (sp.name === "泡泡" || sp.pattern === "mistrain" ? 0.72 : (cat >= 7 ? 0.66 : 0.6)));
+      var bx = bw * 0.42, by = dir * bh * 0.92, br2 = bh * (sp.name === "泡影" ? 0.74 : (sp.name === "泡泡" || sp.pattern === "mistrain" || sp.pattern === "vanillasundae" ? 0.72 : (cat >= 7 ? 0.66 : 0.6)));
       if (silhouette){
         ctx.fillStyle = bodyC;
         ctx.beginPath(); ctx.arc(bx, by, br2, 0, Math.PI * 2); ctx.fill();
         return;
       }
       var bgr = ctx.createRadialGradient(bx - br2 * 0.35, by - br2 * 0.4, br2 * 0.12, bx, by, br2);
-      bgr.addColorStop(0, "rgba(255,255,255,.88)");
-      bgr.addColorStop(0.45, rgbaHex(accentC, 0.28));
-      bgr.addColorStop(1, rgbaHex(accentC, 0.5));
+      if (sp.pattern === "vanillasundae"){
+        bgr.addColorStop(0, "rgba(255,255,255,.96)");
+        bgr.addColorStop(0.45, "rgba(255,241,207,.82)");
+        bgr.addColorStop(1, "rgba(255,217,160,.88)");
+      } else {
+        bgr.addColorStop(0, "rgba(255,255,255,.88)");
+        bgr.addColorStop(0.45, rgbaHex(accentC, 0.28));
+        bgr.addColorStop(1, rgbaHex(accentC, 0.5));
+      }
       ctx.fillStyle = bgr;
       ctx.beginPath(); ctx.arc(bx, by, br2, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = rgbaHex(accentC, 0.75); ctx.lineWidth = 0.85; ctx.stroke();
+      ctx.strokeStyle = sp.pattern === "vanillasundae" ? "rgba(232,184,96,.85)" : rgbaHex(accentC, 0.75); ctx.lineWidth = 0.85; ctx.stroke();
       ctx.fillStyle = "rgba(255,255,255,.95)";
       ctx.beginPath(); ctx.arc(bx - br2 * 0.36, by - br2 * 0.42, br2 * 0.2, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.arc(bx + br2 * 0.3, by + br2 * 0.34, br2 * 0.1, 0, Math.PI * 2); ctx.fill();
@@ -4333,6 +4512,161 @@ ctx.strokeStyle = "rgba(230,218,250,.9)"; ctx.lineWidth = 0.75;
     ctx.restore();
   }
 
+if (sp.pattern === "bordeaux"){
+    ctx.save();
+    ctx.translate(bw * 0.4, -bh * 0.8);
+    ctx.rotate(-0.06 + Math.sin(t * 2.6) * 0.055);
+    ctx.scale(1.16, 1.16);
+    if (silhouette){
+      ctx.fillStyle = bodyC;
+      ctx.beginPath();
+      ctx.moveTo(-5.6, -13.2);
+      ctx.bezierCurveTo(-5.8, -7.5, -3.4, -4.6, 0, -4.4);
+      ctx.bezierCurveTo(3.4, -4.6, 5.8, -7.5, 5.6, -13.2);
+      ctx.closePath(); ctx.fill();
+      ctx.fillRect(-0.8, -4.6, 1.6, 5.4);
+      ctx.beginPath(); ctx.ellipse(0, 1.4, 4.6, 1.5, 0, 0, Math.PI * 2); ctx.fill();
+    } else {
+      ctx.fillStyle = "rgba(255,255,255,.28)";
+      ctx.beginPath(); ctx.ellipse(0, 1.4, 4.6, 1.5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 0.85; ctx.stroke();
+      ctx.strokeStyle = "rgba(255,255,255,.92)"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(0, -4.4); ctx.lineTo(0, 0.9); ctx.stroke();
+      ctx.fillStyle = "rgba(255,255,255,.16)";
+      ctx.beginPath();
+      ctx.moveTo(-5.6, -13.2);
+      ctx.bezierCurveTo(-5.8, -7.5, -3.4, -4.6, 0, -4.4);
+      ctx.bezierCurveTo(3.4, -4.6, 5.8, -7.5, 5.6, -13.2);
+      ctx.closePath(); ctx.fill();
+      var wine = ctx.createLinearGradient(0, -11.5, 0, -4.6);
+      wine.addColorStop(0, "#c21847");
+      wine.addColorStop(0.55, "#8e1230");
+      wine.addColorStop(1, "#5c0a20");
+      ctx.fillStyle = wine;
+      ctx.beginPath();
+      ctx.moveTo(-5.15, -10.9);
+      ctx.quadraticCurveTo(0, -9.9 + Math.sin(t * 3.4) * 0.45, 5.15, -10.9);
+      ctx.bezierCurveTo(5.3, -7.6, 3.2, -5.0, 0, -4.85);
+      ctx.bezierCurveTo(-3.2, -5.0, -5.3, -7.6, -5.15, -10.9);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "rgba(255,183,197,.75)";
+      ctx.beginPath(); ctx.ellipse(0, -10.75 + Math.sin(t * 3.4) * 0.2, 4.4, 0.85, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,.95)"; ctx.lineWidth = 0.95;
+      ctx.beginPath();
+      ctx.moveTo(-5.6, -13.2);
+      ctx.bezierCurveTo(-5.8, -7.5, -3.4, -4.6, 0, -4.4);
+      ctx.bezierCurveTo(3.4, -4.6, 5.8, -7.5, 5.6, -13.2);
+      ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(0, -13.2, 5.6, 1.25, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.lineWidth = 1.15;
+      ctx.beginPath();
+      ctx.moveTo(-3.9, -12.2);
+      ctx.quadraticCurveTo(-4.5, -8.6, -2.7, -6.1);
+      ctx.stroke();
+      ctx.fillStyle = "rgba(255,255,255,.95)";
+      ctx.beginPath(); ctx.arc(3.6, -11.8, 0.85, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+if (sp.pattern === "vanillasundae"){
+    ctx.save();
+    ctx.translate(bw * 0.4, -bh * 0.9);
+    ctx.rotate(Math.sin(t * 3.0) * 0.04);
+    if (silhouette){
+      ctx.fillStyle = bodyC;
+      ctx.beginPath(); ctx.ellipse(0, 1.2, 6.4, 3.4, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(0.4, -4.2, 4.6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = bodyC; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(0.8, -8.2); ctx.quadraticCurveTo(2.6, -11.5, 5.6, -12.2); ctx.stroke();
+    } else {
+      ctx.fillStyle = "#ffffff";
+      [[-3.6,1.8,3.4],[0,0.6,4.0],[3.6,1.8,3.4],[0,2.6,4.4]].forEach(function(p){
+        ctx.beginPath(); ctx.ellipse(p[0], p[1], p[2], p[2] * 0.72, 0, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.strokeStyle = "rgba(232,184,96,.65)"; ctx.lineWidth = 0.7;
+      ctx.beginPath(); ctx.arc(0, 1.2, 4.6, Math.PI * 0.15, Math.PI * 0.85); ctx.stroke();
+      ctx.save(); ctx.translate(3.4, -7.6); ctx.rotate(0.55 + Math.sin(t * 3.0) * 0.06);
+      ctx.fillStyle = "#57a773";
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(2.8, -2.4, 5.4, -0.8);
+      ctx.quadraticCurveTo(3.0, 1.4, 0, 0);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "rgba(47,93,62,.8)"; ctx.lineWidth = 0.55;
+      ctx.beginPath(); ctx.moveTo(0.3, -0.1); ctx.quadraticCurveTo(2.8, -1.0, 4.9, -0.8); ctx.stroke();
+      ctx.restore();
+      ctx.strokeStyle = "#7a4a21"; ctx.lineWidth = 1.45;
+      ctx.beginPath();
+      ctx.moveTo(0.8, -8.0);
+      ctx.quadraticCurveTo(2.4, -11.4, 5.8, -12.0);
+      ctx.stroke();
+      var cherry = ctx.createRadialGradient(-1.2, -6.2, 0.8, 0.4, -4.2, 4.8);
+      cherry.addColorStop(0, "#ff8fab");
+      cherry.addColorStop(0.42, "#e5385a");
+      cherry.addColorStop(1, "#a4133c");
+      ctx.fillStyle = cherry;
+      ctx.beginPath(); ctx.arc(0.4, -4.2, 4.6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "rgba(140,18,48,.55)"; ctx.lineWidth = 0.7; ctx.stroke();
+      ctx.fillStyle = "rgba(255,255,255,.95)";
+      ctx.beginPath(); ctx.ellipse(-1.3, -6.3, 1.55, 0.95, -0.55, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(2.2, -2.4, 0.7, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+if (sp.pattern === "diamondstar"){
+    ctx.save();
+    ctx.translate(bw * 0.4, -bh * 0.84);
+    ctx.rotate(-0.05 + Math.sin(t * 2.4) * 0.045);
+    ctx.scale(1.22, 1.22);
+    if (silhouette){
+      ctx.fillStyle = bodyC;
+      ctx.beginPath();
+      ctx.moveTo(-6.2, -8.6); ctx.lineTo(6.2, -8.6); ctx.lineTo(0, 1.6);
+      ctx.closePath(); ctx.fill();
+    } else {
+      var gemTop = [[-6.2,-8.6],[-3.4,-11.6],[3.4,-11.6],[6.2,-8.6]];
+      ctx.fillStyle = "#eaf9ff";
+      ctx.beginPath();
+      gemTop.forEach(function(p, i){ if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]); });
+      ctx.closePath(); ctx.fill();
+      [[-6.2,-8.6,0,1.6,-3.4,-8.6,"#7fd4f7"],[-3.4,-8.6,0,1.6,0,-8.6,"#eaf9ff"],[0,-8.6,0,1.6,3.4,-8.6,"#a8d8f5"],[3.4,-8.6,0,1.6,6.2,-8.6,"#4cc9f0"]].forEach(function(f){
+        ctx.fillStyle = f[6];
+        ctx.beginPath();
+        ctx.moveTo(f[0], f[1]); ctx.lineTo(f[2], f[3]); ctx.lineTo(f[4], f[5]);
+        ctx.closePath(); ctx.fill();
+      });
+      ctx.strokeStyle = "rgba(90,180,230,.95)"; ctx.lineWidth = 0.95;
+      ctx.beginPath();
+      ctx.moveTo(-6.2, -8.6); ctx.lineTo(-3.4, -11.6); ctx.lineTo(3.4, -11.6); ctx.lineTo(6.2, -8.6); ctx.lineTo(0, 1.6);
+      ctx.closePath(); ctx.stroke();
+      ctx.lineWidth = 0.7;
+      ctx.beginPath();
+      ctx.moveTo(-6.2, -8.6); ctx.lineTo(6.2, -8.6);
+      ctx.moveTo(-3.4, -11.6); ctx.lineTo(-3.4, -8.6); ctx.lineTo(0, 1.6);
+      ctx.moveTo(3.4, -11.6); ctx.lineTo(3.4, -8.6); ctx.lineTo(0, 1.6);
+      ctx.moveTo(0, -8.6); ctx.lineTo(0, 1.6);
+      ctx.stroke();
+      ctx.fillStyle = "rgba(255,255,255,.95)";
+      ctx.beginPath(); ctx.ellipse(-2.4, -9.8, 1.7, 0.8, -0.4, 0, Math.PI * 2); ctx.fill();
+      [[-8.6,-12.4,3.2],[8.8,-11.2,2.7],[0,-15.2,2.4]].forEach(function(p, i){
+        ctx.save();
+        ctx.globalAlpha = 0.5 + 0.5 * Math.abs(Math.sin(t * 4.6 + i * 2.1));
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.moveTo(p[0], p[1] - p[2]);
+        ctx.quadraticCurveTo(p[0], p[1], p[0] + p[2], p[1]);
+        ctx.quadraticCurveTo(p[0], p[1], p[0], p[1] + p[2]);
+        ctx.quadraticCurveTo(p[0], p[1], p[0] - p[2], p[1]);
+        ctx.quadraticCurveTo(p[0], p[1], p[0], p[1] - p[2]);
+        ctx.fill();
+        ctx.restore();
+      });
+    }
+    ctx.restore();
+  }
+
 if (isPug){
     function pugEar(ex, ey, ew, eh, sway, dark){
       ctx.save();
@@ -4496,7 +4830,8 @@ ctx.strokeStyle = "rgba(84,56,42,.55)"; ctx.lineWidth = 1.0;
       if (sp.name === "抹茶玉露珍珠鱗") eyeR *= 1.12;
       if (isGoldRibbon) eyeR *= 1.05;
       if (isTilapia) eyeR *= 1.14;
-      if (sp.pattern === "snowfrost" || sp.pattern === "mistrain" || sp.pattern === "rainbowtail") eyeR *= 1.1;
+      if (sp.pattern === "snowfrost" || sp.pattern === "mistrain" || sp.pattern === "rainbowtail" || sp.pattern === "vanillasundae") eyeR *= 1.1;
+      if (sp.pattern === "diamondstar") eyeR *= 1.08;
       var exx = bw * 0.6, eyy = -bh * 0.2;
 
 ctx.fillStyle = isTilapia ? "#8a5a44" : darkBody || cat >= 2 ? accentC : "#7a3b12";
@@ -4537,6 +4872,9 @@ var blushA = [0.52, 0.38, 0.2, 0.42, 0.36, 0.24, 0.22, 0.17, 0.12][cat];
     if (sp.pattern === "duskglow") blushA = 0.18;
     if (sp.pattern === "aurora") blushA = 0.08;
     if (sp.pattern === "thunder") blushA = 0.06;
+    if (sp.pattern === "bordeaux") blushA = 0.12;
+    if (sp.pattern === "vanillasundae") blushA = 0.46;
+    if (sp.pattern === "diamondstar") blushA = 0.14;
     if (slim || isTelescope || sp.name === "曜石" || sp.name === "朝露") blushA = 0;
     if (blushA > 0){
       ctx.save();
