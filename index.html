@@ -653,6 +653,19 @@ touch-action:pan-x pan-y; }
   .share-empty b{ color:var(--gold); }
   .share-quick{ display:flex; gap:9px; flex-wrap:wrap; }
 
+  .lb-ghost-badge{ display:inline-block; vertical-align:2px; margin-left:7px; font-size:11px; font-weight:900;
+    background:linear-gradient(90deg,#8f7bff,#59d8ff); color:#141b42; border-radius:999px; padding:2px 9px; }
+  .ghost-stage{ border-radius:18px; overflow:hidden; margin-top:6px;
+    background:radial-gradient(120% 130% at 50% 30%, #3d3488 0%, #232c5c 52%, #10163c 100%);
+    border:1.5px solid rgba(159,140,255,.6); }
+  .ghost-stage canvas{ display:block; width:100%; height:auto; }
+  .lb-diamond-badge{ display:inline-block; vertical-align:2px; margin-left:7px; font-size:11px; font-weight:900;
+    background:linear-gradient(90deg,#ffffff,#a8dcff 55%,#7fd4f7); color:#123a5c; border-radius:999px; padding:2px 9px; }
+  .diamond-stage{ border-radius:18px; overflow:hidden; margin-top:6px;
+    background:radial-gradient(120% 130% at 50% 30%, #2a5a8c 0%, #1a3568 52%, #0c1c42 100%);
+    border:1.5px solid rgba(168,220,255,.65); }
+  .diamond-stage canvas{ display:block; width:100%; height:auto; }
+
 .lb-modes{ display:flex; gap:10px; margin:4px 0 15px; }
   .lb-modes button{
     flex:1; display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.25;
@@ -706,6 +719,13 @@ touch-action:pan-x pan-y; }
   .lb-row.top1 .lb-score{ color:#a96f12; }
   .lb-row.top1 .lb-score small{ color:#8a6d3b; }
   .lb-row.mine{ border-color:rgba(255,143,171,.8); background:rgba(255,143,171,.15); }
+  .lb-row.cutoff-before{ position:relative; margin-top:14px; }
+  .lb-row.cutoff-before::before{
+    content:""; position:absolute; left:6px; right:6px; top:-12px;
+    border-top:2.5px dashed rgba(253,246,224,.75);
+  }
+  .lb-row.cutoff-timed::before{ border-top-color:#a78bff; }
+  .lb-row.cutoff-classic::before{ border-top-color:#8fe3f5; }
   .lb-rank{
     flex:none; width:34px; height:34px; border-radius:50%; display:flex; align-items:center;
     justify-content:center; font-family:"LXGW WenKai TC","Noto Sans TC",serif; font-weight:700;
@@ -850,9 +870,9 @@ touch-action:pan-x pan-y; }
 
 <div class="stats" aria-label="我的狀態">
     <span class="chip"><svg class="coin-fish" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><defs><linearGradient id="coinFishGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffeeb0"/><stop offset=".55" stop-color="#ffc94d"/><stop offset="1" stop-color="#e8930c"/></linearGradient></defs><path d="M12.5 12C8 7 4.5 4.6 1.6 3.2c1.2 3.4 1.6 6.2 2.6 8.8-1 2.6-1.4 5.4-2.6 8.8 2.9-1.4 6.4-3.8 10.9-8.8Z" fill="#ff9e6e" opacity=".92"/><path d="M15.5 5.2C17.6 2.2 21.6 1 25 2.6c-2.8.6-5.4 1.7-7.2 3.6Z" fill="#ff9e6e" opacity=".9"/><path d="M10.8 12c0-5.3 5-8.8 11.4-8.8 6.2 0 11 3.9 11 8.8s-4.8 8.8-11 8.8c-6.4 0-11.4-3.5-11.4-8.8Z" fill="url(#coinFishGold)" stroke="#a85e08" stroke-width="1.1"/><ellipse cx="21.6" cy="12" rx="8.7" ry="6.5" fill="none" stroke="#b45309" stroke-width="1.15" stroke-dasharray="2.1 1.7" opacity=".6"/><rect x="17.9" y="10.2" width="3.6" height="3.6" rx=".7" fill="#7c3f0a" stroke="#ffe9a8" stroke-width=".7"/><path d="M24.6 15.2c-1.7 2.5-4 3.9-6.4 4.2 1.2-2.3 3.2-4 6.4-4.2Z" fill="#ff8a5c" opacity=".92"/><path d="M13.6 9.4c1.2 1.6 1.2 3.6 0 5.2M15.8 17.6c1.4.9 3 1.2 4.6.9" fill="none" stroke="#c77414" stroke-width="1" stroke-linecap="round" opacity=".75"/><circle cx="28.4" cy="10.2" r="1.75" fill="#3b1d0e"/><circle cx="28.9" cy="9.6" r=".55" fill="#fff"/><path d="M31.9 13.6c-.7.7-1.6.9-2.4.6" fill="none" stroke="#a85e08" stroke-width="1" stroke-linecap="round"/></svg>金幣 <b id="statCoins">0</b></span>
-    <span class="chip blue">圖鑑 <b id="statAlbum">0 / 53</b></span>
+    <span class="chip blue">圖鑑 <b id="statAlbum">0 / 82</b></span>
     <span class="chip pink">持有金魚 <b id="statOwned">0</b> 隻</span>
-    <span class="chip">最佳分數 <b id="statBest">0</b></span>
+    <span class="chip"><span id="statBestLab">狂熱最佳</span> <b id="statBest">0</b></span>
     <button class="chip sound-btn" id="musicToggle" aria-pressed="true" aria-label="背景音樂開關">♪ 音樂 <b id="musicState">開</b></button>
     <button class="chip sound-btn" id="sfxToggle" aria-pressed="true" aria-label="音效開關">音效 <b id="sfxState">開</b></button>
   </div>
@@ -894,7 +914,7 @@ touch-action:pan-x pan-y; }
                 <b>限時狂熱</b><span>60 秒挑戰，閃電黑金魚只在這裡出現</span><span class="best" id="bestTimed"></span>
               </button>
               <button class="mode-card" id="modeClassic" aria-pressed="false">
-                <b>經典模式</b><span>只有 8 支紙網，修網小螃蟹會來幫忙</span><span class="best" id="bestClassic"></span>
+                <b>經典模式</b><span>只有 8 支紙網，修網小螃蟹有機會來幫忙</span><span class="best" id="bestClassic"></span>
               </button>
             </div>
             <button class="btn big" id="startBtn">開始撈魚</button>
@@ -908,17 +928,17 @@ touch-action:pan-x pan-y; }
           <ol class="howto">
             <li><b>按住拖曳</b>把紙網移到金魚下方（手機上網子會在手指上方，不會被擋住）。</li>
             <li><b>放開手指</b>就是撈起的瞬間，魚越靠近網心越容易成功，一次最多撈 3 隻！</li>
-            <li><b>兩種模式</b>：限時狂熱 60 秒、紙網破了換新網；經典模式只有 <b>8 支紙網</b>，全破就結算比總分。</li>
+            <li><b>兩種模式</b>：限時狂熱 60 秒、紙網破了換新網；經典模式只有 <b>8 支紙網</b>，全破就結算比總分（也可以提前結算）。</li>
             <li>紙網泡水越久越<b>半透明</b>，邊緣裂痕越來越多、快破時會<b>微微發紅閃爍</b>警告你。</li>
             <li><b>水阻物理</b>：在水裡拖越快阻力越大、紙網越容易撕破，還會嚇跑稀有魚——慢慢平移靠近，再快準狠放開撈起。</li>
-            <li><b>特殊訪客</b>：巨無霸錦鯉分數超高但超重，<b>撈一隻扣紙網耐久 130</b>，基本款夜市紙網耐久只有 100，撈不起來還會直接破掉——先升級紙網，或用魚網抓牠。<b>閃電黑金魚只在 60 秒限時挑戰出現</b>，游超快又會突然轉向，撈到 <b>+5 秒</b>；<b>經典模式</b>則有可愛的<b>修網小螃蟹</b>橫著走來幫忙，撈到<b>修復紙網耐久 +15，可以超過原本上限</b>；偶爾還有小綠龜游過，撈到解鎖特殊成就！另外小心亮晶晶的<b>檸檬水母</b>：牠像一杯滋滋冒泡的夏日冰鎮汽水，搖頭晃腦地漂過來，<b>撈到會扣 1500 分，本局金幣再扣 600</b>；整局結算時金幣如果是負數，差額會從之前存的金幣扣除（扣到 0 為止）——看到牠就繞開，別讓汽水泡泡沖走你的分數和存款！</li>
-            <li><b>越稀有的魚越會逃、越會離場</b>：稀有魚會突然加速竄開，美食和甜夢魚更靈活，夢幻、詩意、天氣和傳說魚警覺範圍最大，還會之字形閃躲。而且魚進池<b>超過 5 秒後就可能自己游出畫面</b>，越稀有越容易離開——看到「要游走了！」就趕快攔截，游出池邊前都還撈得到，來不及就用魚網一網打盡，別再慢慢等牠自己送上門！</li>
-            <li><b>魚網</b>是商店買的一次性道具（和可重複用的紙網不同），按魚池上方的「使用魚網」按鈕就能<b>抓起整個魚池的魚</b>，用完就沒了，留給夢幻、詩意、天氣、傳說魚出現時。</li>
-            <li><b>魚飼料</b>也是商店的一次性道具（1150 金幣），按魚池上方的「撒魚飼料」撒下去，<b>立刻吸引 3 隻魚游進來</b>，接下來 <b>20 秒內新游進來的魚，稀有魚出現機率大增</b>（越稀有加成越多，傳說魚機率約變 3.5 倍）——撒完趕快撈，池裡的舊魚不會變，補進來的才是重點！生效中再撒一把可以延長。</li>
+            <li><b>特殊訪客</b>：巨無霸錦鯉分數超高但超重，<b>用紙網撈牠那一下至少扣耐久 130</b>，基本款夜市紙網耐久只有 100，耐久不足時撈不起來、紙網還會直接破掉——先升級紙網，或用魚網抓牠。<b>閃電黑金魚只在 60 秒限時挑戰出現</b>，游超快又會突然轉向，撈到 <b>+5 秒</b>；<b>經典模式</b>則有機會遇到可愛的<b>修網小螃蟹</b>橫著走來幫忙，撈到<b>修復紙網耐久 +15，可以超過原本上限</b>；偶爾還有小綠龜游過，第一次撈到解鎖特殊成就！另外小心亮晶晶的<b>檸檬水母</b>：<b>撈到會扣 1500 分，本局金幣再扣 600</b>；整局結算時金幣如果是負數，差額會從之前存的金幣扣除（扣到 0 為止）——看到牠就繞開，別讓汽水泡泡沖走你的分數和存款！</li>
+            <li><b>越稀有的魚越會逃、越會離場</b>：稀有魚會突然加速竄開，美食和甜夢魚更靈活，夢幻、詩意、天氣和傳說魚警覺範圍最大，還會之字形閃躲。而且魚進池<b>超過 5 秒後就可能自己游出畫面</b>，越稀有越容易離開——稀有以上的魚要離開時會跳出「要游走了！」提示，看到就趕快攔截，牠還在池邊附近時都還撈得到，來不及就用魚網一網打盡，別再慢慢等牠自己送上門！</li>
+            <li><b>魚網</b>是商店買的一次性道具（和可重複用的紙網不同），按魚池上方的「使用魚網」按鈕就能<b>抓起整個魚池的魚</b>（不用擲成功率，連巨無霸錦鯉也抓得起來、不扣紙網耐久），用完就沒了，留給夢幻、詩意、天氣、傳說魚出現時。注意：池裡有檸檬水母時牠也會一起被抓，照樣扣 1500 分和 600 金幣，按下去之前遊戲會先提醒你確認。</li>
+            <li><b>魚飼料</b>也是商店的一次性道具（1150 金幣），按魚池上方的「撒魚飼料」撒下去，<b>立刻吸引 3 隻魚游進來</b>（池裡已經很滿時補進來的會少一點），接下來 <b>20 秒內新游進來的一般金魚，稀有魚出現機率大增</b>（越稀有加成越多，傳說魚機率約變 3.4 倍；特殊訪客不吃這個加成）——撒完趕快撈，池裡的舊魚不會變，補進來的才是重點！生效中再撒一把可以延長，但生效時間最多累積到 40 秒。</li>
             <li>撈到的魚進圖鑑、賺金幣；<b>重複的魚可以賣掉</b>，換更耐用的紙網、魚網、魚飼料和漂亮魚缸。</li>
-            <li><b>排行榜</b>：限時狂熱、經典模式和圖鑑收集各有一張<b>前 100 名</b>榜，圖鑑收集榜比的是收集到的魚種數。第一次進入遊戲先取暱稱（如果已經有人用過同一個暱稱，遊戲會先提醒你），之後撈完一局分數、圖鑑種數都會<b>自動更新</b>排行榜，不用再按上傳；每人每張榜只占一名、保留最佳成績，前 100 名都是不同人。之後改暱稱，排行榜上原本的名字也會一起改成新的。到<b>「排行榜」</b>分頁看自己排第幾名，自己的名次會標「你」。</li>
-            <li>不用等玩完一局：隨時到<b>「分享魚缸」</b>分頁，選自己喜歡的魚和魚缸，複製文案或下載圖片分享到脆。</li>
-            <li><b>魚缸自由裝潢</b>：到「裝潢寶箱」開<b>神秘寶箱</b>（第一次免費，之後越開越貴：550、750、1000、1250、1500，再之後每次漲 300），隨機解鎖 40 種裝飾——水草、石頭、貝殼、燈籠、燈光、氣泡六類，每類選 1 種自由搭配，圖鑑魚缸、結算和分享圖都會換上你的風格。圖鑑裡還會記下每種魚的<b>首次捕獲日期</b>。</li>
+            <li><b>排行榜</b>：限時狂熱、經典模式和圖鑑收集各有一張<b>前 100 名</b>榜，圖鑑收集榜比的是收集到的魚種數。第一次進入遊戲先取暱稱（檢查到已經有人用過同一個暱稱時，遊戲會提醒你確認），之後撈完一局，分數大於 0 且超過自己最佳時會<b>自動更新</b>排行榜，圖鑑種數增加時也會自動更新；每個暱稱在每張榜只占一名、保留最佳成績，所以前 100 名都是不同暱稱。之後改暱稱，這台裝置上傳過的成績會一起改成新名字。</li>
+            <li><b>排行榜限定獎勵</b>：限時狂熱榜<b>前 10 名</b>每週可領<b>「鬼火蘭壽」</b>（會吐鬼火泡泡），經典模式榜<b>前 10 名</b>每週可領<b>「碎鑽星河蝶尾」</b>（會吐小鑽石）。兩隻魚池裡撈不到、不可販售；每週一 00:00 後第一次打開遊戲時依當下榜單確認發放，同一週只發一次、錯過不補發，隔週再進前 10 名可再領一隻。獎勵認暱稱，記得先取好。</li>
+            <li><b>魚缸自由裝潢</b>：到「裝潢寶箱」開<b>神秘寶箱</b>（第一次免費，之後越開越貴），隨機解鎖 40 種裝飾——水草、石頭、貝殼、燈籠、燈光、氣泡六類，每類選 1 種自由搭配，圖鑑魚缸、結算和分享圖都會換上你的風格。</li>
           </ol>
         </div>
         <div class="card">
@@ -970,7 +990,7 @@ touch-action:pan-x pan-y; }
     </div>
     <div class="bulk-bar">
       <div>
-        <div class="bt">賣掉所有重複的魚</div>
+        <div class="bt">賣掉重複的魚（限定獎勵不可販售，不在內）</div>
         <div class="bs" id="bulkInfo"></div>
       </div>
       <button class="btn" id="bulkSellBtn">一鍵賣多餘</button>
@@ -987,11 +1007,11 @@ touch-action:pan-x pan-y; }
     <div class="shop-grid" id="bigNetShop"></div>
     <div class="cat-head"><h3>紙網升級</h3><span class="prog">可重複使用，耐久越高一局能撈越久</span><span class="rule"></span></div>
     <div class="shop-grid" id="netShop"></div>
-    <div class="cat-head"><h3>漂亮魚缸</h3><span class="prog">結算和圖鑑都會換上新魚缸</span><span class="rule"></span></div>
+    <div class="cat-head"><h3>漂亮魚缸</h3><span class="prog">結算和圖鑑都會換上新魚缸（分享魚缸可在分享頁另選）</span><span class="rule"></span></div>
     <div class="shop-grid" id="tankShop"></div>
     <p class="foot">小提示：重複撈到的魚去「圖鑑」賣掉，存金幣的速度會快很多。<br>
       進度會自動存在這個瀏覽器裡；換瀏覽器或換連結（脆內建／外部瀏覽器）不會自動同步，建議固定用同一個連結玩，也可以到遊戲頁「存檔備份」複製備份碼存好，被重置時貼回來還原。<br>
-      <button class="reset-link" id="resetBtn">清除全部進度（金幣、圖鑑、裝備）</button></p>
+      <button class="reset-link" id="resetBtn">清除全部本機進度（金幣、圖鑑、裝備）</button></p>
   </section>
 
 <section id="view-decor" hidden>
@@ -1059,7 +1079,7 @@ touch-action:pan-x pan-y; }
 <section id="view-share" hidden>
     <div class="section-head">
       <h2>分享我的魚缸</h2>
-      <p>不用等玩完一局，隨時選喜歡的魚和魚缸，分享到脆。</p>
+      <p>不用先玩完一局，沒在撈魚時隨時選喜歡的魚和魚缸，分享到脆。</p>
     </div>
     <div class="tank-scene share-preview" id="shareTankScene">
       <canvas id="shareTank" width="640" height="380"></canvas>
@@ -1101,7 +1121,7 @@ touch-action:pan-x pan-y; }
 <section id="view-rank" hidden>
     <div class="section-head">
       <h2>排行榜</h2>
-      <p>三張榜各取前 100 名：限時狂熱、經典模式比總分，圖鑑收集榜比收集到的魚種數。撈完一局、圖鑑有新魚時都會自動更新，不用按上傳；每人每張榜只占一名、保留最佳成績，前 100 名都是不同人。</p>
+      <p>三張榜各顯示前 100 名：限時狂熱、經典模式比總分，圖鑑收集榜比收集到的魚種數。撈完一局分數大於 0 且超過自己最佳、或圖鑑有新魚時，都會自動更新，不用按上傳；每個暱稱在每張榜只占一名、保留最佳成績，前 100 名都是不同暱稱。限時狂熱榜前 10 名每週可領限定金魚「鬼火蘭壽」，經典模式榜前 10 名每週可領限定金魚「碎鑽星河蝶尾」：每週一 00:00 後第一次打開遊戲時依當下榜單確認發放，同一週只發一次、錯過不補發。</p>
     </div>
     <div class="lb-modes" role="group" aria-label="選擇排行榜模式">
       <button id="lbModeTimed" aria-pressed="true">限時狂熱榜</button>
@@ -1113,7 +1133,7 @@ touch-action:pan-x pan-y; }
       <input class="lb-name-input" id="lbName" maxlength="12" placeholder="輸入暱稱（最多 12 個字）" autocomplete="off" />
     </div>
     <p class="name-warn" id="lbNameWarn" aria-live="polite" style="margin:6px 0 10px" hidden></p>
-    <p class="lb-note">暱稱會公開顯示在排行榜上，也是你在榜上的身分：同一個暱稱只會占一名。想改名在這裡改就可以，排行榜上你原本的成績也會一起改成新名字，之後撈完一局會用新名字自動更新。如果新名字已經有人用過，遊戲會先提醒你。</p>
+    <p class="lb-note">暱稱會公開顯示在排行榜上，也是你在榜上的身分：同一個暱稱只會占一名。想改名在這裡改就可以，這台裝置上傳過的成績會一起改成新名字，之後撈完一局會用新名字自動更新。如果檢查到新名字已經有人用過，遊戲會提醒你；同一個暱稱的分數會算在一起、只留最高分。</p>
     <div class="lb-status" id="lbStatus">排行榜載入中…</div>
 
 <div class="lb-head" id="lbHead" aria-hidden="true" hidden>
@@ -1128,7 +1148,7 @@ touch-action:pan-x pan-y; }
     </div>
   </section>
 
-<p class="foot">一般 → 少見 → 稀有 → 美食 → 甜夢 → 夢幻 → 詩意 → 天氣 → 傳說，再加上 5 種特殊彩蛋，集滿 80 種就是夜市傳說攤主！再開神秘寶箱集滿 40 種魚缸裝飾，打造只屬於你的魚缸。</p>
+<p class="foot">一般 → 少見 → 稀有 → 美食 → 甜夢 → 夢幻 → 詩意 → 天氣 → 傳說，再加上 5 種特殊彩蛋、1 種狂熱限定和 1 種經典限定，集滿 82 種就是夜市傳說攤主！再開神秘寶箱集滿 40 種魚缸裝飾，打造只屬於你的魚缸。</p>
 </div>
 
 <div class="modal-back" id="resultBack" hidden>
@@ -1203,11 +1223,37 @@ touch-action:pan-x pan-y; }
   </div>
 </div>
 
+<div class="modal-back" id="ghostBack" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ghostTitle" style="width:min(460px,100%)">
+    <h2 id="ghostTitle">鬼火蘭壽來了！</h2>
+    <p class="sub" id="ghostSub"></p>
+    <div class="ghost-stage"><canvas id="ghostCanvas" width="520" height="300"></canvas></div>
+    <p class="chest-reveal-desc">沒有背鰭的圓潤身軀呈半透明煙霧紫，體內飄浮著一團幽藍色冷焰，頭頂的蠟燭燃著藍紫色鬼火。看牠慢慢吐出一顆顆包著小火焰的鬼火泡泡——這是夜市裡唯一會吐鬼火泡泡的金魚。</p>
+    <div class="btn-col">
+      <button class="btn big" id="ghostAlbumBtn" style="font-size:18px;padding:13px 30px 13px calc(30px + .1em)">去圖鑑看牠</button>
+      <button class="btn ghost" id="ghostKeepBtn">先收下</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-back" id="diamondBack" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="diamondTitle" style="width:min(460px,100%)">
+    <h2 id="diamondTitle">碎鑽星河蝶尾來了！</h2>
+    <p class="sub" id="diamondSub" style="white-space:pre-line"></p>
+    <div class="diamond-stage"><canvas id="diamondCanvas" width="520" height="300"></canvas></div>
+    <p class="chest-reveal-desc">通體呈極致純淨的冰透琉璃色，鱗片如精密切割的鑽石切面般閃耀著冷冽璀璨的銀白光芒，頭上頂著一顆鑽石，寬大薄透如紗的蝶尾上灑滿細碎鑽粉，每一次擺動都彷彿在深邃水中撒下一片流動的星河。看牠慢慢張開嘴，吐出一顆顆閃閃發亮的小鑽石——這是夜市裡唯一會吐鑽石的金魚。</p>
+    <div class="btn-col">
+      <button class="btn big" id="diamondAlbumBtn" style="font-size:18px;padding:13px 30px 13px calc(30px + .1em)">去圖鑑看牠</button>
+      <button class="btn ghost" id="diamondKeepBtn">先收下</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-back" id="nameBack" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="nameTitle" style="width:min(420px,100%)">
     <h2 id="nameTitle">先取個暱稱吧！</h2>
     <p class="sub">第一次來夜市撈金魚，先輸入你的暱稱。<br>
-      之後撈完一局，分數和圖鑑種數會自動用這個名字<br>更新排行榜（前 100 名），也能在排行榜分頁改名。</p>
+      之後撈完一局，分數大於 0 且超過自己最佳、或圖鑑種數增加時，<br>會自動用這個名字更新排行榜（顯示前 100 名），也能在排行榜分頁改名。</p>
     <div class="name-form">
       <input id="firstName" maxlength="12" placeholder="輸入暱稱（最多 12 個字）" autocomplete="off" aria-label="你的暱稱" />
       <p class="name-warn" id="firstNameWarn" aria-live="polite" hidden></p>
@@ -1263,7 +1309,15 @@ var CATS = [
 { name:"特殊", color:"#ffd166", weight:0, speed:52, sense:120, flee:0.9, fleeBoost:0.5,
     burstRange:0,   burstTime:0,    burstCd:1.2,  burstPower:0,   burstBoost:0,
     zig:0.15, zigFreq:6,  wander:0.6,  agility:7,  react:3.5,
-    score:200, coins:80,  sell:55,  catchRate:.7, size:38 }
+    score:200, coins:80,  sell:55,  catchRate:.7, size:38 },
+  { name:"狂熱限定", color:"#8f7bff", weight:0, speed:46, sense:150, flee:1, fleeBoost:0.6,
+    burstRange:0,   burstTime:0,    burstCd:1.2,  burstPower:0,   burstBoost:0,
+    zig:0.2,  zigFreq:5,  wander:0.7,  agility:8,  react:4,
+    score:800, coins:0,   sell:0,   catchRate:1,  size:41 },
+  { name:"經典限定", color:"#a8dcff", weight:0, speed:46, sense:150, flee:1, fleeBoost:0.6,
+    burstRange:0,   burstTime:0,    burstCd:1.2,  burstPower:0,   burstBoost:0,
+    zig:0.2,  zigFreq:5,  wander:0.7,  agility:8,  react:4,
+    score:800, coins:0,   sell:0,   catchRate:1,  size:41 }
 ];
 
 var LEAVE_GRACE = 5;
@@ -1350,24 +1404,34 @@ var FISH_DATA = [
     ["赤焰錦緞琉金","#b01e32","#d90429","#ffd166","brocade","ranchu","高聳圓潤的身軀披著一襲流光溢彩的絳紅長尾，鰭邊鑲著一縷淡淡的金絲光暈，在水中緩緩游弋時，如同舞動在宮燈下的華麗雲錦。"],
     ["錦繡牡丹獅","#e8a13a","#d64533","#c1121f","peony","ranchu","頭頂生著飽滿如盛開牡丹般的朱紅肉瘤，通體鱗片泛著絲綢般的暖金與正紅光澤，遊動時雍容華貴，宛如宮廷畫卷中躍水而出的富貴瑞獸。"],
     ["黃帶魚","#f5f1e6","#e9c46a","#b7791f","goldribbon","ribbon","宛如一匹被裁成細長流蘇的頂級白銀錦緞，魚身光滑無鱗卻自帶絲綢光澤，長長的背鰭與胸鰭泛著溫潤的香檳金色，靜止懸浮時如同一道凝固在水中的金色閃電。"],
-    ["碎鑽星河蝶尾","#eaf9ff","#cdeffd","#7fd4f7","diamondstar","butterfly","通體呈極致純淨的冰透琉璃色，鱗片如精密切割的鑽石切面般閃耀著冷冽璀璨的銀白光芒，寬大薄透如紗的蝶尾上灑滿細碎鑽粉，每一次擺動都彷彿在深邃水中撒下一片流動的星河。"] ],
-  [ ["巨無霸錦鯉","#fff7ec","#ffb7a5","#e63946","koi","koi","紅白相間的優雅巨人，鰭像絲綢一樣飄。分數是全池最高之一，但重量一樣驚人：紙網撈一隻扣 130 耐久，夜市紙網（耐久 100）根本撈不起來，升級紙網或用魚網才行。"],
+    ["發條黃銅獅頭","#d99a2b","#b87333","#00e5ff","clockwork","ranchu","拋光黃銅與紅銅拼接而成的機械獅頭，背上插著一根不斷旋轉的金色發條，透明玻璃魚肚裡齒輪咬合著發光的能量核心，青藍賽博龐克霓虹光紋沿著金屬魚身流動，電子眼亮著青藍光環。還會輪流吐出齒輪泡泡、六角霓虹泡泡、紅色準星光環泡泡和迷你發條泡泡。是魚池裡帥氣的傳說金魚，撈到牠就把賽博龐克機械魚帶回家。"] ],
+  [ ["巨無霸錦鯉","#fff7ec","#ffb7a5","#e63946","koi","koi","紅白相間的優雅巨人，鰭像絲綢一樣飄。分數是全池最高之一，但重量一樣驚人：用紙網撈牠那一下至少扣 130 耐久，夜市紙網（耐久 100）根本撈不起來，升級紙網或用魚網才行。"],
     ["閃電黑金魚","#17141f","#2b2438","#ffd43b","lightning","lightning","通體漆黑、身上有金色閃電紋，游速極快還會突然轉向。只在 60 秒限時挑戰出現，撈到牠 +5 秒！"],
     ["小綠龜","#57a773","#3d7a52","#2f5d3e","turtle","turtle","夜市撈烏龜攤的逃家小龜，划著四隻小腳慢慢游。撈到牠解鎖特殊成就「撈龜達人」。"],
     ["修網小螃蟹","#ff8c69","#e4572e","#ffd6c2","crab","crab","圓滾滾的珊瑚粉小螃蟹，揮著大鉗子橫著走，背殼上還有一個奶油色小愛心。只在經典模式出現，撈到牠會用鉗子把紙網修好：紙網耐久 +15，而且可以超過原本上限！"],
-    ["檸檬水母","#ffe93c","#7bf1c0","#2ec4a6","jelly","jelly","通體呈亮麗透明的鮮檸黃與薄荷綠，傘蓋內不斷折射出細密的小光點，游動時搖頭晃腦，像一杯剛倒滿、正在滋滋冒泡的夏日冰鎮汽水。小心：撈到牠會扣 1500 分，本局金幣再扣 600；整局結算時金幣如果是負數，差額會從之前存的金幣扣除（扣到 0 為止），看到牠請繞開！"] ]
+    ["檸檬水母","#ffe93c","#7bf1c0","#2ec4a6","jelly","jelly","通體呈亮麗透明的鮮檸黃與薄荷綠，傘蓋內不斷折射出細密的小光點，游動時搖頭晃腦，像一杯剛倒滿、正在滋滋冒泡的夏日冰鎮汽水。小心：撈到牠會扣 1500 分，本局金幣再扣 600；整局結算時金幣如果是負數，差額會從之前存的金幣扣除（扣到 0 為止），看到牠請繞開！"] ],
+  [ ["鬼火蘭壽","#7a6fd0","#5a4fb8","#59d8ff","ghostfire","ranchu","沒有背鰭的圓潤身軀呈半透明煙霧紫，體內飄浮著一團幽藍色冷焰，頭頂的蠟燭則燃燒著藍紫色的鬼火。會吐出一顆顆包著藍紫色小火焰的鬼火泡泡。限時狂熱榜前 10 名限定獎勵，每週一 00:00 後依當下榜單確認發放，魚池裡撈不到，也不可販售。"] ],
+  [ ["碎鑽星河蝶尾","#eaf9ff","#cdeffd","#7fd4f7","diamondstar","butterfly","通體呈極致純淨的冰透琉璃色，鱗片如精密切割的鑽石切面般閃耀著冷冽璀璨的銀白光芒，頭上頂著一顆鑽石，寬大薄透如紗的蝶尾上灑滿細碎鑽粉，每一次擺動都彷彿在深邃水中撒下一片流動的星河。還會從嘴裡吐出一顆顆閃閃發亮的小鑽石。經典模式榜前 10 名限定獎勵，每週一 00:00 後依當下榜單確認發放，魚池裡撈不到，也不可販售。"] ]
 ];
 var SPECIES = [];
 FISH_DATA.forEach(function(list, cat){
   list.forEach(function(d, i){
 
-var sid = d[0] === "抹茶玉露珍珠鱗" ? "sweet_7" : (d[0] === "吳郭魚" ? "poem_9" :
+var sid = d[0] === "鬼火蘭壽" ? "frenzy_0" : (d[0] === "發條黃銅獅頭" ? "classic_0" : (d[0] === "碎鑽星河蝶尾" ? "f4_8" : (d[0] === "抹茶玉露珍珠鱗" ? "sweet_7" : (d[0] === "吳郭魚" ? "poem_9" :
               (cat === 9 ? "special_"+i : (cat === 3 ? "food_"+i : (cat === 4 ? "sweet_"+i : (cat === 6 ? "poem_"+i :
-              (cat === 7 ? "weather_"+i : "f"+(cat === 5 ? 3 : (cat === 8 ? 4 : cat))+"_"+i))))));
+              (cat === 7 ? "weather_"+i : "f"+(cat === 5 ? 3 : (cat === 8 ? 4 : cat))+"_"+i)))))))));
     SPECIES.push({ id:sid, cat:cat, rank:(cat === 3 ? 2.5 : (cat > 3 ? cat - 1 : cat)),   name:d[0], body:d[1], tail:d[2], accent:d[3], pattern:d[4], shape:d[5], desc:d[6] || "" });
   });
 });
 function speciesById(id){ for (var i=0;i<SPECIES.length;i++) if (SPECIES[i].id===id) return SPECIES[i]; return null; }
+var GHOST_ID = "frenzy_0";
+var CLOCK_ID = "classic_0";
+var DIAMOND_ID = "f4_8";
+SPECIES.forEach(function(sp){
+  if (sp.id === GHOST_ID) sp.tankScale = 1.14;
+  if (sp.id === CLOCK_ID) sp.tankScale = 1.18;
+  if (sp.id === DIAMOND_ID) sp.tankScale = 1.1;
+});
 
 var SPECIAL_INFO = {
   "巨無霸錦鯉":   { kind:"giant",     leaveRate:0.14,     score:1000, coins:350, sell:200, catchRate:.52, size:58, weight:130, drain:17, speed:34,  sense:104, fleeMul:0.4,  rank:6.6, tankScale:1.4 },
@@ -1390,7 +1454,7 @@ function spWeight(sp){ return sp.weight != null ? sp.weight : 3.5; }
 
 var ACHIEVEMENTS = [
   { id:"turtle",   medal:"🐢", name:"撈龜達人",     desc:"撈到夜市小綠龜" },
-  { id:"giant",    medal:"🏋️", name:"巨無霸征服者", desc:"撈起巨無霸錦鯉，紙網居然沒破" },
+  { id:"giant",    medal:"🏋️", name:"巨無霸征服者", desc:"撈起巨無霸錦鯉" },
   { id:"lightning",medal:"⚡", name:"閃電捕手",     desc:"抓住游速極快的閃電黑金魚" },
   { id:"crab",     medal:"🦀", name:"修網小幫手",   desc:"撈到修網小螃蟹，紙網耐久 +15" },
   { id:"jelly",    medal:"🍋", name:"酸溜溜的教訓", desc:"撈到檸檬水母，被扣 1500 分和 600 金幣" },
@@ -1558,10 +1622,13 @@ function defaultState(){
            achievements:{}, mode:"timed", shareFish:null, shareTank:null,
            firstCaught:{}, decorsOwned:[], chestsOpened:0, resetAt:0, savedAt:0,
            playerName:"", nameSkipped:false, pendingScores:[], myRankKeys:[], lbRenamePending:false,
+           ghostRewardCheckedWeeks:[],
+           diamondRewardCheckedWeeks:[], diamondClockSwapDone:true, diamondClockSwapNotice:0,
            lbSubmitted:{ timed:{ name:"", score:0 }, classic:{ name:"", score:0 }, album:{ name:"", score:0 } },
            decorEquipped:{ plant:null, stone:null, shell:null, lantern:null, light:null, bubble:null } };
 }
 function normalizeState(s){
+  var swapDone = s.diamondClockSwapDone === true;
   var d = defaultState();
   for (var k in d) if (s[k] === undefined) s[k] = d[k];
 
@@ -1601,6 +1668,15 @@ if (typeof s.playerName !== "string") s.playerName = "";
   s.playerName = s.playerName.slice(0, 12);
   if (typeof s.nameSkipped !== "boolean") s.nameSkipped = false;
   if (typeof s.lbRenamePending !== "boolean") s.lbRenamePending = false;
+  if (!Array.isArray(s.ghostRewardCheckedWeeks)) s.ghostRewardCheckedWeeks = [];
+  s.ghostRewardCheckedWeeks = s.ghostRewardCheckedWeeks.filter(function(w){
+    return typeof w === "string" && /^\d{4}-\d{2}-\d{2}$/.test(w);
+  }).slice(-60);
+  if (!Array.isArray(s.diamondRewardCheckedWeeks)) s.diamondRewardCheckedWeeks = [];
+  s.diamondRewardCheckedWeeks = s.diamondRewardCheckedWeeks.filter(function(w){
+    return typeof w === "string" && /^\d{4}-\d{2}-\d{2}$/.test(w);
+  }).slice(-60);
+  s.diamondClockSwapNotice = num(s.diamondClockSwapNotice);
   if (!Array.isArray(s.pendingScores)) s.pendingScores = [];
   s.pendingScores = s.pendingScores.filter(function(p){
     return p && (p.mode === "timed" || p.mode === "classic" || p.mode === "album") && Number(p.score) > 0;
@@ -1619,6 +1695,39 @@ if (!s.lbSubmitted || typeof s.lbSubmitted !== "object" || Array.isArray(s.lbSub
   });
   if (typeof s.soundMusic !== "boolean") s.soundMusic = true;
   if (typeof s.soundSfx !== "boolean") s.soundSfx = true;
+  if (!swapDone){
+    var swapOwned = s.owned[DIAMOND_ID] || 0;
+    var swapAlbum = !!s.album[DIAMOND_ID];
+    if (swapOwned > 0 || swapAlbum){
+      var swapGrant = Math.max(swapOwned, 1);
+      s.owned[CLOCK_ID] = (s.owned[CLOCK_ID] || 0) + swapGrant;
+      delete s.owned[DIAMOND_ID];
+      s.album[CLOCK_ID] = true;
+      delete s.album[DIAMOND_ID];
+      if (s.firstCaught[DIAMOND_ID] && (!s.firstCaught[CLOCK_ID] || s.firstCaught[DIAMOND_ID] < s.firstCaught[CLOCK_ID]))
+        s.firstCaught[CLOCK_ID] = s.firstCaught[DIAMOND_ID];
+      delete s.firstCaught[DIAMOND_ID];
+      if (Array.isArray(s.shareFish)){
+        var seenShare = {};
+        s.shareFish = s.shareFish.map(function(id){ return id === DIAMOND_ID ? CLOCK_ID : id; })
+          .filter(function(id){ if (seenShare[id]) return false; seenShare[id] = true; return true; });
+      }
+      s.diamondClockSwapNotice = Math.max(s.diamondClockSwapNotice || 0, swapGrant);
+    }
+    s.diamondClockSwapDone = true;
+  }
+  [[GHOST_ID, "ghostPreviewGranted"], [DIAMOND_ID, "diamondPreviewGranted"]].forEach(function(pair){
+    if (s[pair[1]] !== true) return;
+    delete s[pair[1]];
+    s.owned[pair[0]] = Math.max(0, (s.owned[pair[0]] || 0) - 1);
+    if (s.owned[pair[0]] <= 0){
+      delete s.owned[pair[0]];
+      delete s.album[pair[0]];
+      delete s.firstCaught[pair[0]];
+      if (Array.isArray(s.shareFish))
+        s.shareFish = s.shareFish.filter(function(id){ return id !== pair[0]; });
+    }
+  });
   return s;
 }
 function parseSave(raw){
@@ -1669,6 +1778,16 @@ function mergeSaveInto(t, s){
   if (!t.shareTank && s.shareTank) t.shareTank = s.shareTank;
   if (!t.playerName && s.playerName) t.playerName = s.playerName;
   t.nameSkipped = !!(t.nameSkipped || s.nameSkipped);
+  if (!Array.isArray(t.ghostRewardCheckedWeeks)) t.ghostRewardCheckedWeeks = [];
+  (s.ghostRewardCheckedWeeks || []).forEach(function(w){
+    if (t.ghostRewardCheckedWeeks.indexOf(w) < 0) t.ghostRewardCheckedWeeks.push(w);
+  });
+  if (!Array.isArray(t.diamondRewardCheckedWeeks)) t.diamondRewardCheckedWeeks = [];
+  (s.diamondRewardCheckedWeeks || []).forEach(function(w){
+    if (t.diamondRewardCheckedWeeks.indexOf(w) < 0) t.diamondRewardCheckedWeeks.push(w);
+  });
+  t.diamondClockSwapDone = !!(t.diamondClockSwapDone || s.diamondClockSwapDone);
+  t.diamondClockSwapNotice = Math.max(t.diamondClockSwapNotice || 0, s.diamondClockSwapNotice || 0);
   t.lbRenamePending = !!(t.lbRenamePending || s.lbRenamePending);
   if (!Array.isArray(t.pendingScores)) t.pendingScores = [];
   (s.pendingScores || []).forEach(function(p){
@@ -2065,10 +2184,10 @@ function tone(t, f0, f1, dur, vol, type, dest){
 
 function catchSfx(t, opt){
     var cat = opt.cat || 0;
-    var base = [523, 587, 698, 720, 740, 784, 830, 855, 880][cat];
+    var base = [523, 587, 698, 720, 740, 784, 830, 855, 880, 880, 932, 988][cat];
     tone(t, base, base * 1.6, 0.16, 0.14, "sine");
     noiseHit(t, 0.18, 0.09, "lowpass", 1200, 420, 0.7);
-    var scales = [[76,79],[76,79,81],[79,84,86,88],[76,81,84,88],[79,84,88,91],[81,84,88,91,93],[84,88,91,95,98],[86,89,93,96,100],[72,76,79,84,88,91]];
+    var scales = [[76,79],[76,79,81],[79,84,86,88],[76,81,84,88],[79,84,88,91],[81,84,88,91,93],[84,88,91,95,98],[86,89,93,96,100],[72,76,79,84,88,91],[72,76,79,84,88,91],[79,84,88,91,96,101]];
     var notes = scales[cat];
     var gap = cat >= 8 ? 0.11 : (cat === 7 ? 0.12 : (cat === 6 ? 0.13 : (cat === 4 ? 0.1 : (cat >= 2 ? 0.085 : 0.1))));
     notes.forEach(function(m, i){
@@ -2662,7 +2781,372 @@ ctx.strokeStyle = "rgba(140,45,30,.9)"; ctx.lineWidth = 1.7;
   ctx.restore();
 }
 
+function drawClockworkFish(ctx, sp, x, y, angle, len, t, silhouette){
+  var wag = Math.sin(t * 4.4) * 0.1;
+  var wave = Math.sin(t * 4.4 - 1.2) * 1.6;
+  var bob = Math.sin(t * 2.1) * 0.55;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+  if (Math.cos(angle) < 0) ctx.scale(1, -1);
+  ctx.rotate(Math.sin(t * 2.1 - 0.4) * 0.024);
+  ctx.scale(len / 40, len / 40);
+  ctx.translate(2, 4 + bob);
+  ctx.lineJoin = "round"; ctx.lineCap = "round";
+  function ell(cx, cy, rx, ry, rot){
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, rx, ry, rot || 0, 0, Math.PI * 2);
+  }
+  function gear(cx, cy, r, teeth, rot, fill, hub){
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rot);
+    ctx.beginPath();
+    for (var i = 0; i < teeth; i++){
+      var a0 = i / teeth * Math.PI * 2, step = Math.PI * 2 / teeth;
+      var pts = [[a0, r * 0.8], [a0 + step * 0.3, r * 0.8], [a0 + step * 0.42, r],
+                 [a0 + step * 0.6, r], [a0 + step * 0.72, r * 0.8]];
+      for (var j = 0; j < pts.length; j++){
+        var px = Math.cos(pts[j][0]) * pts[j][1], py = Math.sin(pts[j][0]) * pts[j][1];
+        if (i === 0 && j === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+    }
+    ctx.closePath();
+    ctx.fillStyle = fill; ctx.fill();
+    ell(0, 0, r * 0.36, r * 0.36); ctx.fillStyle = hub; ctx.fill();
+    ell(0, 0, r * 0.16, r * 0.16); ctx.fillStyle = "#1a1206"; ctx.fill();
+    ctx.restore();
+  }
+  function bodyPath(){
+    ctx.beginPath();
+    ctx.moveTo(18.2, -0.6);
+    ctx.bezierCurveTo(16.5, -6.5, 10, -11.2, 1, -11.8);
+    ctx.bezierCurveTo(-8, -12.2, -15, -8, -16.6, -2.5);
+    ctx.bezierCurveTo(-17.4, 1.5, -15.5, 6.5, -10, 9.6);
+    ctx.bezierCurveTo(-3, 12.6, 8, 12.4, 13.5, 8.6);
+    ctx.bezierCurveTo(16.8, 6.2, 18.6, 2.8, 18.2, -0.6);
+    ctx.closePath();
+  }
+  function tailLobe(dir){
+    ctx.save();
+    ctx.translate(-14.5, dir * 1.2);
+    ctx.rotate(wag + dir * 0.04 * Math.sin(t * 4.4 - 0.6));
+    ctx.beginPath();
+    ctx.moveTo(2.5, dir * 0.6);
+    ctx.bezierCurveTo(-5, dir * 8.5, -13, dir * 14.5, -21.5, dir * 14 + wave * dir * 0.35);
+    ctx.bezierCurveTo(-18, dir * 7 + wave * 0.4, -11, dir * 4 + wave * 0.55, -5.5, dir * 3);
+    ctx.quadraticCurveTo(-0.5, dir * 2.6, 2.5, dir * 3.2);
+    ctx.closePath();
+    if (silhouette){
+      ctx.fillStyle = "#241a4d"; ctx.fill();
+    } else {
+      var g = ctx.createLinearGradient(2, 0, -22, dir * 10);
+      g.addColorStop(0, "rgba(246,205,107,.96)");
+      g.addColorStop(0.42, "rgba(217,154,43,.92)");
+      g.addColorStop(0.78, "rgba(184,115,51,.88)");
+      g.addColorStop(1, "rgba(20,66,94,.9)");
+      ctx.fillStyle = g; ctx.fill();
+      ctx.strokeStyle = "rgba(110,231,255,.95)"; ctx.lineWidth = 1.05;
+      ctx.shadowColor = "#00e5ff"; ctx.shadowBlur = 5; ctx.stroke();
+      ctx.shadowBlur = 0;
+      ctx.save(); ctx.clip();
+      ctx.strokeStyle = "rgba(255,240,210,.45)"; ctx.lineWidth = 0.65;
+      for (var i = 0; i < 3; i++){
+        ctx.beginPath();
+        ctx.moveTo(0, dir * 1.8);
+        ctx.quadraticCurveTo(-10, dir * (5 + i * 2.6), -20.5 + i * 1.6, dir * (8.5 + i * 2) + wave * 0.35);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+  if (!silhouette){
+    var aura = ctx.createRadialGradient(0, 0, 2, 0, 0, 33);
+    aura.addColorStop(0, "rgba(255,190,90,.32)");
+    aura.addColorStop(0.55, "rgba(0,229,255,.12)");
+    aura.addColorStop(1, "rgba(0,229,255,0)");
+    ctx.fillStyle = aura;
+    ell(-3, 0, 33, 24); ctx.fill();
+  }
+  tailLobe(-1);
+  tailLobe(1);
+  if (!silhouette){
+    ctx.save();
+    ctx.translate(-7, -10.6);
+    ctx.rotate(-0.28 + Math.sin(t * 4.4 - 0.8) * 0.05);
+    ctx.beginPath();
+    ctx.moveTo(4.5, 1.6);
+    ctx.bezierCurveTo(1, -4.6, -3.5, -6.4, -8, -5.2);
+    ctx.bezierCurveTo(-5.5, -1.4, -1, 1.2, 4.5, 1.6);
+    ctx.closePath();
+    var cg = ctx.createLinearGradient(4, 0, -8, -5);
+    cg.addColorStop(0, "rgba(246,205,107,.95)");
+    cg.addColorStop(1, "rgba(20,66,94,.9)");
+    ctx.fillStyle = cg; ctx.fill();
+    ctx.strokeStyle = "rgba(110,231,255,.9)"; ctx.lineWidth = 0.9;
+    ctx.shadowColor = "#00e5ff"; ctx.shadowBlur = 4; ctx.stroke();
+    ctx.restore();
+  }
+  ctx.save();
+  ctx.strokeStyle = silhouette ? "#241a4d" : "#8a5a1e";
+  ctx.lineWidth = 2.7;
+  ctx.beginPath(); ctx.moveTo(3.5, -11); ctx.lineTo(3.5, -16.6); ctx.stroke();
+  if (!silhouette){
+    ctx.strokeStyle = "#ffe9b0"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(2.7, -11.4); ctx.lineTo(2.7, -16.2); ctx.stroke();
+    gear(3.5, -11.6, 2.7, 8, -t * 1.9, "#b87333", "#f2c14e");
+  }
+  ctx.translate(3.5, -17.4);
+  ctx.rotate(t * 1.9);
+  ctx.strokeStyle = silhouette ? "#241a4d" : "#f2c14e";
+  ctx.lineWidth = 2.7;
+  ctx.beginPath(); ctx.moveTo(-5.8, 0); ctx.lineTo(5.8, 0); ctx.stroke();
+  [-6, 6].forEach(function(lx){
+    ell(lx, 0, 4.7, 3.7);
+    if (!silhouette){
+      ctx.fillStyle = "rgba(242,193,78,.16)"; ctx.fill();
+    }
+    ctx.strokeStyle = silhouette ? "#241a4d" : "#f2c14e";
+    ctx.lineWidth = 2.4; ctx.stroke();
+    if (!silhouette){
+      ell(lx, 0, 2.9, 2);
+      ctx.strokeStyle = "rgba(255,233,176,.9)"; ctx.lineWidth = 0.85; ctx.stroke();
+    }
+  });
+  ell(0, 0, 2.4, 2.4);
+  ctx.fillStyle = silhouette ? "#241a4d" : "#b87333"; ctx.fill();
+  if (!silhouette){
+    ctx.strokeStyle = "#6e4a16"; ctx.lineWidth = 0.8; ctx.stroke();
+    ell(0, 0, 1.05, 1.05); ctx.fillStyle = "#ff3b30";
+    ctx.shadowColor = "#ff3b30"; ctx.shadowBlur = 6; ctx.fill();
+  }
+  ctx.restore();
+  if (silhouette){
+    bodyPath(); ctx.fillStyle = "#241a4d"; ctx.fill();
+    [[7, -9.6, 4.4], [11.5, -8.2, 4.7], [14.8, -4.2, 4.1]].forEach(function(w){
+      ell(w[0], w[1], w[2], w[2] * 0.92); ctx.fill();
+    });
+    ctx.restore();
+    return;
+  }
+  ctx.save();
+  ctx.shadowColor = "rgba(255,176,71,.65)"; ctx.shadowBlur = 13;
+  bodyPath();
+  var bg = ctx.createLinearGradient(0, -12, 0, 12.5);
+  bg.addColorStop(0, "#ffe9b0");
+  bg.addColorStop(0.3, "#f2c14e");
+  bg.addColorStop(0.62, "#d99a2b");
+  bg.addColorStop(1, "#9c5a24");
+  ctx.fillStyle = bg; ctx.fill();
+  ctx.restore();
+  ctx.save();
+  bodyPath(); ctx.clip();
+  ctx.fillStyle = "rgba(156,90,36,.5)";
+  ctx.beginPath();
+  ctx.moveTo(-17, 5);
+  ctx.quadraticCurveTo(0, 9.6, 18.5, 5.6);
+  ctx.lineTo(18.5, 13); ctx.lineTo(-17, 13);
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = "rgba(110,74,22,.5)"; ctx.lineWidth = 0.85;
+  [-9.5, -3.5].forEach(function(sx){
+    ctx.beginPath();
+    ctx.moveTo(sx, -12);
+    ctx.quadraticCurveTo(sx + 2.4, 0, sx, 12.5);
+    ctx.stroke();
+  });
+  ctx.save();
+  ctx.strokeStyle = "#00e5ff"; ctx.lineWidth = 1.15;
+  ctx.shadowColor = "#00e5ff"; ctx.shadowBlur = 6;
+  ctx.beginPath();
+  ctx.moveTo(-15, -5.5);
+  ctx.quadraticCurveTo(-6, -8.6, 3, -8.8);
+  ctx.stroke();
+  ctx.strokeStyle = "#ff3b30"; ctx.shadowColor = "#ff3b30"; ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(-15.2, 7.6);
+  ctx.quadraticCurveTo(-9, 10, -3.5, 10.6);
+  ctx.stroke();
+  [[-15, -5.5, "#00e5ff"], [3, -8.8, "#00e5ff"], [-3.5, 10.6, "#ff3b30"]].forEach(function(nd){
+    ell(nd[0], nd[1], 1.05, 1.05);
+    ctx.fillStyle = nd[2]; ctx.shadowColor = nd[2]; ctx.fill();
+  });
+  ctx.restore();
+  var sheen = ctx.createRadialGradient(-3, -9, 1, -3, -9, 15);
+  sheen.addColorStop(0, "rgba(255,255,255,.5)");
+  sheen.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = sheen;
+  ell(-2, -8, 13, 5.5, -0.22); ctx.fill();
+  ctx.restore();
+  bodyPath();
+  ctx.strokeStyle = "rgba(110,74,22,.85)"; ctx.lineWidth = 1.15; ctx.stroke();
+  ctx.save();
+  ctx.translate(-1.5, 3.6);
+  ctx.save();
+  ell(0, 0, 7.4, 7.4); ctx.clip();
+  var gg = ctx.createRadialGradient(-2, -3, 1, 0, 0, 8);
+  gg.addColorStop(0, "#14425e");
+  gg.addColorStop(0.6, "#0a2438");
+  gg.addColorStop(1, "#081826");
+  ctx.fillStyle = gg; ctx.fillRect(-8, -8, 16, 16);
+  gear(-2.2, 0.6, 4.3, 10, t * 1.5, "#f2c14e", "#b87333");
+  gear(3.6, -2.4, 3, 9, -t * 2.1 + 0.35, "#d99a2b", "#f2c14e");
+  gear(3.9, 3.4, 2.2, 8, t * 2.7, "#b87333", "#00e5ff");
+  var pulse = 1.35 + 0.35 * Math.sin(t * 5.2);
+  ell(-2.2, 0.6, pulse + 1.5, pulse + 1.5);
+  ctx.fillStyle = "rgba(0,229,255,.28)"; ctx.fill();
+  ell(-2.2, 0.6, pulse, pulse);
+  ctx.fillStyle = "#d9fbff"; ctx.shadowColor = "#00e5ff"; ctx.shadowBlur = 9; ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.save();
+  ctx.rotate(-0.55);
+  ctx.fillStyle = "rgba(255,255,255,.32)";
+  ctx.fillRect(-5.5, -8, 2.6, 16);
+  ctx.fillStyle = "rgba(255,255,255,.14)";
+  ctx.fillRect(-1.8, -8, 1.2, 16);
+  ctx.restore();
+  ctx.restore();
+  ell(0, 0, 7.4, 7.4);
+  ctx.strokeStyle = "#f2c14e"; ctx.lineWidth = 2; ctx.stroke();
+  ell(0, 0, 6.4, 6.4);
+  ctx.strokeStyle = "rgba(110,231,255,.85)"; ctx.lineWidth = 0.8; ctx.stroke();
+  for (var si = 0; si < 6; si++){
+    var sa = si / 6 * Math.PI * 2 + 0.3;
+    ell(Math.cos(sa) * 7.4, Math.sin(sa) * 7.4, 0.78, 0.78);
+    ctx.fillStyle = "#ffe9b0"; ctx.fill();
+    ctx.strokeStyle = "rgba(110,74,22,.8)"; ctx.lineWidth = 0.4; ctx.stroke();
+  }
+  ctx.restore();
+  ctx.save();
+  ctx.translate(4.5, 8);
+  ctx.rotate(0.55 + Math.sin(t * 6) * 0.3);
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.bezierCurveTo(-5.5, 0.5, -9.5, 3.6, -11, 8.2);
+  ctx.bezierCurveTo(-6.5, 7.6, -2.5, 5.2, 1.4, 2.6);
+  ctx.closePath();
+  var fg = ctx.createLinearGradient(0, 0, -11, 8);
+  fg.addColorStop(0, "rgba(246,205,107,.96)");
+  fg.addColorStop(1, "rgba(20,66,94,.9)");
+  ctx.fillStyle = fg; ctx.fill();
+  ctx.strokeStyle = "rgba(110,231,255,.9)"; ctx.lineWidth = 0.9;
+  ctx.shadowColor = "#00e5ff"; ctx.shadowBlur = 4; ctx.stroke();
+  ctx.restore();
+  [[7, -9.6, 4.4], [11.5, -8.2, 4.7], [14.8, -4.2, 4.1]].forEach(function(w){
+    var wg = ctx.createRadialGradient(w[0] - w[2] * 0.35, w[1] - w[2] * 0.4, 0.8, w[0], w[1], w[2]);
+    wg.addColorStop(0, "#ffd9a0");
+    wg.addColorStop(0.5, "#c46a35");
+    wg.addColorStop(1, "#7e3f22");
+    ell(w[0], w[1], w[2], w[2] * 0.92);
+    ctx.fillStyle = wg; ctx.fill();
+    ctx.strokeStyle = "rgba(110,74,22,.55)"; ctx.lineWidth = 0.8; ctx.stroke();
+    ell(w[0] - w[2] * 0.32, w[1] - w[2] * 0.38, w[2] * 0.3, w[2] * 0.2, -0.5);
+    ctx.fillStyle = "rgba(255,255,255,.65)"; ctx.fill();
+  });
+  ctx.save();
+  ctx.strokeStyle = "rgba(58,39,8,.9)"; ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.moveTo(7.6, -5.6);
+  ctx.quadraticCurveTo(11.5, -6.8, 15.2, -5);
+  ctx.stroke();
+  ctx.restore();
+  ell(11.6, -1.6, 3.85, 3.85);
+  ctx.fillStyle = "#10131c"; ctx.fill();
+  ctx.strokeStyle = "#f2c14e"; ctx.lineWidth = 1.1; ctx.stroke();
+  ell(11.6, -1.6, 2.35, 2.35);
+  ctx.fillStyle = "#06384d"; ctx.fill();
+  ctx.strokeStyle = "#00e5ff"; ctx.lineWidth = 1;
+  ctx.shadowColor = "#00e5ff"; ctx.shadowBlur = 7; ctx.stroke();
+  ctx.shadowBlur = 0;
+  ell(11.9, -1.6, 1.15, 1.15);
+  ctx.fillStyle = "#0a0c12"; ctx.fill();
+  ell(12.7, -2.7, 0.72, 0.72);
+  ctx.fillStyle = "#ffffff"; ctx.fill();
+  ctx.beginPath();
+  ctx.arc(11.6, -1.6, 3, t * 2.4, t * 2.4 + 1.1);
+  ctx.strokeStyle = "rgba(110,231,255,.9)"; ctx.lineWidth = 0.85; ctx.stroke();
+  ctx.save();
+  ctx.translate(16.9, 3.4);
+  ell(0, 0, 2.1, 1.75);
+  var mg = ctx.createLinearGradient(0, -2, 0, 2);
+  mg.addColorStop(0, "#f2c14e");
+  mg.addColorStop(1, "#9c5a24");
+  ctx.fillStyle = mg; ctx.fill();
+  ctx.strokeStyle = "rgba(110,74,22,.85)"; ctx.lineWidth = 0.75; ctx.stroke();
+  ell(0.65, 0, 1.1, 1.05);
+  ctx.fillStyle = "#1a1206"; ctx.fill();
+  ctx.strokeStyle = "rgba(255,59,48,.9)"; ctx.lineWidth = 0.7; ctx.stroke();
+  ctx.restore();
+  for (var bi = 0; bi < 5; bi++){
+    var age = (t / 3.6 + bi / 5) % 1;
+    var bx2 = 20.8 + age * 12 + Math.sin(age * 9 + bi * 1.7) * 1.2;
+    var by2 = 2 - age * 22;
+    var br = 2.1 + age * 3.2;
+    var ba = Math.sin(Math.PI * age) * 0.96;
+    if (ba <= 0.03) continue;
+    ctx.save();
+    ctx.globalAlpha = ba;
+    ctx.translate(bx2, by2);
+    var kind = bi % 4;
+    if (kind === 1){
+      ctx.beginPath();
+      for (var hi = 0; hi < 6; hi++){
+        var ha = hi / 6 * Math.PI * 2 + t * 0.9;
+        var hx = Math.cos(ha) * br, hy = Math.sin(ha) * br;
+        if (hi === 0) ctx.moveTo(hx, hy); else ctx.lineTo(hx, hy);
+      }
+      ctx.closePath();
+      ctx.fillStyle = "rgba(0,229,255,.13)"; ctx.fill();
+      ctx.strokeStyle = "#00e5ff"; ctx.lineWidth = 1.05;
+      ctx.shadowColor = "#00e5ff"; ctx.shadowBlur = 7; ctx.stroke();
+      ctx.shadowBlur = 0;
+      ell(0, 0, br * 0.24, br * 0.24);
+      ctx.fillStyle = "#bdf3ff"; ctx.fill();
+    } else {
+      ell(0, 0, br, br);
+      ctx.fillStyle = kind === 2 ? "rgba(255,59,48,.1)" : "rgba(190,240,255,.13)";
+      ctx.fill();
+      ctx.strokeStyle = kind === 2 ? "#ff3b30" : "rgba(220,248,255,.95)";
+      ctx.lineWidth = 1;
+      if (kind === 2){ ctx.shadowColor = "#ff3b30"; ctx.shadowBlur = 7; }
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+      if (kind === 0){
+        gear(0, 0, br * 0.62, 8, t * 2.4 + bi, "#f2c14e", "#00e5ff");
+      } else if (kind === 2){
+        ell(0, 0, br * 0.58, br * 0.58);
+        ctx.strokeStyle = "rgba(255,150,140,.95)"; ctx.lineWidth = 0.85; ctx.stroke();
+        ctx.strokeStyle = "#ffd9d4"; ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(0, -br * 0.82); ctx.lineTo(0, -br * 0.34);
+        ctx.moveTo(0, br * 0.34); ctx.lineTo(0, br * 0.82);
+        ctx.moveTo(-br * 0.82, 0); ctx.lineTo(-br * 0.34, 0);
+        ctx.moveTo(br * 0.34, 0); ctx.lineTo(br * 0.82, 0);
+        ctx.stroke();
+        ell(0, 0, br * 0.13, br * 0.13);
+        ctx.fillStyle = "#ff3b30"; ctx.fill();
+      } else {
+        ctx.save();
+        ctx.rotate(t * 2.8 + bi);
+        ctx.strokeStyle = "#f2c14e"; ctx.lineWidth = Math.max(0.75, br * 0.24);
+        ctx.beginPath(); ctx.moveTo(-br * 0.42, 0); ctx.lineTo(br * 0.42, 0); ctx.stroke();
+        [-br * 0.48, br * 0.48].forEach(function(kx){
+          ell(kx, 0, br * 0.34, br * 0.27);
+          ctx.strokeStyle = "#f2c14e"; ctx.lineWidth = Math.max(0.7, br * 0.2); ctx.stroke();
+        });
+        ell(0, 0, br * 0.16, br * 0.16);
+        ctx.fillStyle = "#ff3b30"; ctx.fill();
+        ctx.restore();
+      }
+      ell(-br * 0.36, -br * 0.42, br * 0.2, br * 0.13, -0.6);
+      ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.fill();
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+}
 function drawFish(ctx, sp, x, y, angle, len, t, silhouette){
+  if (sp.pattern === "clockwork"){ drawClockworkFish(ctx, sp, x, y, angle, len, t, silhouette); return; }
   if (sp.kind){ drawSpecialCreature(ctx, sp, x, y, angle, len, t, silhouette); return; }
   var cat = sp.cat;
   var isRyukin    = sp.name.indexOf("琉金") >= 0;
@@ -2715,10 +3199,11 @@ var bw = 16, bh = 10.2;
   if (sp.pattern === "bordeaux") { bw = 15.7; bh = 10.6; }
   if (sp.pattern === "vanillasundae") { bw = 15.0; bh = 11.4; }
   if (sp.pattern === "diamondstar") { bw = 15.9; bh = 10.3; }
+  if (sp.pattern === "ghostfire") { bw = 15.6; bh = 12.9; }
   if (isGoldRibbon) { bw = 17.2; bh = 7.4; }
   if (isTilapia)    { bw = 15.8; bh = 12.9; }
 
-var fin = [0.72, 0.92, 1.14, 1.22, 1.28, 1.42, 1.52, 1.56, 1.6][cat];
+var fin = [0.72, 0.92, 1.14, 1.22, 1.28, 1.42, 1.52, 1.56, 1.6, 1.6, 1.68, 1.6][cat];
   if (isRanchu || isPearl || isBubble) fin *= 0.76;
   if (isButterfly) fin *= 1.1;
   if (slim) fin *= 1.12;
@@ -2749,14 +3234,15 @@ var fin = [0.72, 0.92, 1.14, 1.22, 1.28, 1.42, 1.52, 1.56, 1.6][cat];
   if (sp.pattern === "bordeaux") fin *= 1.24;
   if (sp.pattern === "vanillasundae") fin *= 1.1;
   if (sp.pattern === "diamondstar") fin *= 1.32;
+  if (sp.pattern === "ghostfire") fin *= 1.16;
   if (isGoldRibbon) fin *= 1.05;
   if (isTilapia) fin = 0.92;
   if (isPug) fin = 0.58;
   if (isPiggy) fin *= 1.3;
   var tailLen = 14.5 + 9.5 * fin;
-  var spreadF = isGoldRibbon ? 0.46 : isTilapia ? 0.72 : isPug ? 0.72 : isPiggy ? 0.8 : sp.name === "仙氣奶油蝶尾" ? 0.8 : sp.pattern === "rainbowtail" ? 0.88 : sp.pattern === "diamondstar" ? 0.8 : sp.pattern === "bordeaux" ? 0.76 : sp.pattern === "aurora" ? 0.78 : isButterfly ? 0.68 : isRanchu ? 0.6 : chibi ? 0.56 : 0.6;
+  var spreadF = isGoldRibbon ? 0.46 : isTilapia ? 0.72 : isPug ? 0.72 : isPiggy ? 0.8 : sp.name === "仙氣奶油蝶尾" ? 0.8 : sp.pattern === "rainbowtail" ? 0.88 : sp.pattern === "diamondstar" ? 0.8 : sp.pattern === "bordeaux" ? 0.76 : sp.pattern === "aurora" ? 0.78 : sp.pattern === "ghostfire" ? 0.7 : isButterfly ? 0.68 : isRanchu ? 0.6 : chibi ? 0.56 : 0.6;
   var tailSpread = tailLen * spreadF;
-  var finAlpha = silhouette ? 1 : [0.92, 0.88, 0.8, 0.75, 0.72, 0.62, 0.66, 0.7, 0.74][cat];
+  var finAlpha = silhouette ? 1 : [0.92, 0.88, 0.8, 0.75, 0.72, 0.62, 0.66, 0.7, 0.74, 0.74, 0.66, 0.74][cat];
   if (!silhouette && sp.name === "金箋雲紗蝶") finAlpha *= 0.72;
   if (!silhouette && sp.name === "仙氣奶油蝶尾") finAlpha *= 0.85;
   if (!silhouette && isPiggy) finAlpha *= 0.82;
@@ -2770,6 +3256,7 @@ var fin = [0.72, 0.92, 1.14, 1.22, 1.28, 1.42, 1.52, 1.56, 1.6][cat];
   if (!silhouette && sp.pattern === "rainbowtail") finAlpha *= 0.9;
   if (!silhouette && sp.pattern === "bordeaux") finAlpha *= 0.94;
   if (!silhouette && sp.pattern === "diamondstar") finAlpha *= 0.92;
+  if (!silhouette && sp.pattern === "ghostfire") finAlpha *= 0.85;
 
 var bodyC   = silhouette ? "#241a4d" : sp.body;
   var tailC   = silhouette ? "#241a4d" : sp.tail;
@@ -2794,6 +3281,7 @@ var freq = isPug ? 8.2 : isPiggy ? 6.6 : cat < 2 ? 7.6 : (cat === 3 || cat === 4
   if (sp.pattern === "bordeaux") freq = 5.9;
   if (sp.pattern === "vanillasundae") freq = 6.2;
   if (sp.pattern === "diamondstar") freq = 4.6;
+  if (sp.pattern === "ghostfire") freq = 4.3;
   if (isGoldRibbon) freq = 4.3;
   if (isTilapia) freq = 4.5;
   if (sp.name.indexOf("皮克西") === 0) freq = 9.2;
@@ -2813,7 +3301,7 @@ ctx.save();
   ctx.lineJoin = "round"; ctx.lineCap = "round";
   if (!silhouette && cat >= 3){
     ctx.shadowColor = sp.accent;
-    ctx.shadowBlur = cat >= 8 ? 15 : (cat === 7 ? 13 : (cat === 6 ? 12 : (cat === 3 || cat === 4 ? 8 : 10)));
+    ctx.shadowBlur = sp.pattern === "ghostfire" ? 19 : (cat >= 8 ? 15 : (cat === 7 ? 13 : (cat === 6 ? 12 : (cat === 3 || cat === 4 ? 8 : 10))));
   }
 
 function finGradient(x0, x1, alpha){
@@ -2888,6 +3376,14 @@ g.addColorStop(0, rgbaHex("#ffffff", alpha));
       g.addColorStop(1, rgbaHex("#e88ca0", alpha * 0.96));
       return g;
     }
+    if (sp.pattern === "ghostfire"){
+      g.addColorStop(0, rgbaHex("#ffe3f4", alpha));
+      g.addColorStop(0.28, rgbaHex("#d8b4fe", alpha * 0.96));
+      g.addColorStop(0.55, rgbaHex("#8f7bff", alpha * 0.94));
+      g.addColorStop(0.8, rgbaHex("#59b7ff", alpha * 0.94));
+      g.addColorStop(1, rgbaHex("#59f2ff", alpha * 0.96));
+      return g;
+    }
     var craftFin = {
       creamveil:["#fff8ee","#ffe3ec","#ffffff"], porcelain:["#ffffff","#dbe7f7","#2b4c9b"],
       brocade:["#d90429","#b01e32","#ffd166"], peony:["#f2b04a","#e4572e","#c1121f"],
@@ -2899,13 +3395,13 @@ g.addColorStop(0, rgbaHex("#ffffff", alpha));
       snowfrost:["#ffffff","#eef6fb","#a8d0ea"], duskglow:["#ffd9a0","#ff8c69","#9775fa"],
       thunder:["#c9d9e8","#7d93ad","#ffd43b"],
       bordeaux:["#8e1230","#4d0a1e","#a4133c"], vanillasundae:["#fff8e6","#ffe9b8","#d90429"],
-      diamondstar:["#ffffff","#cdeffd","#7fd4f7"]
+      diamondstar:["#ffffff","#cdeffd","#7fd4f7"], ghostfire:["#efe8ff","#a78bfa","#59d8ff"]
     }[sp.pattern];
     if (craftFin){
       g.addColorStop(0, rgbaHex(craftFin[0], alpha));
       g.addColorStop(0.55, rgbaHex(craftFin[1], alpha * 0.9));
 
-g.addColorStop(1, rgbaHex(craftFin[2], alpha * (sp.pattern === "porcelain" || sp.pattern === "brocade" || sp.pattern === "blueberry" || sp.pattern === "goldribbon" || sp.pattern === "thunder" || sp.pattern === "duskglow" || sp.pattern === "bordeaux" || sp.pattern === "vanillasundae" || sp.pattern === "diamondstar" ? 0.94 : 0.5)));
+g.addColorStop(1, rgbaHex(craftFin[2], alpha * (sp.pattern === "porcelain" || sp.pattern === "brocade" || sp.pattern === "blueberry" || sp.pattern === "goldribbon" || sp.pattern === "thunder" || sp.pattern === "duskglow" || sp.pattern === "bordeaux" || sp.pattern === "vanillasundae" || sp.pattern === "diamondstar" || sp.pattern === "ghostfire" ? 0.94 : 0.5)));
       return g;
     }
     g.addColorStop(0, rgbaHex(tailC, alpha));
@@ -2945,6 +3441,9 @@ g.addColorStop(1, rgbaHex(craftFin[2], alpha * (sp.pattern === "porcelain" || sp
     } else if (sp.pattern === "vanillasundae"){
       ctx.strokeStyle = "rgba(217,4,41,.55)";
       ctx.lineWidth = 1.0;
+    } else if (sp.pattern === "ghostfire"){
+      ctx.strokeStyle = "rgba(143,227,245,.92)";
+      ctx.lineWidth = 1.05;
     } else if (sp.pattern === "diamondstar"){
       ctx.strokeStyle = "rgba(255,255,255,.95)";
       ctx.lineWidth = 1.05;
@@ -3043,6 +3542,26 @@ ctx.strokeStyle = "rgba(255,158,181,.78)";
     }
     ctx.restore();
   }
+  if (!silhouette && sp.pattern === "ghostfire"){
+    ctx.save();
+    var aura = ctx.createRadialGradient(0, 0, 2, 0, 0, bw * 2.05);
+    aura.addColorStop(0, "rgba(196,181,253,.46)");
+    aura.addColorStop(0.42, "rgba(143,123,255,.26)");
+    aura.addColorStop(0.72, "rgba(89,216,255,.14)");
+    aura.addColorStop(1, "rgba(89,216,255,0)");
+    ctx.fillStyle = aura;
+    ctx.beginPath(); ctx.ellipse(-bw * 0.18, 0, bw * 2.05, bh * 2.05, 0, 0, Math.PI * 2); ctx.fill();
+    for (var mi = 0; mi < 9; mi++){
+      var ma = t * 0.55 + mi / 9 * Math.PI * 2;
+      var mx = -bw * 0.15 + Math.cos(ma) * bw * (1.35 + 0.22 * Math.sin(t * 1.7 + mi * 2.1));
+      var my = Math.sin(ma) * bh * 1.45 + Math.sin(t * 2.3 + mi * 1.7) * 1.4;
+      ctx.globalAlpha = 0.25 + 0.55 * Math.abs(Math.sin(t * 2.6 + mi * 1.9));
+      ctx.fillStyle = mi % 3 === 0 ? "#ffd6f2" : (mi % 3 === 1 ? "#aef1ff" : "#e9e2ff");
+      ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 6;
+      ctx.beginPath(); ctx.arc(mx, my, mi % 3 === 0 ? 1.25 : 0.95, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
   if (sp.name === "織夢" && !silhouette){
     tailLobe(-1, 1.3, 0.92, finAlpha * 0.5);
     tailLobe( 1, 1.3, 0.92, finAlpha * 0.5);
@@ -3050,7 +3569,7 @@ ctx.strokeStyle = "rgba(255,158,181,.78)";
     tailLobe( 1, 1.16, 0.62, finAlpha * 0.62);
   }
   if ((sp.name === "舒芙蕾" || sp.name === "妖精" || sp.name.indexOf("奧菲莉亞") === 0 ||
-       sp.name === "仙氣奶油蝶尾" || sp.name === "金箋雲紗蝶" || sp.name === "赤焰錦緞琉金" || isPiggy || sp.pattern === "skycloud" || sp.pattern === "aurora" || sp.pattern === "rainbowtail" || sp.pattern === "duskglow" || sp.pattern === "bordeaux" || sp.pattern === "diamondstar") && !silhouette){
+       sp.name === "仙氣奶油蝶尾" || sp.name === "金箋雲紗蝶" || sp.name === "赤焰錦緞琉金" || isPiggy || sp.pattern === "skycloud" || sp.pattern === "aurora" || sp.pattern === "rainbowtail" || sp.pattern === "duskglow" || sp.pattern === "bordeaux" || sp.pattern === "diamondstar" || sp.pattern === "ghostfire") && !silhouette){
     tailLobe(-1, 1.22, 1.05, finAlpha * 0.45);
     tailLobe( 1, 1.22, 1.05, finAlpha * 0.45);
     tailLobe(-1, 1.1, 0.78, finAlpha * 0.55);
@@ -3234,6 +3753,37 @@ ctx.save();
       ctx.fill();
     });
     ctx.restore();
+  }
+  if (!silhouette && sp.pattern === "ghostfire"){
+    [[-0.42,-0.72],[-0.66,0.5],[-0.88,-0.42],[-0.6,0.88],[-1.04,0.12],[-0.34,0.3]].forEach(function(p, i){
+      var fx = -bw + p[0] * tailLen * 0.85;
+      var fy = p[1] * tailSpread * 0.6 + wave * 0.4 + Math.sin(t * 3.2 + i * 1.9) * 1.3;
+      var fs = 2.6 + (i % 3) * 0.9;
+      ctx.save();
+      ctx.translate(fx, fy);
+      ctx.rotate(Math.sin(t * 4.1 + i * 2.2) * 0.3);
+      ctx.globalAlpha = 0.45 + 0.5 * Math.abs(Math.sin(t * 3.8 + i * 1.7));
+      var tfg = ctx.createLinearGradient(0, -fs * 1.5, 0, fs);
+      if (i % 2){ tfg.addColorStop(0, "#c4b5fd"); tfg.addColorStop(0.55, "#8f7bff"); tfg.addColorStop(1, "#5a4fb8"); }
+      else { tfg.addColorStop(0, "#d9fbff"); tfg.addColorStop(0.55, "#59d8ff"); tfg.addColorStop(1, "#4d8cff"); }
+      ctx.fillStyle = tfg;
+      ctx.shadowColor = i % 2 ? "#8f7bff" : "#59d8ff"; ctx.shadowBlur = 7;
+      ctx.beginPath();
+      ctx.moveTo(0, -fs * 1.5);
+      ctx.quadraticCurveTo(fs * 0.85, -fs * 0.25, fs * 0.42, fs * 0.72);
+      ctx.quadraticCurveTo(0, fs * 1.05, -fs * 0.42, fs * 0.72);
+      ctx.quadraticCurveTo(-fs * 0.85, -fs * 0.25, 0, -fs * 1.5);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.globalAlpha *= 0.9; ctx.fillStyle = "#f4feff";
+      ctx.beginPath();
+      ctx.moveTo(0, -fs * 0.72);
+      ctx.quadraticCurveTo(fs * 0.4, -fs * 0.08, fs * 0.2, fs * 0.42);
+      ctx.quadraticCurveTo(0, fs * 0.6, -fs * 0.2, fs * 0.42);
+      ctx.quadraticCurveTo(-fs * 0.4, -fs * 0.08, 0, -fs * 0.72);
+      ctx.fill();
+      ctx.restore();
+    });
   }
   if (!silhouette && sp.pattern === "porcelain"){
 
@@ -3485,7 +4035,7 @@ ctx.bezierCurveTo(bw * 0.7, bh * 0.9, bw * 0.95, bh * 0.54, bw * 0.98, bh * 0.02
     skg.addColorStop(0.66, "#8fd0f5");
     skg.addColorStop(1, "#3a86c8");
     ctx.fillStyle = skg;
-  } else if (["creamveil","porcelain","brocade","peony","matcha","goldleaf","boba","tanghulu","takoyaki","goldribbon","jadefin","mistrain","snowfrost","aurora","duskglow","thunder","rainbowtail","bordeaux","vanillasundae","diamondstar"].indexOf(sp.pattern) >= 0){
+  } else if (["creamveil","porcelain","brocade","peony","matcha","goldleaf","boba","tanghulu","takoyaki","goldribbon","jadefin","mistrain","snowfrost","aurora","duskglow","thunder","rainbowtail","bordeaux","vanillasundae","diamondstar","ghostfire"].indexOf(sp.pattern) >= 0){
     var craftBody = {
       creamveil:["#fffdf6","#fff3e2","#ffd9e4"], porcelain:["#ffffff","#fdfbf5","#e8eef7"],
       brocade:["#e5383b","#b01e32","#7f1d2d"], peony:["#f6c453","#e88f3a","#c1442e"],
@@ -3499,10 +4049,19 @@ ctx.bezierCurveTo(bw * 0.7, bh * 0.9, bw * 0.95, bh * 0.54, bw * 0.98, bh * 0.02
       thunder:["#8aa3ba","#4a6178","#2c3e52"],
       rainbowtail:["rgba(255,255,255,.96)","rgba(224,247,255,.85)","rgba(255,214,232,.7)"],
       bordeaux:["#8e1230","#4d0a1e","#2a040f"], vanillasundae:["#fffdf4","#fff1cf","#ffe3a3"],
-      diamondstar:["rgba(255,255,255,.98)","rgba(234,249,255,.92)","rgba(168,216,245,.78)"]
+      diamondstar:["rgba(255,255,255,.98)","rgba(234,249,255,.92)","rgba(168,216,245,.78)"],
+      ghostfire:["rgba(238,231,255,.94)","rgba(150,130,240,.84)","rgba(78,64,175,.78)"]
     }[sp.pattern];
     var cbg = ctx.createLinearGradient(bw, -bh, -bw, bh);
     cbg.addColorStop(0, craftBody[0]); cbg.addColorStop(0.52, craftBody[1]); cbg.addColorStop(1, craftBody[2]);
+    if (sp.pattern === "ghostfire"){
+      cbg = ctx.createLinearGradient(bw, -bh * 1.1, -bw, bh * 1.1);
+      cbg.addColorStop(0, "rgba(255,240,247,.95)");
+      cbg.addColorStop(0.3, "rgba(233,213,255,.92)");
+      cbg.addColorStop(0.55, "rgba(167,139,250,.88)");
+      cbg.addColorStop(0.8, "rgba(109,127,242,.84)");
+      cbg.addColorStop(1, "rgba(61,52,136,.82)");
+    }
     ctx.fillStyle = cbg;
   } else if (sp.pattern === "rainbow"){
     var rg = ctx.createLinearGradient(-bw, -bh, bw, bh);
@@ -3957,6 +4516,83 @@ if (sp.pattern === "bordeaux"){
       });
       ctx.restore();
     }
+if (sp.pattern === "ghostfire"){
+      blob(-bw * 0.58, -bh * 0.5, bh * 0.52, "#5a4fb8", 0.42, 1.4);
+      blob(bw * 0.34, bh * 0.55, bh * 0.5, "#4a3f9e", 0.38, 3.6);
+      blob(-bw * 0.12, bh * 0.62, bh * 0.44, "#9d8fff", 0.34, 5.2);
+      ctx.save();
+      ctx.lineCap = "round";
+      [[-0.62,-0.28,0.5],[-0.3,0.34,0.62],[0.08,-0.52,0.44],[0.42,0.2,0.5]].forEach(function(p, i){
+        ctx.strokeStyle = i % 2 ? "rgba(201,188,255,.4)" : "rgba(143,227,245,.34)";
+        ctx.lineWidth = 2.3;
+        ctx.beginPath();
+        ctx.arc(p[0] * bw, p[1] * bh + Math.sin(t * 1.9 + i * 1.8) * 1.1, p[2] * bh, Math.PI * 0.15, Math.PI * 1.35);
+        ctx.stroke();
+      });
+      ctx.restore();
+      var flameX = -bw * 0.1 + Math.sin(t * 1.6) * 1.6;
+      var flameY = bh * 0.08 + Math.cos(t * 2.1) * 1.3;
+      var flick = 1 + Math.sin(t * 7.3) * 0.09 + Math.sin(t * 11.7) * 0.05;
+      ctx.save();
+      ctx.translate(flameX, flameY);
+      var glow = ctx.createRadialGradient(0, 0, 1, 0, 0, bh * 0.95);
+      glow.addColorStop(0, "rgba(143,227,245,.75)");
+      glow.addColorStop(0.45, "rgba(89,140,255,.4)");
+      glow.addColorStop(1, "rgba(122,111,208,0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(0, 0, bh * 0.95, 0, Math.PI * 2); ctx.fill();
+      ctx.rotate(Math.sin(t * 3.4) * 0.12);
+      ctx.scale(1, flick);
+      [[-5.6, 7.5, 0.5], [5.8, 8.6, -0.46]].forEach(function(sd){
+        ctx.save();
+        ctx.translate(sd[0], 2.6);
+        ctx.rotate(sd[2] + Math.sin(t * 5.1 + sd[0]) * 0.1);
+        var sdg = ctx.createLinearGradient(0, -sd[1], 0, 3);
+        sdg.addColorStop(0, "rgba(196,181,253,.9)");
+        sdg.addColorStop(0.6, "rgba(143,123,255,.75)");
+        sdg.addColorStop(1, "rgba(89,216,255,.55)");
+        ctx.fillStyle = sdg;
+        ctx.beginPath();
+        ctx.moveTo(0, -sd[1]);
+        ctx.quadraticCurveTo(2.6, -sd[1] * 0.3, 1.6, 2.2);
+        ctx.quadraticCurveTo(0, 3.4, -1.6, 2.2);
+        ctx.quadraticCurveTo(-2.6, -sd[1] * 0.3, 0, -sd[1]);
+        ctx.fill();
+        ctx.restore();
+      });
+      [[7.6,12.6,"rgba(216,180,254,.9)","rgba(90,79,184,.85)"],
+       [5.7,9.8,"rgba(167,139,250,.94)","rgba(77,140,255,.92)"],
+       [3.9,7.0,"rgba(174,241,255,.96)","rgba(89,183,255,.95)"],
+       [2.1,4.4,"rgba(255,255,255,.99)","rgba(190,242,255,.98)"]].forEach(function(f){
+        var ifg = ctx.createLinearGradient(0, -f[1], 0, f[1] * 0.78);
+        ifg.addColorStop(0, f[2]);
+        ifg.addColorStop(0.55, f[3]);
+        ifg.addColorStop(1, f[3]);
+        ctx.fillStyle = ifg;
+        ctx.beginPath();
+        ctx.moveTo(0, -f[1]);
+        ctx.quadraticCurveTo(f[0], -f[1] * 0.28, f[0] * 0.62, f[1] * 0.42);
+        ctx.quadraticCurveTo(0, f[1] * 0.78, -f[0] * 0.62, f[1] * 0.42);
+        ctx.quadraticCurveTo(-f[0], -f[1] * 0.28, 0, -f[1]);
+        ctx.fill();
+      });
+      ctx.restore();
+      [[-0.72,0.42],[-0.44,-0.66],[0.24,0.68],[0.58,-0.5],[-0.05,-0.78]].forEach(function(p, i){
+        sparkle4(p[0] * bw, p[1] * bh + Math.sin(t * 2.6 + i * 2.0) * 1.2, 2.1 + (i % 2) * 0.7,
+                 i % 2 ? "#ddd0ff" : "#aef1ff", 0.45 + 0.55 * Math.abs(Math.sin(t * 3.9 + i * 1.8)));
+      });
+      ctx.save();
+      for (var ei = 0; ei < 6; ei++){
+        var ep = (t / 2.8 + ei / 6) % 1;
+        ctx.globalAlpha = Math.sin(ep * Math.PI) * 0.85;
+        ctx.fillStyle = ei % 2 ? "#c4b5fd" : "#aef1ff";
+        ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 5;
+        ctx.beginPath();
+        ctx.arc(flameX + Math.sin(ep * 7 + ei * 2.4) * 4.6, flameY - 4 - ep * bh * 0.95, 0.85 - ep * 0.35, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
 if (sp.pattern === "boba"){
 
 blob(-bw * 0.42, -bh * 0.7, bh * 0.5, "#a8642f", 0.34, 1.6);
@@ -4359,12 +4995,22 @@ ctx.strokeStyle = isPug ? "rgba(90,40,20,0)" : isPiggy ? "rgba(214,120,150,.28)"
 if (isRanchu || sp.name === "舒芙蕾"){
     var wen = silhouette ? bodyC :
       (sp.name === "布丁" ? "#b06a2c" : (sp.pattern === "tanghulu" ? "#e63946" : (sp.pattern === "tiramisu" ? "#5a3822" : (sp.name === "舒芙蕾" ? "#fff6e0" :
-       (sp.name === "錦繡牡丹獅" ? "#cf2e2e" : (sp.pattern === "snowfrost" ? "#ffffff" : (sp.pattern === "duskglow" ? "#e4572e" : mixHex(bodyC, "#ffffff", 0.14))))))));
+       (sp.name === "錦繡牡丹獅" ? "#cf2e2e" : (sp.pattern === "snowfrost" ? "#ffffff" : (sp.pattern === "duskglow" ? "#e4572e" : (sp.pattern === "ghostfire" ? "rgba(196,181,253,.95)" : mixHex(bodyC, "#ffffff", 0.14)))))))));
     var bumps = [[0.34,-0.86,0.34],[0.62,-0.72,0.4],[0.84,-0.38,0.42],
                  [0.88,0.08,0.4],[0.68,0.48,0.36],[0.4,0.66,0.3],[0.52,-0.3,0.38]];
-    var wenScale = sp.name === "錦繡牡丹獅" ? 1.24 : (sp.pattern === "tiramisu" || sp.pattern === "duskglow" ? 1.18 : (sp.pattern === "snowfrost" ? 1.16 : 1));
+    var wenScale = sp.name === "錦繡牡丹獅" ? 1.24 : (sp.pattern === "tiramisu" || sp.pattern === "duskglow" ? 1.18 : (sp.pattern === "snowfrost" ? 1.16 : (sp.pattern === "ghostfire" ? 1.12 : 1)));
     bumps.forEach(function(p){
-      ctx.fillStyle = wen;
+      if (!silhouette && sp.pattern === "ghostfire"){
+        var weng = ctx.createRadialGradient(p[0] * bw - p[2] * bh * 0.35, p[1] * bh - p[2] * bh * 0.4, 0.6,
+                                            p[0] * bw, p[1] * bh, p[2] * bh * wenScale);
+        weng.addColorStop(0, "rgba(255,240,247,.97)");
+        weng.addColorStop(0.45, "rgba(216,180,254,.95)");
+        weng.addColorStop(0.78, "rgba(143,123,255,.92)");
+        weng.addColorStop(1, "rgba(89,183,255,.9)");
+        ctx.fillStyle = weng;
+      } else {
+        ctx.fillStyle = wen;
+      }
       ctx.beginPath(); ctx.arc(p[0] * bw, p[1] * bh, p[2] * bh * wenScale, 0, Math.PI * 2); ctx.fill();
       if (!silhouette){
         ctx.strokeStyle = sp.name === "錦繡牡丹獅" ? "rgba(120,10,20,.35)" : "rgba(90,40,20,.14)";
@@ -4761,6 +5407,206 @@ if (sp.pattern === "diamondstar"){
     ctx.restore();
   }
 
+if (sp.pattern === "ghostfire"){
+    function ghostFlame(fx, fy, fs, lean, alpha){
+      ctx.save();
+      ctx.translate(fx, fy);
+      ctx.rotate(lean);
+      ctx.globalAlpha = alpha;
+      var halo = ctx.createRadialGradient(0, -fs * 0.4, 1, 0, -fs * 0.4, fs * 2.1);
+      halo.addColorStop(0, "rgba(143,227,245,.55)");
+      halo.addColorStop(0.5, "rgba(122,111,208,.26)");
+      halo.addColorStop(1, "rgba(122,111,208,0)");
+      ctx.fillStyle = halo;
+      ctx.beginPath(); ctx.arc(0, -fs * 0.4, fs * 2.1, 0, Math.PI * 2); ctx.fill();
+      ctx.save();
+      ctx.globalAlpha = alpha * (0.35 + 0.2 * Math.sin(t * 3.3));
+      ctx.strokeStyle = "#c4b5fd"; ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.ellipse(0, -fs * 0.35, fs * 1.28, fs * 1.5, 0, Math.PI * 0.15, Math.PI * 1.25);
+      ctx.stroke();
+      ctx.restore();
+      [[1,1.78,"#8f7bff","#5a4fb8"],[0.74,1.4,"#7db4ff","#4d8cff"],
+       [0.5,1.02,"#aef1ff","#59d8ff"],[0.27,0.64,"#ffffff","#e8fbff"]].forEach(function(f, fi){
+        var fg2 = ctx.createLinearGradient(0, -fs * f[1], 0, fs * 0.58);
+        fg2.addColorStop(0, f[2]);
+        fg2.addColorStop(1, f[3]);
+        ctx.fillStyle = fg2;
+        if (fi < 2){ ctx.shadowColor = f[2]; ctx.shadowBlur = 8; }
+        var sway = Math.sin(t * 5.6 + fi * 0.7) * fs * 0.1;
+        ctx.beginPath();
+        ctx.moveTo(sway, -fs * f[1]);
+        ctx.bezierCurveTo(fs * f[0] * 0.72 + sway, -fs * f[1] * 0.72,
+                          fs * f[0], -fs * f[1] * 0.28, fs * f[0] * 0.62, fs * 0.34);
+        ctx.quadraticCurveTo(0, fs * 0.6, -fs * f[0] * 0.62, fs * 0.34);
+        ctx.bezierCurveTo(-fs * f[0], -fs * f[1] * 0.28,
+                          -fs * f[0] * 0.55 + sway, -fs * f[1] * 0.78, sway, -fs * f[1]);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      });
+      ctx.save();
+      for (var fi2 = 0; fi2 < 3; fi2++){
+        var fp = (t / 1.9 + fi2 / 3 + fs * 0.13) % 1;
+        ctx.globalAlpha = alpha * Math.sin(fp * Math.PI) * 0.9;
+        ctx.fillStyle = fi2 % 2 ? "#ddd0ff" : "#aef1ff";
+        ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 5;
+        ctx.beginPath();
+        ctx.arc(Math.sin(fp * 6 + fi2 * 2.2) * fs * 0.55, -fs * 1.55 - fp * fs * 1.15, 0.62 - fp * 0.25, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+      ctx.restore();
+    }
+    if (silhouette){
+      ctx.save();
+      ctx.translate(bw * 0.38, -bh * 0.94);
+      ctx.fillStyle = bodyC;
+      ctx.beginPath();
+      ctx.moveTo(0, -19);
+      ctx.quadraticCurveTo(4.6, -12.5, 3.2, -8.6);
+      ctx.quadraticCurveTo(0, -7.2, -3.2, -8.6);
+      ctx.quadraticCurveTo(-4.6, -12.5, 0, -19);
+      ctx.fill();
+      ctx.fillRect(-4.6, -7.6, 9.2, 10.5);
+      ctx.restore();
+    } else {
+      [[-bw * 0.82, -bh * 1.28, 3.4, 0], [bw * 0.92, -bh * 1.34, 2.8, 2.4]].forEach(function(wisp){
+        var bobY = Math.sin(t * 2.3 + wisp[3]) * 2.0;
+        ctx.save();
+        ctx.strokeStyle = "rgba(143,227,245,.5)"; ctx.lineWidth = 1.5; ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(wisp[0], wisp[1] + bobY + wisp[2] * 0.7);
+        ctx.quadraticCurveTo(wisp[0] - 3.4, wisp[1] + bobY + wisp[2] * 2.1,
+                             wisp[0] + Math.sin(t * 3.1 + wisp[3]) * 2.6, wisp[1] + bobY + wisp[2] * 3.1);
+        ctx.stroke();
+        ctx.restore();
+        ghostFlame(wisp[0], wisp[1] + bobY, wisp[2], Math.sin(t * 3.6 + wisp[3]) * 0.16, 0.92);
+      });
+      ctx.save();
+      ctx.translate(bw * 0.38, -bh * 0.94);
+      ctx.rotate(Math.sin(t * 2.5) * 0.05);
+      ctx.scale(1.18, 1.18);
+      ctx.fillStyle = "rgba(40,32,110,.35)";
+      ctx.beginPath(); ctx.ellipse(0, 4.6, 7.6, 2.1, 0, 0, Math.PI * 2); ctx.fill();
+      var saucer = ctx.createLinearGradient(-7, 0, 7, 0);
+      saucer.addColorStop(0, "#8f7bff");
+      saucer.addColorStop(0.45, "#e9e2ff");
+      saucer.addColorStop(1, "#7a6fd0");
+      ctx.fillStyle = saucer;
+      ctx.beginPath();
+      ctx.moveTo(-7.2, 3.4);
+      ctx.quadraticCurveTo(0, 6.4, 7.2, 3.4);
+      ctx.quadraticCurveTo(0, 4.9, -7.2, 3.4);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,.75)"; ctx.lineWidth = 0.65; ctx.stroke();
+      [[-5.6, 4.1], [5.6, 4.1]].forEach(function(sd2){
+        ctx.fillStyle = "#aef1ff";
+        ctx.shadowColor = "#59d8ff"; ctx.shadowBlur = 5;
+        ctx.beginPath(); ctx.arc(sd2[0], sd2[1], 0.72, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowBlur = 0;
+      });
+      var wax = ctx.createLinearGradient(-4.6, 0, 4.6, 0);
+      wax.addColorStop(0, "#ddd0ff");
+      wax.addColorStop(0.3, "#fffdf6");
+      wax.addColorStop(0.62, "#f3ecff");
+      wax.addColorStop(1, "#b3a4ec");
+      ctx.fillStyle = wax;
+      ctx.beginPath();
+      ctx.moveTo(-4.6, -6.4);
+      ctx.lineTo(4.6, -6.4);
+      ctx.lineTo(4.6, 2.6);
+      ctx.quadraticCurveTo(4.6, 3.8, 3.2, 3.8);
+      ctx.lineTo(-3.2, 3.8);
+      ctx.quadraticCurveTo(-4.6, 3.8, -4.6, 2.6);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "rgba(90,79,184,.55)"; ctx.lineWidth = 0.7; ctx.stroke();
+      var pool = ctx.createRadialGradient(0, -6.6, 0.4, 0, -6.4, 4.8);
+      pool.addColorStop(0, "#eafcff");
+      pool.addColorStop(0.5, "#fffdf6");
+      pool.addColorStop(1, "#ddd0ff");
+      ctx.fillStyle = pool;
+      ctx.beginPath(); ctx.ellipse(0, -6.4, 4.6, 1.55, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "rgba(143,123,255,.55)"; ctx.stroke();
+      ctx.fillStyle = "rgba(174,241,255,.8)";
+      ctx.beginPath(); ctx.ellipse(0, -6.55, 2.1, 0.72, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(232,224,255,.97)";
+      [[-4.0, -3.4, 1.25, 3.4], [3.9, -4.2, 1.05, 2.5], [1.8, -5.2, 0.85, 1.8]].forEach(function(drip){
+        ctx.beginPath();
+        ctx.ellipse(drip[0], drip[1] + drip[3] * 0.4, drip[2], drip[3] * 0.62, 0, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.fillStyle = "rgba(255,255,255,.75)";
+      ctx.beginPath(); ctx.ellipse(-2.7, -1.6, 1.05, 3.6, 0.06, 0, Math.PI * 2); ctx.fill();
+      [[-1.9, -1.2], [1.6, 0.6], [-0.4, 2.2]].forEach(function(dot, di){
+        ctx.save();
+        ctx.translate(dot[0], dot[1]);
+        ctx.fillStyle = di % 2 ? "rgba(89,216,255,.85)" : "rgba(167,139,250,.85)";
+        ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 4;
+        ctx.beginPath();
+        ctx.moveTo(0, -1.25);
+        ctx.quadraticCurveTo(0, 0, 1.25, 0);
+        ctx.quadraticCurveTo(0, 0, 0, 1.25);
+        ctx.quadraticCurveTo(0, 0, -1.25, 0);
+        ctx.quadraticCurveTo(0, 0, 0, -1.25);
+        ctx.fill();
+        ctx.restore();
+      });
+      ctx.strokeStyle = "#3a2f6e"; ctx.lineWidth = 1.15; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(0, -6.6); ctx.quadraticCurveTo(0.5, -8.2, 0.2, -9.2); ctx.stroke();
+      ctx.restore();
+      ctx.save();
+      ctx.translate(bw * 0.38, -bh * 0.94);
+      ctx.rotate(Math.sin(t * 2.5) * 0.05);
+      ctx.scale(1.18, 1.18);
+      ghostFlame(0.2, -9.4, 4.9 + Math.sin(t * 8.2) * 0.35, Math.sin(t * 4.4) * 0.13, 1);
+      ctx.restore();
+      var phase = t % 3.4;
+      var mouthX = bw * 0.99, mouthY = bh * 0.2;
+      if (phase < 1.15){
+        var open = Math.sin(Math.min(phase / 1.15, 1) * Math.PI);
+        ctx.save();
+        ctx.fillStyle = "rgba(38,28,96,.92)";
+        ctx.beginPath();
+        ctx.ellipse(mouthX, mouthY, 1.1 + open * 1.7, 1.3 + open * 2.1, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(143,227,245,.95)"; ctx.lineWidth = 0.95; ctx.stroke();
+        ctx.fillStyle = "rgba(174,241,255,.9)";
+        ctx.beginPath(); ctx.arc(mouthX - 0.4, mouthY + 0.7, 0.75 + open * 0.5, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+      for (var gi = 0; gi < 3; gi++){
+        var gp = (phase - gi * 0.38) / 1.95;
+        if (gp < 0 || gp > 1) continue;
+        var gx = mouthX + 3.5 + gp * 14 + Math.sin(t * 3.4 + gi * 2.1) * 2.2;
+        var gy = mouthY - gp * 23 - gi * 1.6;
+        var gr = 2.7 + gp * 3.5;
+        var ga = Math.sin(Math.min(gp * 1.18, 1) * Math.PI) * 0.96;
+        ctx.save();
+        ctx.globalAlpha = ga;
+        var bg2 = ctx.createRadialGradient(gx - gr * 0.36, gy - gr * 0.42, gr * 0.12, gx, gy, gr);
+        bg2.addColorStop(0, "rgba(255,255,255,.92)");
+        bg2.addColorStop(0.42, "rgba(174,241,255,.34)");
+        bg2.addColorStop(1, "rgba(122,111,208,.42)");
+        ctx.fillStyle = bg2;
+        ctx.beginPath(); ctx.arc(gx, gy, gr, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "rgba(221,208,255,.95)"; ctx.lineWidth = 0.95; ctx.stroke();
+        ctx.strokeStyle = "rgba(255,183,230,.85)"; ctx.lineWidth = 0.8;
+        ctx.beginPath(); ctx.arc(gx, gy, gr * 0.92, Math.PI * 0.9, Math.PI * 1.55); ctx.stroke();
+        ctx.strokeStyle = "rgba(174,241,255,.9)";
+        ctx.beginPath(); ctx.arc(gx, gy, gr * 0.92, Math.PI * 1.7, Math.PI * 2.25); ctx.stroke();
+        ctx.restore();
+        ghostFlame(gx, gy + gr * 0.34, gr * 0.62, Math.sin(t * 5.2 + gi * 1.7) * 0.18, ga);
+        ctx.save();
+        ctx.globalAlpha = ga;
+        ctx.fillStyle = "rgba(255,255,255,.95)";
+        ctx.beginPath();
+        ctx.ellipse(gx - gr * 0.38, gy - gr * 0.44, gr * 0.2, gr * 0.12, -0.6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+  }
+
 if (isPug){
     function pugEar(ex, ey, ew, eh, sway, dark){
       ctx.save();
@@ -4919,13 +5765,14 @@ ctx.strokeStyle = "rgba(84,56,42,.55)"; ctx.lineWidth = 1.0;
         ctx.beginPath(); ctx.arc(ex + er * 0.18, ey + er * 0.24, er * 0.09, 0, Math.PI * 2); ctx.fill();
       });
     } else {
-      var eyeR = [3.7, 3.25, 2.75, 3.1, 3.05, 2.85, 2.95, 3.02, 3.1][cat] * (isBubble ? 0.88 : 1);
+      var eyeR = [3.7, 3.25, 2.75, 3.1, 3.05, 2.85, 2.95, 3.02, 3.1, 3.1, 3.2, 3.1][cat] * (isBubble ? 0.88 : 1);
       if (sp.name === "仙氣奶油蝶尾") eyeR *= 1.22;
       if (sp.name === "抹茶玉露珍珠鱗") eyeR *= 1.12;
       if (isGoldRibbon) eyeR *= 1.05;
       if (isTilapia) eyeR *= 1.14;
       if (sp.pattern === "snowfrost" || sp.pattern === "mistrain" || sp.pattern === "rainbowtail" || sp.pattern === "vanillasundae") eyeR *= 1.1;
       if (sp.pattern === "diamondstar") eyeR *= 1.08;
+      if (sp.pattern === "ghostfire") eyeR *= 1.14;
       var exx = bw * 0.6, eyy = -bh * 0.2;
 
 ctx.fillStyle = isTilapia ? "#8a5a44" : darkBody || cat >= 2 ? accentC : "#7a3b12";
@@ -4949,7 +5796,7 @@ ctx.strokeStyle = "rgba(40,18,30,.55)"; ctx.lineWidth = 0.8;
       }
     }
 
-var blushA = [0.52, 0.38, 0.2, 0.42, 0.36, 0.24, 0.22, 0.17, 0.12][cat];
+var blushA = [0.52, 0.38, 0.2, 0.42, 0.36, 0.24, 0.22, 0.17, 0.12, 0.12, 0.3, 0.12][cat];
     if (sp.name === "舒芙蕾" || sp.name === "布丁") blushA = 0.48;
     if (sp.name === "仙氣奶油蝶尾") blushA = 0.42;
     if (sp.name === "抹茶玉露珍珠鱗") blushA = 0.44;
@@ -4972,7 +5819,7 @@ var blushA = [0.52, 0.38, 0.2, 0.42, 0.36, 0.24, 0.22, 0.17, 0.12][cat];
     if (slim || isTelescope || sp.name === "曜石" || sp.name === "朝露") blushA = 0;
     if (blushA > 0){
       ctx.save();
-      ctx.globalAlpha = blushA; ctx.fillStyle = "#ff9eb5";
+      ctx.globalAlpha = sp.pattern === "ghostfire" ? 0.34 : blushA; ctx.fillStyle = sp.pattern === "ghostfire" ? "#d8b4fe" : "#ff9eb5";
       ctx.beginPath();
       if (isPug || isPiggy) ctx.ellipse(bw * 0.28, bh * 0.34, bh * 0.31, bh * 0.2, -0.15, 0, Math.PI * 2);
       else ctx.ellipse(bw * 0.36, bh * 0.3, bh * 0.34, bh * 0.2, -0.18, 0, Math.PI * 2);
@@ -5122,6 +5969,127 @@ if (!silhouette && cat >= 3){
     });
     ctx.restore();
   }
+  if (!silhouette && sp.pattern === "diamondstar"){
+    var dPhase = t % 3.6;
+    var dMouthX = bw * 0.99, dMouthY = bh * 0.18;
+    function spitDiamond(cx, cy, s, rot, alpha, tint){
+      var palettes = [
+        ["#ffffff", "#aee9ff", "#38b6e8", "#dff6ff", "#1d8fd1"],
+        ["#fff5f9", "#ffc2d9", "#ff7fab", "#ffe3ee", "#e7548c"],
+        ["#f4f0ff", "#cdb8ff", "#8f6bf0", "#e9e0ff", "#6d4bd8"],
+        ["#f2fffb", "#a8f0dc", "#2fd8b8", "#dcfff3", "#12a88a"]
+      ];
+      var pal = palettes[tint % palettes.length];
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(rot);
+      ctx.globalAlpha = alpha;
+      var halo = ctx.createRadialGradient(0, 0, s * 0.2, 0, 0, s * 2.05);
+      halo.addColorStop(0, "rgba(205,239,253,.68)");
+      halo.addColorStop(0.55, "rgba(127,212,247,.18)");
+      halo.addColorStop(1, "rgba(127,212,247,0)");
+      ctx.fillStyle = halo;
+      ctx.beginPath(); ctx.arc(0, 0, s * 2.05, 0, Math.PI * 2); ctx.fill();
+      ctx.shadowColor = "#7fd4f7"; ctx.shadowBlur = 6;
+      var facets = [
+        [[-0.62,-0.78],[0.62,-0.78],[0.38,-0.28],[-0.38,-0.28], pal[0]],
+        [[-0.62,-0.78],[-0.38,-0.28],[-1,-0.28], null, pal[1]],
+        [[0.62,-0.78],[1,-0.28],[0.38,-0.28], null, pal[2]],
+        [[-1,-0.28],[-0.38,-0.28],[0,0.95], null, pal[2]],
+        [[-0.38,-0.28],[0.38,-0.28],[0,0.95], null, pal[3]],
+        [[0.38,-0.28],[1,-0.28],[0,0.95], null, pal[4]]
+      ];
+      facets.forEach(function(f){
+        ctx.fillStyle = f[4];
+        ctx.beginPath();
+        ctx.moveTo(f[0][0] * s, f[0][1] * s);
+        ctx.lineTo(f[1][0] * s, f[1][1] * s);
+        ctx.lineTo(f[2][0] * s, f[2][1] * s);
+        if (f[3]) ctx.lineTo(f[3][0] * s, f[3][1] * s);
+        ctx.closePath(); ctx.fill();
+      });
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.lineWidth = Math.max(0.45, s * 0.1);
+      ctx.beginPath();
+      ctx.moveTo(-s, -0.28 * s); ctx.lineTo(s, -0.28 * s);
+      ctx.moveTo(-0.62 * s, -0.78 * s); ctx.lineTo(-0.38 * s, -0.28 * s); ctx.lineTo(0, 0.95 * s);
+      ctx.moveTo(0.62 * s, -0.78 * s); ctx.lineTo(0.38 * s, -0.28 * s); ctx.lineTo(0, 0.95 * s);
+      ctx.stroke();
+      ctx.strokeStyle = "rgba(28,105,175,.96)"; ctx.lineWidth = Math.max(0.6, s * 0.16);
+      ctx.beginPath();
+      ctx.moveTo(-0.62 * s, -0.78 * s); ctx.lineTo(0.62 * s, -0.78 * s);
+      ctx.lineTo(s, -0.28 * s); ctx.lineTo(0, 0.95 * s); ctx.lineTo(-s, -0.28 * s);
+      ctx.closePath(); ctx.stroke();
+      ctx.fillStyle = "rgba(255,255,255,.96)";
+      ctx.beginPath(); ctx.ellipse(-0.3 * s, -0.56 * s, 0.24 * s, 0.11 * s, -0.45, 0, Math.PI * 2); ctx.fill();
+      var tw = 0.45 + 0.55 * Math.abs(Math.sin(t * 5.2 + tint * 1.9));
+      ctx.save();
+      ctx.translate(0.82 * s, -0.72 * s);
+      ctx.globalAlpha = alpha * tw;
+      ctx.fillStyle = "#ffffff";
+      ctx.shadowColor = "#bdeaff"; ctx.shadowBlur = 5;
+      var sr = s * 0.42;
+      ctx.beginPath();
+      ctx.moveTo(0, -sr);
+      ctx.quadraticCurveTo(0, 0, sr, 0);
+      ctx.quadraticCurveTo(0, 0, 0, sr);
+      ctx.quadraticCurveTo(0, 0, -sr, 0);
+      ctx.quadraticCurveTo(0, 0, 0, -sr);
+      ctx.fill();
+      ctx.restore();
+      ctx.restore();
+    }
+    if (dPhase < 1.62){
+      var dFade = Math.min(dPhase / 0.16, 1) * Math.min((1.62 - dPhase) / 0.3, 1);
+      var dOpen = (0.3 + 0.7 * Math.abs(Math.sin(dPhase / 0.42 * Math.PI))) * dFade;
+      ctx.save();
+      ctx.fillStyle = "rgba(34,58,104,.94)";
+      ctx.beginPath();
+      ctx.ellipse(dMouthX, dMouthY, 1.05 + dOpen * 1.8, 1.25 + dOpen * 2.2, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,168,200,.96)"; ctx.lineWidth = 0.95; ctx.stroke();
+      ctx.fillStyle = "rgba(174,233,255,.92)";
+      ctx.beginPath(); ctx.arc(dMouthX - 0.35, dMouthY + 0.75, 0.65 + dOpen * 0.5, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+    [[0.1, 6.2, 13, 23.5, -0.34, 0],
+     [0.52, 5.0, 10.5, 26.5, 0.44, 1],
+     [0.94, 3.9, 15, 21.5, -0.55, 2],
+     [1.3, 2.8, 9, 24.5, 0.68, 3]].forEach(function(gem, gi){
+      var p = (dPhase - gem[0]) / 2.05;
+      if (p < 0 || p > 1) return;
+      var ease = 1 - Math.pow(1 - p, 2);
+      var rise = p * p * (3 - 2 * p);
+      var gx = dMouthX + 2.6 + ease * gem[2] + Math.sin(t * 3.1 + gi * 2.2) * 1.7 * p;
+      var gy = dMouthY - rise * gem[3] + Math.sin(p * Math.PI) * 1.1;
+      var gs = gem[1] * (0.32 + 0.68 * Math.min(p * 4.2, 1));
+      var ga = Math.min(p * 5, 1) * (p < 0.75 ? 1 : Math.max(0, (1 - p) / 0.25)) * 0.98;
+      for (var di = 1; di <= 3; di++){
+        var dp = p - di * 0.07;
+        if (dp <= 0) continue;
+        var dease = 1 - Math.pow(1 - dp, 2);
+        var drise = dp * dp * (3 - 2 * dp);
+        ctx.save();
+        ctx.globalAlpha = ga * (0.62 - di * 0.16) * (0.5 + 0.5 * Math.abs(Math.sin(t * 6 + gi * 2 + di * 1.7)));
+        ctx.fillStyle = di % 2 ? "#ffffff" : "#aee9ff";
+        ctx.shadowColor = "#7fd4f7"; ctx.shadowBlur = 4;
+        var dx = dMouthX + 2.6 + dease * gem[2] + Math.sin(t * 3.1 + gi * 2.2) * 1.7 * dp;
+        var dy = dMouthY - drise * gem[3] + Math.sin(dp * Math.PI) * 1.1 + di * 1.35;
+        var dr = Math.max(0.7, gs * (0.3 - di * 0.055));
+        ctx.translate(dx, dy);
+        ctx.rotate(t * 2.4 + di);
+        ctx.beginPath();
+        ctx.moveTo(0, -dr);
+        ctx.quadraticCurveTo(0, 0, dr, 0);
+        ctx.quadraticCurveTo(0, 0, 0, dr);
+        ctx.quadraticCurveTo(0, 0, -dr, 0);
+        ctx.quadraticCurveTo(0, 0, 0, -dr);
+        ctx.fill();
+        ctx.restore();
+      }
+      spitDiamond(gx, gy, gs, Math.sin(t * 2.2 + gi * 1.8) * 0.24 + p * gem[4], ga, gem[5]);
+    });
+  }
   ctx.restore();
 }
 </script>
@@ -5178,10 +6146,10 @@ fishes.forEach(function(f){ f.x = rand(50,PW-50); f.y = rand(70,PH-80);});
 seedPond();
 
 var SPECIAL_SPAWN = [
-{ name:"巨無霸錦鯉", w:15, modes:["timed","classic"], msg:"巨無霸錦鯉！1000 分，紙網耐久 -130！" },
+{ name:"巨無霸錦鯉", w:15, modes:["timed","classic"], msg:"巨無霸錦鯉！1000 分，用紙網撈耐久 -130 起！" },
 { name:"閃電黑金魚", w:25, modes:["timed"], msg:"閃電黑金魚出現！撈到 +5 秒，抓得住嗎？" },
 { name:"修網小螃蟹", w:40, modes:["classic"], msg:"修網小螃蟹出現！撈到修復紙網耐久 +15" },
-{ name:"小綠龜", w:30, modes:["timed","classic"], msg:"小綠龜游過來了！撈到解鎖成就" },
+{ name:"小綠龜", w:30, modes:["timed","classic"], msg:"小綠龜游過來了！第一次撈到解鎖成就" },
 { name:"檸檬水母", w:35, modes:["timed","classic"], msg:"檸檬水母出現！撈到 -1500 分、金幣 -600，小心避開！" }
 ];
 function spawnSpecial(){
@@ -6020,7 +6988,7 @@ inside.forEach(function(f){ if (f.sp.kind === "crab") crabLoad += spWeight(f.sp)
 load = Math.max(giantFish ? giantCost : 0, load - crabLoad);
 }
 if (giantFish && !koiTooHeavy)
-floaters.push({ text:"好重！！紙網耐久 -" + giantCost, x:net.x, y:net.y-64, t0:elapsed, color:"#ffb3ba", size:17});
+floaters.push({ text:"好重！！紙網耐久 -" + (load % 1 ? load.toFixed(1) : load), x:net.x, y:net.y-64, t0:elapsed, color:"#ffb3ba", size:17});
 damageNet(load);
 }
 
@@ -6077,7 +7045,9 @@ var achId = f.sp.kind === "turtle" ? "turtle" :
             f.sp.kind === "crab" ? "crab" :
             f.sp.kind === "jelly" ? "jelly" :
             f.sp.kind === "lightning" ? "lightning" : null;
+var newAch = false;
 if (achId && !state.achievements[achId]){
+newAch = true;
 state.achievements[achId] = true;
 game.newAchievements.push(achievementById(achId));
 save();
@@ -6122,7 +7092,7 @@ if (opts.quiet){
 } else if (f.sp.kind === "giant"){
 showBanner("巨無霸錦鯉入手！+" + spScore(f.sp) + " 分", true, 2400);
 } else if (f.sp.kind === "turtle"){
-showBanner("撈到小綠龜！成就解鎖", false, 2200);
+showBanner(newAch ? "撈到小綠龜！成就解鎖" : "撈到小綠龜！", false, 2200);
 } else if (f.sp.kind === "lightning"){
 showBanner("抓住閃電黑金魚！+5 秒", false, 1900);
 } else if (f.sp.kind === "crab"){
@@ -6130,7 +7100,7 @@ showBanner("修網小螃蟹！紙網耐久 +15", false, 2000);
 } else if (f.sp.kind === "jelly"){
 showBanner("撈到檸檬水母！-1500 分，金幣 -" + jellyCoinPenalty +
 (game.coinsEarned < 0 ? "（本局金幣 " + game.coinsEarned + "，結算時從存的金幣扣）" : "") +
-(isNew ? "（圖鑑新朋友＋成就解鎖）" : ""), true, 2600);
+(isNew && newAch ? "（圖鑑新朋友＋成就解鎖）" : (isNew ? "（圖鑑新朋友）" : (newAch ? "（成就解鎖）" : ""))), true, 2600);
 } else if (f.sp.cat >= 8){
 showBanner("傳說金魚！"+f.sp.name+"！", true, 2200);
 } else if (f.sp.cat === 7){
@@ -6201,13 +7171,24 @@ var jellyNote = hasJelly ? "（含檸檬水母！-1500 分" +
 (game.lastJellyCoinPenalty > 0 ? "，金幣 -" + game.lastJellyCoinPenalty : "") +
 (game.coinsEarned < 0 ? "，本局金幣 " + game.coinsEarned : "") + "）" : "";
 var newCount = game.newSpecies.length - newBefore;
+var notes = [];
+if (hasGiant) notes.push("含巨無霸錦鯉！");
+if (list.some(function(f){ return f.sp.kind === "lightning"; })) notes.push("含閃電黑金魚，+5 秒！");
+if (hasCrab) notes.push("含修網小螃蟹，紙網耐久 +15");
+if (hasTurtle) notes.push("含小綠龜！");
+if (hasWeather) notes.push("含天氣魚！");
+if (hasPoem) notes.push("含詩意魚！");
+if (hasDream) notes.push("含夢幻魚！");
+if (hasSweet) notes.push("含甜夢魚！");
+if (hasFood) notes.push("含美食魚！");
+var noteText = notes.length ? "（" + notes.join("・") + "）" : "";
 if (hasLegend){
 var legendName = list.filter(function(f){ return f.sp.cat === 8;})
 .map(function(f){ return f.sp.name;}).join("、");
-showBanner("傳說金魚入手！" + legendName + "！魚網抓到 " + list.length + " 隻" + jellyNote, true, 2600);
+showBanner("傳說金魚入手！" + legendName + "！魚網抓到 " + list.length + " 隻 " + (gained >= 0 ? "+" : "") + gained + " 金幣" + noteText + jellyNote + (newCount ? "・新圖鑑 ×" + newCount : ""), true, 2600);
 } else {
 showBanner("魚網大豐收！抓到 " + list.length + " 隻 " + (gained >= 0 ? "+" : "") + gained + " 金幣" +
-(hasGiant ? "（含巨無霸錦鯉！）" : (hasCrab ? "（含修網小螃蟹！紙網耐久 +15）" : (hasTurtle ? "（含小綠龜！）" : (hasWeather ? "（含天氣魚！）" : (hasPoem ? "（含詩意魚！）" : (hasDream ? "（含夢幻魚！）" : (hasSweet ? "（含甜夢魚！）" : (hasFood ? "（含美食魚！）" : "")))))))) + jellyNote + (newCount ? "・新圖鑑 ×" + newCount : ""), hasJelly, hasJelly ? 2600 : 2200);
+noteText + jellyNote + (newCount ? "・新圖鑑 ×" + newCount : ""), hasJelly, hasJelly ? 2600 : 2200);
 }
 if (hasJelly) sfx("error");
 updateStats(); updateHud(); updateBigNetBtn();
@@ -6225,10 +7206,12 @@ else btn.textContent = "撒魚飼料 ×" + state.fishFood;
 function useFishFood(){
 if (!game.playing || state.fishFood <= 0) return;
 var extending = fishFoodActive();
+var foodRemainBefore = Math.max(0, fishFoodUntil - elapsed);
 state.fishFood -= 1;
 
 fishFoodUntil = Math.min(elapsed + FISH_FOOD_TIME * 2,
 Math.max(elapsed, fishFoodUntil) + FISH_FOOD_TIME);
+var foodRemainAfter = Math.max(0, fishFoodUntil - elapsed);
 save();
 
 var attracted = Math.min(3, Math.max(0, 19 - fishes.length));
@@ -6241,8 +7224,12 @@ color:["#ffb26b","#ff8c42","#ffd166","#ff70a6"][j%4]});
 }
 for (var k=0;k<5;k++)
 ripples.push({ x:rand(40,PW-40), y:rand(52,130), t0:elapsed + k*0.07, maxR:52, alpha:.6 });
-showBanner(extending ? "再撒一把魚飼料！稀有魚機率提升延長" :
-"撒下魚飼料！20 秒內稀有魚出現機率大增", false, 2100);
+showBanner((extending
+? (foodRemainAfter > foodRemainBefore + 0.01
+  ? "再撒一把魚飼料！稀有魚機率提升延長到約 " + Math.ceil(foodRemainAfter) + " 秒"
+  : "飼料生效已達 40 秒上限，這把主要補魚進池")
+: "撒下魚飼料！20 秒內稀有魚出現機率大增") +
+(attracted < 3 ? "（池裡太滿，只補進 " + attracted + " 隻）" : "（補進 3 隻）"), false, 2100);
 sfx("food");
 updateStats(); updateFishFoodBtn(); updateBigNetBtn();
 }
@@ -6370,7 +7357,7 @@ $("modeClassic").setAttribute("aria-pressed", selectedMode === "classic" ? "true
 $("bestTimed").textContent = state.bestScore > 0 ? "最佳 " + state.bestScore + " 分" : "";
 $("bestClassic").textContent = state.bestClassic > 0 ? "最佳 " + state.bestClassic + " 分" : "";
 $("startDesc").innerHTML = selectedMode === "classic"
-? "經典模式：只有 <b>8 支紙網</b>，撈到全破為止，比誰總分高。<br>慢慢平移靠近、快準狠撈起——拖太快水阻會撕破紙網！"
+? "經典模式：只有 <b>8 支紙網</b>，全破就結算（也可提前結算），比誰總分高。<br>慢慢平移靠近、快準狠撈起——拖太快水阻會撕破紙網！"
 : "限時狂熱：<b>60 秒</b>能撈多少是多少，紙網破了會換新網。<br>慢慢平移靠近、快準狠撈起——拖太快水阻會撕破紙網！";
 updateHud();
 }
@@ -6381,6 +7368,7 @@ state.mode = m;
 save();
 sfx("pop");
 setModeUI();
+updateStats();
 }
 $("modeTimed").addEventListener("click", function(){ pickMode("timed"); });
 $("modeClassic").addEventListener("click", function(){ pickMode("classic"); });
@@ -6394,6 +7382,7 @@ function updateStats(){
 $("statCoins").textContent = state.coins;
 $("statAlbum").textContent = albumCount() + " / " + SPECIES.length;
 $("statOwned").textContent = totalOwned();
+$("statBestLab").textContent = selectedMode === "classic" ? "經典最佳" : "狂熱最佳";
 $("statBest").textContent = selectedMode === "classic" ? state.bestClassic : state.bestScore;
 $("equipNetName").textContent = netById(state.equippedNet).name + "（耐久 " + netById(state.equippedNet).dur + "）";
 $("equipBigNetName").textContent = "×" + state.bigNets + "（商店 " + BIG_NET_PRICE + " 金幣／個）";
@@ -6449,6 +7438,7 @@ if (cb) cb();
 function duplicateStats(){
 var count = 0, value = 0, rareCount = 0;
 SPECIES.forEach(function(sp){
+if (sp.id === GHOST_ID || sp.id === DIAMOND_ID) return;
 var dup = Math.max(0, ownedCount(sp.id) - 1);
 count += dup; value += dup * spSell(sp);
 if (sp.cat >= 2) rareCount += dup;
@@ -6456,6 +7446,8 @@ if (sp.cat >= 2) rareCount += dup;
 return { count:count, value:value, rareCount:rareCount};
 }
 function doSell(sp, n){
+if (sp.id === GHOST_ID){ toast("鬼火蘭壽是狂熱榜限定獎勵，不可販售"); return; }
+if (sp.id === DIAMOND_ID){ toast("碎鑽星河蝶尾是經典榜限定獎勵，不可販售"); return; }
 n = Math.min(n, ownedCount(sp.id));
 if (n <= 0) return;
 var gain = n * spSell(sp);
@@ -6491,11 +7483,12 @@ var d = duplicateStats();
 if (d.count <= 0){ sfx("error"); toast("目前沒有重複的魚可以賣"); return;}
 var rareNote = d.rareCount > 0
 ? "<br><span class='warn'>其中包含 " + d.rareCount + " 隻稀有以上的重複魚，請確認真的要賣。</span>": "";
-askConfirm("賣掉所有重複的魚？",
-"每種金魚保留 1 隻，賣掉多餘的 <b>" + d.count + " 隻</b>，共可換 <b>" + d.value + " 金幣</b>。" + rareNote,
+askConfirm("賣掉重複的魚？",
+"每種金魚保留 1 隻（限定獎勵不可販售，不在內），賣掉多餘的 <b>" + d.count + " 隻</b>，共可換 <b>" + d.value + " 金幣</b>。" + rareNote,
 "確定賣掉，+" + d.value + " 金幣",
 function(){
 SPECIES.forEach(function(sp){
+if (sp.id === GHOST_ID || sp.id === DIAMOND_ID) return;
 var dup = Math.max(0, ownedCount(sp.id) - 1);
 if (dup > 0){
 state.owned[sp.id] -= dup;
@@ -6527,7 +7520,7 @@ $("albumTankName").textContent = tank.name;
 $("albumSummary").textContent = "圖鑑 " + albumCount() + "/" + SPECIES.length + "・持有 " + totalOwned() + " 隻・金幣 " + state.coins;
 var d = duplicateStats();
 $("bulkInfo").innerHTML = d.count > 0
-? "目前有 <b>" + d.count + " 隻</b>重複魚（每種留 1 隻），全部賣掉可換 <b>" + d.value + " 金幣</b>。圖鑑紀錄不會消失。"
+? "目前有 <b>" + d.count + " 隻</b>重複魚（每種留 1 隻，限定獎勵除外），全部賣掉可換 <b>" + d.value + " 金幣</b>。圖鑑紀錄不會消失。"
 : "目前沒有重複的魚。撈到同種第 2 隻以上，就能在這裡賣掉換金幣，圖鑑紀錄會保留。";
 $("bulkSellBtn").disabled = d.count <= 0;
 $("bulkSellBtn").textContent = d.count > 0? "一鍵賣多餘（+" + d.value + "）": "一鍵賣多餘";
@@ -6547,7 +7540,15 @@ var got = list.filter(function(s){ return state.album[s.id];}).length;
 if (ci === 9){
 html += '<div class="cat-head"><span class="cat-tag" style="background:'+cat.color+'">特殊</span>' +
 '<h3>特殊・彩蛋</h3><span class="prog">已收集 '+got+' / '+list.length+
-'・偶爾游進魚池的訪客，撈到解鎖成就</span><span class="rule"></span></div>';
+'・偶爾游進魚池的訪客，第一次撈到各有特殊成就</span><span class="rule"></span></div>';
+} else if (ci === 10){
+html += '<div class="cat-head"><span class="cat-tag" style="background:'+cat.color+'">狂熱限定</span>' +
+'<h3>狂熱限定金魚</h3><span class="prog">已收集 '+got+' / '+list.length+
+'・限時狂熱榜前 10 名・每週一後依當下榜單發放・魚池裡撈不到</span><span class="rule"></span></div>';
+} else if (ci === 11){
+html += '<div class="cat-head"><span class="cat-tag" style="background:'+cat.color+'">經典限定</span>' +
+'<h3>經典限定金魚</h3><span class="prog">已收集 '+got+' / '+list.length+
+'・經典模式榜前 10 名・每週一後依當下榜單發放・魚池裡撈不到</span><span class="rule"></span></div>';
 } else {
 html += '<div class="cat-head"><span class="cat-tag" style="background:'+cat.color+'">'+cat.name+'</span>' +
 '<h3>'+cat.name+'金魚</h3><span class="prog">已收集 '+got+' / '+list.length+
@@ -6557,14 +7558,20 @@ html += '<div class="fish-grid">';
 list.forEach(function(sp){
 var discovered =!!state.album[sp.id];
 var own = ownedCount(sp.id);
+var isGhost = sp.id === GHOST_ID;
+var isDiamond = sp.id === DIAMOND_ID;
 html += '<div class="fish-card'+(discovered?"":" locked")+'">' +
 '<canvas width="220" height="128" data-icon="'+sp.id+'"></canvas>' +
-'<div class="fname">'+(discovered? sp.name: "？？？")+'</div>' +
- '<div class="fmeta">' + (discovered
+'<div class="fname">'+(discovered || isGhost || isDiamond ? sp.name: "？？？")+'</div>' +
+ '<div class="fmeta">' + (isGhost || isDiamond
+? (discovered
+  ? "持有 <b>"+own+" 隻</b>・<b>限定獎勵，不可販售</b><br>獲得日期 <b>"+firstCaughtText(sp)+"</b>"
+  : "尚未獲得<br>" + (isGhost ? "限時狂熱榜" : "經典模式榜") + "前 10 名・每週一後依當下榜單發放")
+: (discovered
 ? "持有 <b>"+own+" 隻</b>・賣價 <b>"+spSell(sp)+"</b> 金幣<br>首次捕獲 <b>"+firstCaughtText(sp)+"</b>"
-: "尚未撈到，繼續挑戰！<br>首次捕獲：—") + '</div>' +
+: "尚未撈到，繼續挑戰！<br>首次捕獲：—")) + '</div>' +
 (sp.desc ? '<div class="fdesc">'+sp.desc+'</div>' : '');
-if (discovered){
+if (discovered && !isGhost && !isDiamond){
 html += '<div class="sell-row">' +
 '<button data-sell1="'+sp.id+'" '+(own<=0?"disabled":"")+'>賣 1 隻</button>' +
 '<button data-selldup="'+sp.id+'" '+(own<=1?"disabled":"")+'>賣多餘'+(own>1?"（"+(own-1)+"）":"")+'</button>' +
@@ -6593,7 +7600,7 @@ $("bigNetShop").innerHTML =
 '<div class="bignet-visual"><svg viewBox="0 0 128 84" aria-hidden="true" focusable="false"><defs><clipPath id="seaNetClip"><path d="M19 25 Q64 14 109 23 L105 61 Q64 73 23 62 Z"/></clipPath></defs><ellipse cx="64" cy="78" rx="42" ry="3.4" fill="#000" opacity=".25"/><path d="M7 9 Q13 17 19 24 M121 7 Q115 15 109 22" fill="none" stroke="#b39b66" stroke-width="2.3" stroke-linecap="round"/><path d="M19 25 Q64 14 109 23 L105 61 Q64 73 23 62 Z" fill="#bfe0d4" fill-opacity=".16"/><g clip-path="url(#seaNetClip)"><path d="M-50 8 L8 80 M-39 8 L19 80 M-28 8 L30 80 M-17 8 L41 80 M-6 8 L52 80 M5 8 L63 80 M16 8 L74 80 M27 8 L85 80 M38 8 L96 80 M49 8 L107 80 M60 8 L118 80 M71 8 L129 80 M82 8 L140 80 M93 8 L151 80 M104 8 L162 80 M115 8 L173 80 M126 8 L184 80 M0 8 L-58 80 M11 8 L-47 80 M22 8 L-36 80 M33 8 L-25 80 M44 8 L-14 80 M55 8 L-3 80 M66 8 L8 80 M77 8 L19 80 M88 8 L30 80 M99 8 L41 80 M110 8 L52 80 M121 8 L63 80 M132 8 L74 80 M143 8 L85 80 M154 8 L96 80 M165 8 L107 80 M176 8 L118 80" fill="none" stroke="#eaf6ec" stroke-opacity=".5" stroke-width="1"/></g><g transform="translate(39 45) rotate(-8) scale(1.1)"><path d="M9 0 L19 -7 L18 7 Z" fill="#f0a35e"/><ellipse cx="0" cy="0" rx="12" ry="6.6" fill="#dd7031"/><path d="M-2 -6 q5-4 9-2 q-3 3-9 2z" fill="#f0a35e"/><circle cx="-6.5" cy="-1" r="1.7" fill="#26302a"/></g><g transform="translate(72 39) rotate(-6) scale(-1.0 1.0)"><path d="M9 0 L19 -7 L18 7 Z" fill="#f2a9ba"/><ellipse cx="0" cy="0" rx="12" ry="6.6" fill="#e2798f"/><path d="M-2 -6 q5-4 9-2 q-3 3-9 2z" fill="#f2a9ba"/><circle cx="-6.5" cy="-1" r="1.7" fill="#26302a"/></g><g transform="translate(91 53) rotate(14) scale(-0.95 0.95)"><path d="M9 0 L19 -7 L18 7 Z" fill="#e0b96e"/><ellipse cx="0" cy="0" rx="12" ry="6.6" fill="#eed9a8"/><path d="M-2 -6 q5-4 9-2 q-3 3-9 2z" fill="#e0b96e"/><circle cx="-6.5" cy="-1" r="1.7" fill="#26302a"/></g><g transform="translate(56 58) rotate(10) scale(0.85)"><path d="M9 0 L19 -7 L18 7 Z" fill="#8fc7ae"/><ellipse cx="0" cy="0" rx="12" ry="6.6" fill="#5ea58c"/><path d="M-2 -6 q5-4 9-2 q-3 3-9 2z" fill="#8fc7ae"/><circle cx="-6.5" cy="-1" r="1.7" fill="#26302a"/></g><g transform="translate(86 29) rotate(-4) scale(0.62)"><path d="M9 0 L19 -7 L18 7 Z" fill="#aec6d2"/><ellipse cx="0" cy="0" rx="12" ry="6.6" fill="#dfe9ee"/><path d="M-2 -6 q5-4 9-2 q-3 3-9 2z" fill="#aec6d2"/><circle cx="-6.5" cy="-1" r="1.7" fill="#26302a"/></g><path d="M19 25 L23 62 M109 23 L105 61" fill="none" stroke="#cbb27f" stroke-width="2.6" stroke-linecap="round"/><path d="M23 62 Q64 73 105 61" fill="none" stroke="#5d4a2c" stroke-width="2.8" stroke-linecap="round"/><circle cx="31" cy="64.5" r="3.3" fill="#7d8894" stroke="#454f59" stroke-width="1.5"/><circle cx="30" cy="63.5" r="1" fill="#c7d0d8"/><circle cx="45" cy="67.5" r="3.3" fill="#7d8894" stroke="#454f59" stroke-width="1.5"/><circle cx="44" cy="66.5" r="1" fill="#c7d0d8"/><circle cx="59" cy="68.8" r="3.3" fill="#7d8894" stroke="#454f59" stroke-width="1.5"/><circle cx="58" cy="67.8" r="1" fill="#c7d0d8"/><circle cx="73" cy="68.3" r="3.3" fill="#7d8894" stroke="#454f59" stroke-width="1.5"/><circle cx="72" cy="67.3" r="1" fill="#c7d0d8"/><circle cx="87" cy="66.3" r="3.3" fill="#7d8894" stroke="#454f59" stroke-width="1.5"/><circle cx="86" cy="65.3" r="1" fill="#c7d0d8"/><circle cx="99" cy="63.5" r="3.3" fill="#7d8894" stroke="#454f59" stroke-width="1.5"/><circle cx="98" cy="62.5" r="1" fill="#c7d0d8"/><path d="M17 26 Q64 13 111 24" fill="none" stroke="#8a6f3f" stroke-width="2.8" stroke-linecap="round"/><circle cx="21" cy="24" r="4.4" fill="#e07b39" stroke="#5d3a1e" stroke-width="1.6"/><circle cx="19.5" cy="22.5" r="1.1" fill="#fff" opacity=".55"/><circle cx="35" cy="19.5" r="4.1" fill="#f1dfb6" stroke="#5d3a1e" stroke-width="1.6"/><circle cx="33.6" cy="18.1" r="1.1" fill="#fff" opacity=".55"/><circle cx="49" cy="17" r="4.6" fill="#b54434" stroke="#5d3a1e" stroke-width="1.6"/><circle cx="47.4" cy="15.4" r="1.2" fill="#fff" opacity=".55"/><circle cx="64" cy="16" r="4.3" fill="#f0b84e" stroke="#5d3a1e" stroke-width="1.6"/><circle cx="62.5" cy="14.5" r="1.1" fill="#fff" opacity=".55"/><circle cx="79" cy="17" r="4.5" fill="#f1dfb6" stroke="#5d3a1e" stroke-width="1.6"/><circle cx="77.4" cy="15.4" r="1.2" fill="#fff" opacity=".55"/><circle cx="93" cy="19.5" r="4.1" fill="#e07b39" stroke="#5d3a1e" stroke-width="1.6"/><circle cx="91.6" cy="18.1" r="1.1" fill="#fff" opacity=".55"/><circle cx="106" cy="23" r="4.4" fill="#b54434" stroke="#5d3a1e" stroke-width="1.6"/><circle cx="104.5" cy="21.5" r="1.1" fill="#fff" opacity=".55"/><circle cx="19" cy="25" r="2.8" fill="#cbb27f" stroke="#8a6f3f" stroke-width="1.4"/><circle cx="109" cy="23" r="2.8" fill="#cbb27f" stroke="#8a6f3f" stroke-width="1.4"/><path d="M12 68 q3-4 7-4 M109 67 q4-3 8-2" fill="none" stroke="#a5ddd2" stroke-width="2.2" stroke-linecap="round" opacity=".8"/><circle cx="14" cy="60" r="1.7" fill="#a5ddd2" opacity=".8"/><circle cx="115" cy="59" r="1.7" fill="#a5ddd2" opacity=".8"/></svg></div>' +
 '<div class="iname">魚網</div>' +
 '<div class="idesc">買一次只能使用一次，抓起整個魚池的魚。' +
-'和可重複使用的紙網不同，用完就沒了——留給夢幻、詩意、天氣、傳說魚出現時一網打盡！<br>' +
+'和可重複使用的紙網不同，用完就沒了——留給夢幻、詩意、天氣、傳說魚出現時一網打盡！連巨無霸錦鯉也抓得起來，但檸檬水母也會一起被抓（-1500 分、金幣 -600），使用前遊戲會先提醒確認。<br>' +
 '目前持有 <b style="color:#a5ddd2">×' + state.bigNets + '</b></div>' +
 '<div class="iprice">' + BIG_NET_PRICE + ' 金幣／個</div>' +
 '<button class="btn small" data-buy-bignet ' + (state.coins < BIG_NET_PRICE ? "disabled" : "") +
@@ -6617,8 +7624,8 @@ $("bigNetShop").innerHTML =
 '</svg></div>' +
 '<div class="iname">魚飼料</div>' +
 '<div class="idesc">買一次只能使用一次。開局後按魚池上方的「撒魚飼料」撒下去，' +
-'<b style="color:#ffb26b">立刻吸引 3 隻魚游進來</b>，接下來 <b style="color:#ffb26b">' + FISH_FOOD_TIME +
-' 秒內新游進來的魚，稀有魚出現機率大增</b>（越稀有加成越多，傳說魚約 3.5 倍）——想集圖鑑、拚傳說魚就靠它！<br>' +
+'<b style="color:#ffb26b">立刻吸引 3 隻魚游進來</b>（池太滿時較少），接下來 <b style="color:#ffb26b">' + FISH_FOOD_TIME +
+' 秒內新游進來的一般金魚，稀有魚出現機率大增</b>（越稀有加成越多，傳說魚約 3.4 倍；特殊訪客不吃加成）。生效中再撒可延長，最多累積 40 秒——想集圖鑑、拚傳說魚就靠它！<br>' +
 '目前持有 <b style="color:#a5ddd2">×' + state.fishFood + '</b></div>' +
 '<div class="iprice">' + FISH_FOOD_PRICE + ' 金幣／個</div>' +
 '<button class="btn small" data-buy-food ' + (state.coins < FISH_FOOD_PRICE ? "disabled" : "") +
@@ -6673,10 +7680,11 @@ document.querySelectorAll("[data-buy-net]").forEach(function(btn){
 btn.addEventListener("click", function(){
 var nt = netById(btn.getAttribute("data-buy-net"));
 if (state.coins < nt.price){ sfx("error"); toast("金幣不夠，還差 " + (nt.price-state.coins)); return;}
+var prevDur = netById(state.equippedNet).dur;
 state.coins -= nt.price; state.ownedNets.push(nt.id); state.equippedNet = nt.id;
 save(); updateStats(); renderShop();
 sfx("buy");
-toast("買下" + nt.name + "，已換上！下一局更耐撈。");
+toast("買下" + nt.name + "，已換上！耐久 " + nt.dur + (nt.dur > prevDur ? "，下一局更耐撈。" : "。"));
 });
 });
 document.querySelectorAll("[data-equip-net]").forEach(function(btn){
@@ -6707,8 +7715,8 @@ toast("已換上" + tankById(state.equippedTank).name);
 });
 }
 $("resetBtn").addEventListener("click", function(){
-askConfirm("清除全部進度？",
-"金幣、圖鑑、持有的魚、魚網和魚飼料庫存、買過的紙網和魚缸、首次捕獲日期、寶箱解鎖的 40 種裝飾都會<span class='warn'>全部消失</span>，回到剛開攤的狀態。",
+askConfirm("清除全部本機進度？",
+"金幣、圖鑑、持有的魚、魚網和魚飼料庫存、買過的紙網和魚缸、首次捕獲日期、寶箱解鎖的裝飾與裝潢搭配、最佳分數、成就、暱稱和分享選擇都會<span class='warn'>全部消失</span>，回到剛開攤的狀態。排行榜上已經公開的成績不會因此消失。",
 "確定清除",
 function(){
 var keepMusic = state.soundMusic, keepSfx = state.soundSfx;
@@ -6751,7 +7759,7 @@ if (!incoming){ sfx("error"); toast("這串備份碼看不懂，確認有完整�
 var albumN = 0; for (var k in incoming.album) if (incoming.album[k]) albumN++;
 askConfirm("用備份碼還原進度？",
 "備份碼裡有金幣 <b>" + incoming.coins + "</b>、圖鑑 <b>" + albumN + "</b> 種、總共撈過 <b>" + incoming.totalCaught + "</b> 隻。" +
-"還原時會和目前進度合併，取較多的一邊，不會弄丟現有進度。",
+"還原時會和目前進度合併：金幣、魚、裝備和圖鑑取較多或聯集，不會弄丟現有進度；暱稱和目前的裝備搭配以目前這台為主。",
 "確定還原",
 function(){
 mergeSaveInto(state, incoming);
@@ -6764,6 +7772,7 @@ if (currentView === "share") renderShare();
 if (currentView === "rank") renderRank();
 sfx("ding");
 toast("進度還原完成！金幣 " + state.coins + "、圖鑑 " + albumCount() + " 種");
+showSwapNotice();
 });
 });
 
@@ -10431,7 +11440,7 @@ var price = chestPrice();
 var complete = ownedN >= DECORS.length;
 $("chestInfo").innerHTML = complete
 ? DECORS.length + " 種裝飾<b>全部收集完成了</b>，你是夜市最會裝潢的攤主！自由搭配出你的招牌魚缸吧。"
-: "打開寶箱，隨機解鎖 <b>1 種還沒擁有的裝飾</b>（水草、石頭、貝殼、燈籠、燈光、氣泡都有機會，" +
+: "打開寶箱，隨機解鎖 <b>1 種還沒擁有的裝飾</b>（水草、石頭、貝殼、燈籠、燈光、氣泡六類裡還沒收集到的都有機會，" +
 "不會開到重複的）。已收集 <b>" + ownedN + " / " + DECORS.length + "</b> 種" +
 (price === 0 ? "，<b>第一次開箱免費！</b>之後越開越貴（第二次 550 金幣起）。"
 : "，這是第 " + (state.chestsOpened + 1) + " 次開箱，要 " + price + " 金幣（越開越貴，下一次 " +
@@ -10630,7 +11639,9 @@ var decorLine = decorNames.length ? "我的裝潢：" + decorNames.join("、") +
 var tail = "圖鑑收集 " + albumCount() + "/" + SPECIES.length + "，持有 " + totalOwned() +
 " 隻金魚。你最喜歡哪一隻？來撈你的傳說金魚！\n#夜市撈金魚 #脆上小遊戲";
 if (!list.length)
-return "我的夜市撈金魚魚缸（" + tank.name + "）還空空的，準備去撈第一隻！\n" + tail;
+return (totalOwned() > 0
+? "我的夜市撈金魚魚缸（" + tank.name + "）還沒選魚放進來。\n" + decorLine
+: "我的夜市撈金魚魚缸（" + tank.name + "）還空空的，準備去撈第一隻！\n" + decorLine) + tail;
 return "這是我的夜市撈金魚魚缸（" + tank.name + "）！\n" +
 "裡面有我最喜歡的：" + list.map(function(sp){ return sp.name; }).join("、") + "。\n" +
 decorLine + tail;
@@ -10818,13 +11829,13 @@ rr(60, 300, 960, 600, 40); ctx.stroke();
 var y = 972;
 ctx.fillStyle = "#c9bff2";
 ctx.font = "700 34px 'Noto Sans TC', sans-serif";
-ctx.fillText(fishList.length ? "我最喜歡的魚" : "魚缸還空空的", W / 2, y);
+ctx.fillText(fishList.length ? "我最喜歡的魚" : (totalOwned() > 0 ? "還沒選魚放進魚缸" : "魚缸還空空的"), W / 2, y);
 y += 62;
 ctx.fillStyle = "#fff7e8";
 ctx.font = "900 48px 'Noto Sans TC', sans-serif";
 var names = fishList.length
 ? fishList.map(function(sp){ return sp.name; }).join("、")
-: "準備去撈第一隻！";
+: (totalOwned() > 0 ? "先選幾隻喜歡的魚吧！" : "準備去撈第一隻！");
 var lines = [], cur = "";
 names.split("").forEach(function(ch){
 if (ctx.measureText(cur + ch).width > W - 140 && cur){ lines.push(cur); cur = ch; }
@@ -10882,10 +11893,10 @@ return best;
 }
 function showResult(early){
 var tank = tankById(state.equippedTank);
-$("resultTitle").textContent = early? "提前結算！" : (game.mode === "classic" ? "8 支紙網用完了！" : "時間到，結算！");
+$("resultTitle").textContent = early? "提前結算！" : (game.mode === "classic" ? "紙網都破了，結算！" : "時間到，結算！");
 var rare = rarestOf(game.caught);
 $("resultSub").textContent = game.caught.length
-? (game.mode === "classic" ? "經典模式・這是你在「" + tank.name + "」裡的戰利品" : "限時狂熱・這是你在「" + tank.name + "」裡的戰利品")
+? (game.mode === "classic" ? "經典模式・這局戰利品在「" + tank.name + "」裡亮相" : "限時狂熱・這局戰利品在「" + tank.name + "」裡亮相")
 : "這一局沒有撈到魚，老闆說再試一次免費！";
 $("resultTankScene").className = "tank-scene " + tank.cls;
 $("resultTankName").textContent = tank.name;
@@ -10894,7 +11905,7 @@ $("resScore").textContent = game.score;
 $("resCoins").textContent = (game.coinsEarned >= 0 ? "+" : "") + game.coinsEarned;
 $("resRarest").innerHTML = rare
 ? "最稀有戰利品：<b>" + rare.name + "</b>" +
-(rare.kind === "giant"? "<br>巨無霸錦鯉入手，紙網居然撐住了！" : (rare.kind === "crab"? "<br>修網小螃蟹入手，紙網被牠修得更耐用了！" : (rare.kind === "turtle"? "<br>小綠龜入手，成就解鎖！" : (rare.kind === "lightning"? "<br>閃電黑金魚入手，手速驚人！" : (rare.kind === "jelly"? "<br>檸檬水母入手……分數被汽水泡泡沖走了，圖鑑倒是收集到了！" : (rare.cat >= 8? "<br>傳說金魚入手，這一定要分享到脆！": (rare.cat === 7? "<br>天氣金魚入手，把整片天空帶回家！": (rare.cat === 6? "<br>詩意金魚入手，優雅又難撈！": (rare.cat === 4? "<br>甜夢金魚入手，甜甜的戰利品！": (rare.cat === 3? "<br>美食金魚入手，看起來好好吃！": ""))))))))))
+(rare.kind === "giant"? "<br>巨無霸錦鯉入手，太厲害了！" : (rare.kind === "crab"? "<br>修網小螃蟹入手，紙網耐久 +15！" : (rare.kind === "turtle"? (game.newAchievements.some(function(a){ return a.id === "turtle"; }) ? "<br>小綠龜入手，成就解鎖！" : "<br>小綠龜入手！") : (rare.kind === "lightning"? "<br>閃電黑金魚入手，手速驚人！" : (rare.kind === "jelly"? "<br>檸檬水母入手……分數被汽水泡泡沖走了，圖鑑倒是收集到了！" : (rare.cat >= 8? "<br>傳說金魚入手，這一定要分享到脆！": (rare.cat === 7? "<br>天氣金魚入手，把整片天空帶回家！": (rare.cat === 6? "<br>詩意金魚入手，優雅又難撈！": (rare.cat === 4? "<br>甜夢金魚入手，甜甜的戰利品！": (rare.cat === 3? "<br>美食金魚入手，看起來好好吃！": ""))))))))))
 : "小提示：等魚游到網子正中心再放開，成功率最高。";
 var newLines = [];
 if (game.coinsEarned < 0)
@@ -10919,8 +11930,8 @@ return sp.name + (counts[id]>1? "×"+counts[id]: "");
 }).join("、");
 $("shareText").value =
 (game.mode === "classic"
-? "我在夜市撈金魚經典模式用 8 支紙網撈到 " + game.caught.length + " 隻，得分 " + game.score
-: "我在夜市撈金魚 60 秒撈到 " + game.caught.length + " 隻，得分 " + game.score) +
+? "我在夜市撈金魚經典模式撈到 " + game.caught.length + " 隻，得分 " + game.score
+: "我在夜市撈金魚限時狂熱撈到 " + game.caught.length + " 隻，得分 " + game.score) +
 (rare? "，最稀有的是" + rare.name + "！": "！") + "\n" +
 (haul? "我的魚缸（" + tank.name + "）：" + haul + "\n": "") +
 "圖鑑收集 " + albumCount() + "/" + SPECIES.length + "。你能撈到幾隻？來挑戰看看！\n#夜市撈金魚 #脆上小遊戲";
@@ -11219,6 +12230,169 @@ if (state.playerName){
       return rows.slice(0, 100);
     });
 }
+var GHOST_FIRST_MONDAY = new Date(2026, 11, 21);
+var ghostCheckBusy = false;
+var pendingGhostSub = "";
+function ghostMondayOf(d){
+  var m = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  var shift = (m.getDay() + 6) % 7;
+  m.setDate(m.getDate() - shift);
+  return m;
+}
+function ghostWeekKey(m){
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  return m.getFullYear() + "-" + pad(m.getMonth() + 1) + "-" + pad(m.getDate());
+}
+function ghostNextMonday(){
+  var now = new Date();
+  var m = ghostMondayOf(now);
+  m.setDate(m.getDate() + 7);
+  return m < GHOST_FIRST_MONDAY ? new Date(GHOST_FIRST_MONDAY) : m;
+}
+function grantGhostFish(){
+  state.owned[GHOST_ID] = (state.owned[GHOST_ID] || 0) + 1;
+  var isNew = !state.album[GHOST_ID];
+  state.album[GHOST_ID] = true;
+  if (!state.firstCaught[GHOST_ID]) state.firstCaught[GHOST_ID] = todayStr();
+  grantAlbumAchievements();
+  save();
+  updateStats();
+  return isNew;
+}
+function showGhostModal(sub){
+  pendingGhostSub = sub || pendingGhostSub;
+  if (!$("nameBack").hidden || !$("diamondBack").hidden) return;
+  $("ghostSub").textContent = pendingGhostSub;
+  pendingGhostSub = "";
+  $("ghostBack").hidden = false;
+  sfx("ding");
+}
+function maybeShowGhostModal(){
+  if (pendingGhostSub) showGhostModal(pendingGhostSub);
+}
+$("ghostKeepBtn").addEventListener("click", function(){
+  $("ghostBack").hidden = true;
+  sfx("pop");
+  maybeShowDiamondModal();
+});
+$("ghostAlbumBtn").addEventListener("click", function(){
+  $("ghostBack").hidden = true;
+  sfx("pop");
+  switchView("album");
+  maybeShowDiamondModal();
+});
+function checkGhostWeeklyReward(){
+  if (ghostCheckBusy || !state.playerName) return;
+  var monday = ghostMondayOf(new Date());
+  if (monday < GHOST_FIRST_MONDAY) return;
+  var key = ghostWeekKey(monday);
+  if (state.ghostRewardCheckedWeeks.indexOf(key) >= 0) return;
+  ghostCheckBusy = true;
+  var nameAtCheck = state.playerName;
+  lbFetchBoard("timed").then(function(rows){
+    ghostCheckBusy = false;
+    if (lbNameKey(state.playerName) !== lbNameKey(nameAtCheck)) return;
+    if (state.ghostRewardCheckedWeeks.indexOf(key) >= 0) return;
+    state.ghostRewardCheckedWeeks.push(key);
+    state.ghostRewardCheckedWeeks = state.ghostRewardCheckedWeeks.slice(-60);
+    var rank = -1;
+    for (var i = 0; i < Math.min(rows.length, 10); i++)
+      if (lbNameKey(rows[i].name) === lbNameKey(nameAtCheck)){ rank = i + 1; break; }
+    if (rank > 0){
+      grantGhostFish();
+      lbSyncAlbum();
+      if (currentView === "album") renderAlbum();
+      showGhostModal("恭喜！依目前榜單你在限時狂熱榜排第 " + rank + " 名，本週前 10 名限定獎勵已經放進你的圖鑑了。隔週再進前 10 名，就能再多領一隻。");
+    } else {
+      save();
+    }
+  }).catch(function(){ ghostCheckBusy = false; });
+}
+function drawGhostCanvas(canvas, t, len){
+  var sp = speciesById(GHOST_ID);
+  if (!sp || !canvas) return;
+  var ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  drawFish(ctx, sp, canvas.width / 2 - len * 0.16, canvas.height / 2 + len * 0.1, 0, len, t, false);
+}
+var DIAMOND_FIRST_MONDAY = new Date(2026, 11, 21);
+var diamondCheckBusy = false;
+var pendingDiamondSub = "";
+function grantDiamondFish(){
+  state.owned[DIAMOND_ID] = (state.owned[DIAMOND_ID] || 0) + 1;
+  var isNew = !state.album[DIAMOND_ID];
+  state.album[DIAMOND_ID] = true;
+  if (!state.firstCaught[DIAMOND_ID]) state.firstCaught[DIAMOND_ID] = todayStr();
+  grantAlbumAchievements();
+  save();
+  updateStats();
+  return isNew;
+}
+function showDiamondModal(sub){
+  if (sub) pendingDiamondSub = pendingDiamondSub ? pendingDiamondSub + "\n\n" + sub : sub;
+  if (!$("nameBack").hidden || !$("ghostBack").hidden) return;
+  $("diamondSub").textContent = pendingDiamondSub;
+  pendingDiamondSub = "";
+  $("diamondBack").hidden = false;
+  sfx("ding");
+}
+function maybeShowDiamondModal(){
+  if (pendingDiamondSub) showDiamondModal(pendingDiamondSub);
+}
+$("diamondKeepBtn").addEventListener("click", function(){
+  $("diamondBack").hidden = true;
+  sfx("pop");
+  maybeShowGhostModal();
+});
+$("diamondAlbumBtn").addEventListener("click", function(){
+  $("diamondBack").hidden = true;
+  sfx("pop");
+  switchView("album");
+  maybeShowGhostModal();
+});
+function showSwapNotice(){
+  var n = state.diamondClockSwapNotice || 0;
+  if (n <= 0) return;
+  state.diamondClockSwapNotice = 0;
+  save();
+  updateStats();
+  lbSyncAlbum();
+  showDiamondModal("金魚交換通知：碎鑽星河蝶尾改成經典模式榜前 10 名的限定獎勵（每週一 00:00 後依當下榜單確認發放，魚池裡撈不到、不可販售）；你原本擁有的碎鑽星河蝶尾已經換成發條黃銅獅頭 ×" + n + "，圖鑑紀錄也一起換過去了。發條黃銅獅頭現在是傳說金魚，可以在魚池裡撈到牠。");
+}
+function checkDiamondWeeklyReward(){
+  if (diamondCheckBusy || !state.playerName) return;
+  var monday = ghostMondayOf(new Date());
+  if (monday < DIAMOND_FIRST_MONDAY) return;
+  var key = ghostWeekKey(monday);
+  if (state.diamondRewardCheckedWeeks.indexOf(key) >= 0) return;
+  diamondCheckBusy = true;
+  var nameAtCheck = state.playerName;
+  lbFetchBoard("classic").then(function(rows){
+    diamondCheckBusy = false;
+    if (lbNameKey(state.playerName) !== lbNameKey(nameAtCheck)) return;
+    if (state.diamondRewardCheckedWeeks.indexOf(key) >= 0) return;
+    state.diamondRewardCheckedWeeks.push(key);
+    state.diamondRewardCheckedWeeks = state.diamondRewardCheckedWeeks.slice(-60);
+    var rank = -1;
+    for (var i = 0; i < Math.min(rows.length, 10); i++)
+      if (lbNameKey(rows[i].name) === lbNameKey(nameAtCheck)){ rank = i + 1; break; }
+    if (rank > 0){
+      grantDiamondFish();
+      lbSyncAlbum();
+      if (currentView === "album") renderAlbum();
+      showDiamondModal("恭喜！依目前榜單你在經典模式榜排第 " + rank + " 名，本週前 10 名限定獎勵已經放進你的圖鑑了。隔週再進前 10 名，就能再多領一隻。");
+    } else {
+      save();
+    }
+  }).catch(function(){ diamondCheckBusy = false; });
+}
+function drawDiamondCanvas(canvas, t, len){
+  var sp = speciesById(DIAMOND_ID);
+  if (!sp || !canvas) return;
+  var ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  drawFish(ctx, sp, canvas.width / 2 - len * 0.06, canvas.height / 2 + len * 0.05, 0, len, t, false);
+}
 var lbAlbumSyncing = false;
 var lbAlbumSyncWaiters = [];
 function lbAlbumCount(){
@@ -11264,7 +12438,8 @@ function lbRenderRows(rows){
   rows.forEach(function(r, i){
     var mine = state.myRankKeys.indexOf(r.key) >= 0;
     var li = document.createElement("li");
-    li.className = "lb-row" + (i < 3 ? " top" + (i + 1) : "") + (mine ? " mine" : "");
+    li.className = "lb-row" + (i < 3 ? " top" + (i + 1) : "") + (mine ? " mine" : "") +
+      (i === 10 && lbMode !== "album" ? " cutoff-before cutoff-" + lbMode : "");
     var rank = document.createElement("span");
     rank.className = "lb-rank"; rank.textContent = i + 1;
     var who = document.createElement("span");
@@ -11275,6 +12450,16 @@ function lbRenderRows(rows){
       var you = document.createElement("span");
       you.className = "lb-you"; you.textContent = "你";
       nm.appendChild(you);
+    }
+    if (lbMode === "timed" && i < 10){
+      var gb = document.createElement("span");
+      gb.className = "lb-ghost-badge"; gb.textContent = "鬼火獎勵";
+      nm.appendChild(gb);
+    }
+    if (lbMode === "classic" && i < 10){
+      var cb = document.createElement("span");
+      cb.className = "lb-diamond-badge"; cb.textContent = "鑽石獎勵";
+      nm.appendChild(cb);
     }
     var meta = document.createElement("span");
     meta.className = "lb-meta";
@@ -11320,6 +12505,8 @@ function renderRank(){
   $("lbHeadScore").textContent = lbMode === "album" ? "圖鑑種數" : "分數";
   lbSyncNameInputs();
   lbRenderMine();
+  checkGhostWeeklyReward();
+  checkDiamondWeeklyReward();
   lbLoadBoard();
 }
 function lbLoadBoard(){
@@ -11345,9 +12532,9 @@ function lbLoadBoard(){
         $("lbList").innerHTML = "";
         $("lbStatus").hidden = false;
         $("lbStatus").textContent = mode === "album"
-          ? "還沒有人上榜——圖鑑收集榜第一名等你來拿！取好暱稱後，圖鑑種數會自動更新上榜，不用按上傳。"
+          ? "還沒有人上榜——圖鑑收集榜第一名等你來拿！取好暱稱、撈到第一種魚後，圖鑑種數會自動更新上榜，不用按上傳。"
           : "還沒有人上榜——" + lbModeLabel(mode) +
-            "第一名等你來拿！撈完一局分數會自動更新排行榜，用你的暱稱上榜。";
+            "第一名等你來拿！取好暱稱後，撈完一局分數大於 0 且超過自己最佳，就會自動更新排行榜。";
       } else {
         $("lbStatus").hidden = true;
         lbRenderRows(rows);
@@ -11440,6 +12627,10 @@ function finishFirstName(name){
   updateStats();
   sfx("ding");
   toast("歡迎光臨，" + name + "！開始撈金魚吧");
+  maybeShowGhostModal();
+  maybeShowDiamondModal();
+  checkGhostWeeklyReward();
+  checkDiamondWeeklyReward();
 }
 function submitFirstName(){
   var name = lbCleanName($("firstName").value);
@@ -11494,7 +12685,9 @@ $("firstNameSkip").addEventListener("click", function(){
   state.nameSkipped = true; save();
   $("nameBack").hidden = true;
   sfx("pop");
-  toast("沒問題，之後到「排行榜」分頁取暱稱就可以上榜");
+  toast("沒問題，之後到「排行榜」分頁取暱稱，成績就會自動更新上榜");
+  maybeShowGhostModal();
+  maybeShowDiamondModal();
 });
 
 var lbRoundEntryId = null;
@@ -11516,9 +12709,9 @@ function lbAutoSubmitRound(){
   function decide(){
     var best = lbSubmittedBest(mode, name);
     if (score <= best){
-      lbRoundUi("排行榜已自動更新：本局 " + score.toLocaleString() + " 分沒超過你在" +
+      lbRoundUi("排行榜維持你的最佳成績：本局 " + score.toLocaleString() + " 分沒超過你在" +
         lbModeLabel(mode) + "榜的最佳 " + best.toLocaleString() +
-        " 分，名次以最佳成績為準，每人只占一名。", false);
+        " 分，名次以最佳成績為準，每個暱稱只占一名。", false);
       return;
     }
     $("resLbStatus").textContent = "正在自動更新排行榜…";
@@ -11529,7 +12722,7 @@ function lbAutoSubmitRound(){
       lbRecordSubmitted(entry);
       save();
       lbRoundUi("已自動更新排行榜！這是你目前在" + lbModeLabel(mode) +
-        "榜的最佳成績，去看看排第幾名。", false);
+        "榜的最佳成績，進前 100 名就能在榜上看到。", false);
       sfx("pop");
     }).catch(function(err){
       lbQueue(entry);
@@ -11558,12 +12751,12 @@ function prepareLbSubmit(){
     $("resLbTitle").textContent =
       "本局 " + game.score.toLocaleString() + " 分，還不能上排行榜";
     $("resLbStatus").textContent =
-      "分數要大於 0 才能上榜（撈到檸檬水母會 -1500 分）。再撈一局把分數拚回來，就會自動上榜了！";
+      "分數要大於 0 才能上榜（撈到檸檬水母會 -1500 分）。" + (state.playerName ? "再撈一局超過自己最佳，就會自動更新排行榜！" : "先取好暱稱，之後分數超過自己最佳就會自動更新排行榜！");
     $("resLbViewBtn").hidden = false;
     return;
   }
   $("resLbTitle").textContent = "本局 " + game.score.toLocaleString() +
-    " 分，自動更新" + lbModeLabel(game.mode) + "排行榜";
+    " 分，更新" + lbModeLabel(game.mode) + "排行榜";
   if (state.playerName){
     $("resLbRow").hidden = true;
     $("resLbStatus").textContent = "正在自動更新排行榜…";
@@ -11575,7 +12768,7 @@ $("resLbRow").hidden = false;
     $("resLbName").hidden = false;
     btn.textContent = "取暱稱並上榜";
     $("resLbStatus").textContent =
-      "先取個暱稱，這局分數就會上榜；之後每局都會自動更新排行榜，不用再按上傳。";
+      "先取個暱稱，這局分數就會上榜；之後分數超過自己最佳時會自動更新排行榜，不用再按上傳。";
     $("resLbViewBtn").hidden = false;
   }
 }
@@ -11590,7 +12783,7 @@ btn.disabled = true; btn.textContent = "上傳中…";
       if (!still){
         lbRoundEntryId = null;
         save();
-        lbRoundUi("已自動更新排行榜！去排行榜看看你排第幾名。", false);
+        lbRoundUi("已自動更新排行榜！進前 100 名就能在榜上看到。", false);
         sfx("pop");
         return;
       }
@@ -11761,6 +12954,8 @@ drawTankScene($("albumTank"), tankById(state.equippedTank), ownedSpeciesList(), 
 if (currentView === "decor"){
 drawTankScene($("decorTank"), tankById(state.equippedTank), ownedSpeciesList(), elapsed);
 }
+if (!$("ghostBack").hidden) drawGhostCanvas($("ghostCanvas"), elapsed, 168);
+if (!$("diamondBack").hidden) drawDiamondCanvas($("diamondCanvas"), elapsed, 168);
 if (!$("chestBack").hidden) drawChestPreview();
 if (currentView === "shop"){
 shopTick += dt;
@@ -11804,6 +12999,7 @@ mergeSaveInto(state, incoming);
 } else return;
 lastKnownSaveRaw = raw;
 updateStats();
+showSwapNotice();
 maybeShowFirstName();
 if (currentView === "album") renderAlbum();
 if (currentView === "shop") renderShop();
@@ -11860,6 +13056,12 @@ if (e.ctrlKey) e.preventDefault();
 grantAlbumAchievements();
 updateStats();
 maybeShowFirstName();
+showSwapNotice();
+maybeShowGhostModal();
+maybeShowDiamondModal();
+setTimeout(checkGhostWeeklyReward, 900);
+setTimeout(checkDiamondWeeklyReward, 1400);
+setInterval(function(){ checkGhostWeeklyReward(); checkDiamondWeeklyReward(); }, 60000);
 renderCaughtList();
 setModeUI();
 updateHud();
