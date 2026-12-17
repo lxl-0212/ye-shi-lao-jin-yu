@@ -12024,6 +12024,24 @@ function lbIsOwnKey(mode, key){
   if (state.myRankKeys.indexOf(key) >= 0) return true;
   return (state.myRankEntries || []).some(function(e){ return e.mode === mode && e.key === key; });
 }
+function lbOwnBoardBest(mode, rows){
+  var best = null;
+  rows.forEach(function(row){
+    if (!lbIsOwnKey(mode, row.key)) return;
+    if (!best || row.score > best.score)
+      best = { score: row.score, caughts: row.caught > 0 ? [row.caught] : [] };
+    else if (row.score === best.score && row.caught > 0 && best.caughts.indexOf(row.caught) < 0)
+      best.caughts.push(row.caught);
+  });
+  return best;
+}
+function lbPrevRowClaimable(mode, row, localCap, ownBest){
+  if (row.score <= localCap) return true;
+  if (!ownBest || ownBest.score <= 0) return false;
+  if (mode === "album") return row.score <= ownBest.score;
+  if (row.score !== ownBest.score) return false;
+  return !ownBest.caughts.length || row.caught <= 0 || ownBest.caughts.indexOf(row.caught) >= 0;
+}
 function lbRememberEntry(mode, key){
   if (!key) return;
   if (state.myRankKeys.indexOf(key) < 0) state.myRankKeys.push(key);
@@ -12091,10 +12109,12 @@ function lbPostVerified(entry){
   var entryScore = Math.floor(Number(entry.score) || 0);
   return lbFetchRaw(entry.mode, 1000).then(function(rows){
     var sameBest = null, ownBest = null, patchJobs = [];
+    var localCap = lbOwnScoreCap(entry.mode, entryScore);
+    var boardBest = lbOwnBoardBest(entry.mode, rows);
     rows.forEach(function(row){
       var rk = lbNameKey(row.name);
       var own = lbIsOwnKey(entry.mode, row.key);
-      var prev = !!prevKeys[rk] && row.score <= lbOwnScoreCap(entry.mode, entryScore);
+      var prev = !!prevKeys[rk] && lbPrevRowClaimable(entry.mode, row, localCap, boardBest);
       if (rk === targetKey && (!sameBest || row.score > sameBest.score)) sameBest = row;
       if (own || prev){
         lbRememberEntry(entry.mode, row.key);
@@ -12203,13 +12223,18 @@ function lbRenameOwnEntries(newName){
   lbRenameTargetKey = targetKey;
   lbRenamePromise = Promise.all([lbFetchRaw("timed", 1000), lbFetchRaw("classic", 1000), lbFetchRaw("album", 1000)])
     .then(function(results){
-      var jobs = [], seen = {}, found = 0;
+      var jobs = [], seen = {}, found = 0, candidates = [], boardBests = {};
       ["timed", "classic", "album"].forEach(function(mode, i){
+        var localCap = lbOwnScoreCap(mode, 0);
+        boardBests[mode] = lbOwnBoardBest(mode, results[i]);
         results[i].forEach(function(row){
           var rk = lbNameKey(row.name);
           var own = lbIsOwnKey(mode, row.key);
-          var prev = !!prevKeys[rk] && row.score <= lbOwnScoreCap(mode, 0);
-          if (!own && !prev) return;
+          var prev = !!prevKeys[rk] && lbPrevRowClaimable(mode, row, localCap, boardBests[mode]);
+          if (!own && !prev){
+            if (!own && prevKeys[rk]) candidates.push({ mode: mode, row: row, localCap: localCap });
+            return;
+          }
           seen[mode + "|" + row.key] = true;
           found++;
           lbRememberEntry(mode, row.key);
@@ -12226,11 +12251,23 @@ function lbRenameOwnEntries(newName){
             var row = r ? lbRowFromRaw(e.mode, e.key, r) : null;
             if (!row) return;
             found++;
+            var bb = boardBests[e.mode];
+            if (!bb || row.score > bb.score)
+              boardBests[e.mode] = { score: row.score, caughts: row.caught > 0 ? [row.caught] : [] };
+            else if (row.score === bb.score && row.caught > 0 && bb.caughts.indexOf(row.caught) < 0)
+              bb.caughts.push(row.caught);
             lbRecordSubmitted({ mode: e.mode, name: name, score: row.score });
             if (lbNameKey(row.name) !== targetKey) jobs.push({ mode: e.mode, key: e.key });
           })
           .catch(function(){ jobs.push({ mode: e.mode, key: e.key, unverified: true }); });
       })).then(function(){
+        candidates.forEach(function(c){
+          if (!lbPrevRowClaimable(c.mode, c.row, c.localCap, boardBests[c.mode])) return;
+          found++;
+          lbRememberEntry(c.mode, c.row.key);
+          lbRecordSubmitted({ mode: c.mode, name: name, score: c.row.score });
+          jobs.push({ mode: c.mode, key: c.row.key });
+        });
         var renamed = 0, failed = 0;
         return Promise.all(jobs.map(function(job){
           return lbPatchName(job.mode, job.key, name)
@@ -12358,12 +12395,18 @@ function lbFetchBoard(mode){
       var prevKeys = lbPrevNameKeys();
       var ownCap = lbOwnScoreCap(mode, 0);
       var ownBestScore = 0, prevFound = false;
+      var allRows = [];
       if (data) Object.keys(data).forEach(function(key){
         var row = lbRowFromRaw(mode, key, data[key] || {});
-        if (!row) return;
+        if (row) allRows.push(row);
+      });
+      var boardBest = lbOwnBoardBest(mode, allRows);
+      allRows.forEach(function(row){
+        var key = row.key;
         if (state.playerName){
           var own = lbIsOwnKey(mode, key);
-          var prev = !!prevKeys[lbNameKey(row.name)] && row.score <= ownCap;
+          var prev = !!prevKeys[lbNameKey(row.name)] &&
+            lbPrevRowClaimable(mode, row, ownCap, boardBest);
           if (own || prev){
             lbRememberEntry(mode, key);
             if (row.score > ownBestScore) ownBestScore = row.score;
