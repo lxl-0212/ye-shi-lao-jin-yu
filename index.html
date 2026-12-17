@@ -936,7 +936,7 @@ touch-action:pan-x pan-y; }
             <li><b>魚網</b>是商店買的一次性道具（和可重複用的紙網不同），按魚池上方的「使用魚網」按鈕就能<b>抓起整個魚池的魚</b>（不用擲成功率，連巨無霸錦鯉也抓得起來、不扣紙網耐久），用完就沒了，留給夢幻、詩意、天氣、傳說魚出現時。注意：池裡有檸檬水母時牠也會一起被抓，照樣扣 1500 分和 600 金幣，按下去之前遊戲會先提醒你確認。</li>
             <li><b>魚飼料</b>也是商店的一次性道具（1150 金幣），按魚池上方的「撒魚飼料」撒下去，<b>立刻吸引 3 隻魚游進來</b>（池裡已經很滿時補進來的會少一點），接下來 <b>20 秒內新游進來的一般金魚，稀有魚出現機率大增</b>（越稀有加成越多，傳說魚機率約變 3.4 倍；特殊訪客不吃這個加成）——撒完趕快撈，池裡的舊魚不會變，補進來的才是重點！生效中再撒一把可以延長，但生效時間最多累積到 40 秒。</li>
             <li>撈到的魚進圖鑑、賺金幣；<b>重複的魚可以賣掉</b>，換更耐用的紙網、魚網、魚飼料和漂亮魚缸。</li>
-            <li><b>排行榜</b>：限時狂熱、經典模式和圖鑑收集各有一張<b>前 100 名</b>榜，圖鑑收集榜比的是收集到的魚種數。第一次進入遊戲先取暱稱（檢查到已經有人用過同一個暱稱時，遊戲會提醒你確認），之後撈完一局，分數大於 0 且超過自己最佳時會<b>自動更新</b>排行榜，圖鑑種數增加時也會自動更新；每個暱稱在每張榜只占一名、保留最佳成績，所以前 100 名都是不同暱稱。之後改暱稱，這台裝置上傳過的成績會一起改成新名字。</li>
+            <li><b>排行榜</b>：限時狂熱、經典模式和圖鑑收集各有一張<b>前 100 名</b>榜，圖鑑收集榜比的是收集到的魚種數。第一次進入遊戲先取暱稱（檢查到已經有人用過同一個暱稱時，遊戲會提醒你確認），之後撈完一局，分數大於 0 且超過自己最佳時會<b>自動更新</b>排行榜，圖鑑種數增加時也會自動更新；每個暱稱在每張榜只占一名、保留最佳成績，所以前 100 名都是不同暱稱。之後改暱稱，三張榜上舊暱稱的成績會一起改成新名字；用備份碼換裝置後，打開排行榜也會自動把舊暱稱成績合併到目前暱稱。</li>
             <li><b>排行榜限定獎勵</b>：限時狂熱榜<b>前 10 名</b>每週可領<b>「鬼火蘭壽」</b>（會吐鬼火泡泡），經典模式榜<b>前 10 名</b>每週可領<b>「碎鑽星河蝶尾」</b>（會吐小鑽石）。兩隻魚池裡撈不到、不可販售；每週一 00:00 後第一次打開遊戲時依當下榜單確認發放，同一週只發一次、錯過不補發，隔週再進前 10 名可再領一隻。獎勵認暱稱，記得先取好。</li>
             <li><b>魚缸自由裝潢</b>：到「裝潢寶箱」開<b>神秘寶箱</b>（第一次免費，之後越開越貴），隨機解鎖 40 種裝飾——水草、石頭、貝殼、燈籠、燈光、氣泡六類，每類選 1 種自由搭配，圖鑑魚缸、結算和分享圖都會換上你的風格。</li>
           </ol>
@@ -1133,7 +1133,7 @@ touch-action:pan-x pan-y; }
       <input class="lb-name-input" id="lbName" maxlength="12" placeholder="輸入暱稱（最多 12 個字）" autocomplete="off" />
     </div>
     <p class="name-warn" id="lbNameWarn" aria-live="polite" style="margin:6px 0 10px" hidden></p>
-    <p class="lb-note">暱稱會公開顯示在排行榜上，也是你在榜上的身分：同一個暱稱只會占一名。想改名在這裡改就可以，這台裝置上傳過的成績會一起改成新名字，之後撈完一局會用新名字自動更新。如果檢查到新名字已經有人用過，遊戲會提醒你；同一個暱稱的分數會算在一起、只留最高分。</p>
+    <p class="lb-note">暱稱會公開顯示在排行榜上，也是你在榜上的身分：同一個暱稱只會占一名。想改名在這裡改就可以，三張榜上舊暱稱的成績會一起改成新名字，之後撈完一局會用新名字自動更新；用備份碼換裝置後，打開排行榜也會自動合併舊暱稱成績。如果檢查到新名字已經有人用過，遊戲會提醒你；同一個暱稱的分數會算在一起、只留最高分。</p>
     <div class="lb-status" id="lbStatus">排行榜載入中…</div>
 
 <div class="lb-head" id="lbHead" aria-hidden="true" hidden>
@@ -1666,7 +1666,7 @@ if (!s.firstCaught || typeof s.firstCaught !== "object" || Array.isArray(s.first
   });
 
 if (typeof s.playerName !== "string") s.playerName = "";
-  s.playerName = s.playerName.slice(0, 12);
+  s.playerName = lbCleanName(s.playerName);
   if (typeof s.nameSkipped !== "boolean") s.nameSkipped = false;
   if (typeof s.lbRenamePending !== "boolean") s.lbRenamePending = false;
   if (!Array.isArray(s.ghostRewardCheckedWeeks)) s.ghostRewardCheckedWeeks = [];
@@ -1682,17 +1682,36 @@ if (typeof s.playerName !== "string") s.playerName = "";
   s.pendingScores = s.pendingScores.filter(function(p){
     return p && (p.mode === "timed" || p.mode === "classic" || p.mode === "album") && Number(p.score) > 0;
   }).slice(-20);
-  if (!Array.isArray(s.myRankKeys)) s.myRankKeys = [];
-  s.myRankKeys = s.myRankKeys.filter(function(k){ return typeof k === "string"; }).slice(-100);
   if (!Array.isArray(s.myRankEntries)) s.myRankEntries = [];
+  var seenEntry = {};
   s.myRankEntries = s.myRankEntries.filter(function(e){
-    return e && (e.mode === "timed" || e.mode === "classic" || e.mode === "album") &&
-      typeof e.key === "string" && e.key;
-  }).slice(-100);
+    if (!e || (e.mode !== "timed" && e.mode !== "classic" && e.mode !== "album") ||
+        typeof e.key !== "string" || !e.key) return false;
+    var id = e.mode + "|" + e.key;
+    if (seenEntry[id]) return false;
+    seenEntry[id] = true;
+    return true;
+  }).map(function(e){ return { mode:e.mode, key:e.key }; }).slice(-500);
+  if (!Array.isArray(s.myRankKeys)) s.myRankKeys = [];
+  s.myRankEntries.forEach(function(e){
+    if (s.myRankKeys.indexOf(e.key) < 0) s.myRankKeys.push(e.key);
+  });
+  var seenKey = {};
+  s.myRankKeys = s.myRankKeys.filter(function(k){
+    if (typeof k !== "string" || !k || seenKey[k]) return false;
+    seenKey[k] = true;
+    return true;
+  }).slice(-500);
   if (!Array.isArray(s.lbPrevNames)) s.lbPrevNames = [];
-  s.lbPrevNames = s.lbPrevNames.filter(function(n, idx){
-    return typeof n === "string" && n && s.lbPrevNames.indexOf(n) === idx;
-  }).map(function(n){ return n.slice(0, 12); }).slice(-8);
+  var seenPrev = {};
+  s.lbPrevNames = s.lbPrevNames.map(function(n){
+    return typeof n === "string" ? lbCleanName(n) : "";
+  }).filter(function(n){
+    var k = n.toLowerCase();
+    if (!n || seenPrev[k]) return false;
+    seenPrev[k] = true;
+    return true;
+  }).slice(-20);
 
 if (!s.lbSubmitted || typeof s.lbSubmitted !== "object" || Array.isArray(s.lbSubmitted)) s.lbSubmitted = {};
   ["timed", "classic", "album"].forEach(function(m){
@@ -1786,6 +1805,12 @@ function mergeSaveInto(t, s){
   if (t.ownedTanks.indexOf(t.equippedTank) < 0) t.equippedTank = s.equippedTank;
   if (!t.shareFish && s.shareFish) t.shareFish = s.shareFish;
   if (!t.shareTank && s.shareTank) t.shareTank = s.shareTank;
+  if (!Array.isArray(t.lbPrevNames)) t.lbPrevNames = [];
+  if (t.playerName && s.playerName && lbNameKey(t.playerName) !== lbNameKey(s.playerName)){
+    if (!t.lbPrevNames.some(function(n){ return lbNameKey(n) === lbNameKey(s.playerName); }))
+      t.lbPrevNames.push(lbCleanName(s.playerName));
+    t.lbRenamePending = true;
+  }
   if (!t.playerName && s.playerName) t.playerName = s.playerName;
   t.nameSkipped = !!(t.nameSkipped || s.nameSkipped);
   if (!Array.isArray(t.ghostRewardCheckedWeeks)) t.ghostRewardCheckedWeeks = [];
@@ -1810,13 +1835,29 @@ function mergeSaveInto(t, s){
     if (!t.myRankEntries.some(function(q){ return q.mode === e.mode && q.key === e.key; }))
       t.myRankEntries.push({ mode:e.mode, key:e.key });
   });
-  if (!Array.isArray(t.lbPrevNames)) t.lbPrevNames = [];
-  (s.lbPrevNames || []).forEach(function(n){ if (t.lbPrevNames.indexOf(n) < 0) t.lbPrevNames.push(n); });
+  (s.lbPrevNames || []).forEach(function(n){
+    if (!t.lbPrevNames.some(function(x){ return lbNameKey(x) === lbNameKey(n); }))
+      t.lbPrevNames.push(n);
+  });
   if (!t.lbSubmitted || typeof t.lbSubmitted !== "object") t.lbSubmitted = {};
   ["timed", "classic", "album"].forEach(function(m){
     var a = t.lbSubmitted[m], b = s.lbSubmitted && s.lbSubmitted[m];
     if (b && (!a || (b.score || 0) > (a.score || 0))) t.lbSubmitted[m] = { name:b.name || "", score:b.score || 0 };
   });
+  if (t.playerName){
+    var prevSet = {};
+    t.lbPrevNames.forEach(function(n){
+      var k = lbNameKey(n);
+      if (k && k !== lbNameKey(t.playerName)) prevSet[k] = true;
+    });
+    ["timed", "classic", "album"].forEach(function(m){
+      var r = t.lbSubmitted[m];
+      if (r && prevSet[lbNameKey(r.name)]) r.name = t.playerName;
+    });
+    (t.pendingScores || []).forEach(function(p){
+      if (prevSet[lbNameKey(p.name)]) p.name = t.playerName;
+    });
+  }
   return normalizeState(t);
 }
 function loadState(){
@@ -7747,8 +7788,14 @@ maybeShowFirstName();
 });
 
 function encodeSaveCode(){
+normalizeState(state);
 save();
-return "YSLJY1." + btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+var payload = JSON.parse(JSON.stringify(state));
+payload.myRankKeys = (state.myRankKeys || []).slice();
+payload.myRankEntries = (state.myRankEntries || []).map(function(e){ return { mode:e.mode, key:e.key }; });
+payload.lbPrevNames = (state.lbPrevNames || []).slice();
+payload.playerName = state.playerName || "";
+return "YSLJY1." + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
 }
 function decodeSaveCode(code){
 code = (code || "").trim();
@@ -7776,10 +7823,14 @@ if (!incoming){ sfx("error"); toast("這串備份碼看不懂，確認有完整�
 var albumN = 0; for (var k in incoming.album) if (incoming.album[k]) albumN++;
 askConfirm("用備份碼還原進度？",
 "備份碼裡有金幣 <b>" + incoming.coins + "</b>、圖鑑 <b>" + albumN + "</b> 種、總共撈過 <b>" + incoming.totalCaught + "</b> 隻。" +
-"還原時會和目前進度合併：金幣、魚、裝備和圖鑑取較多或聯集，不會弄丟現有進度；暱稱和目前的裝備搭配以目前這台為主。",
+"還原時會和目前進度合併：金幣、魚、裝備和圖鑑取較多或聯集，不會弄丟現有進度；暱稱以目前這台為主（目前還沒取暱稱就用備份碼裡的），排行榜上的舊暱稱成績會在打開排行榜時自動合併到目前暱稱。",
 "確定還原",
 function(){
 mergeSaveInto(state, incoming);
+if (state.playerName && ((state.lbPrevNames || []).some(function(n){
+      return lbNameKey(n) && lbNameKey(n) !== lbNameKey(state.playerName);
+    }) || (state.myRankKeys || []).length || (state.myRankEntries || []).length))
+  state.lbRenamePending = true;
 save(); updateStats(); updateHud();
 lbSyncAlbum();
 if (currentView === "album") renderAlbum();
@@ -12016,41 +12067,19 @@ function lbPrevNameKeys(){
   });
   return out;
 }
-function lbOwnScoreCap(mode, entryScore){
-  var r = state.lbSubmitted && state.lbSubmitted[mode];
-  return Math.max(lbKnownBest(mode), r ? (r.score || 0) : 0, entryScore || 0);
-}
 function lbIsOwnKey(mode, key){
   if (state.myRankKeys.indexOf(key) >= 0) return true;
   return (state.myRankEntries || []).some(function(e){ return e.mode === mode && e.key === key; });
 }
-function lbOwnBoardBest(mode, rows){
-  var best = null;
-  rows.forEach(function(row){
-    if (!lbIsOwnKey(mode, row.key)) return;
-    if (!best || row.score > best.score)
-      best = { score: row.score, caughts: row.caught > 0 ? [row.caught] : [] };
-    else if (row.score === best.score && row.caught > 0 && best.caughts.indexOf(row.caught) < 0)
-      best.caughts.push(row.caught);
-  });
-  return best;
-}
-function lbPrevRowClaimable(mode, row, localCap, ownBest){
-  if (row.score <= localCap) return true;
-  if (!ownBest || ownBest.score <= 0) return false;
-  if (mode === "album") return row.score <= ownBest.score;
-  if (row.score !== ownBest.score) return false;
-  return !ownBest.caughts.length || row.caught <= 0 || ownBest.caughts.indexOf(row.caught) >= 0;
-}
 function lbRememberEntry(mode, key){
   if (!key) return;
   if (state.myRankKeys.indexOf(key) < 0) state.myRankKeys.push(key);
-  state.myRankKeys = state.myRankKeys.slice(-100);
+  state.myRankKeys = state.myRankKeys.slice(-500);
   if (!mode) return;
   if (!Array.isArray(state.myRankEntries)) state.myRankEntries = [];
   if (!state.myRankEntries.some(function(e){ return e.mode === mode && e.key === key; }))
     state.myRankEntries.push({ mode: mode, key: key });
-  state.myRankEntries = state.myRankEntries.slice(-100);
+  state.myRankEntries = state.myRankEntries.slice(-500);
 }
 function lbRecordSubmitted(entry){
   if (!state.lbSubmitted) state.lbSubmitted = {};
@@ -12076,20 +12105,20 @@ function lbFetchJson(url, opts, timeoutMs){
     return res.json();
   }).catch(function(err){ if (timer) clearTimeout(timer); throw err; });
 }
-function lbRowFromRaw(mode, key, r){
+function lbRowFromRaw(mode, key, r, includeZero){
   var score = Math.floor(Number(r && r.score) || 0);
-  if (score <= 0) return null;
-  if (mode === "album") score = Math.min(score, SPECIES.length);
-  return { key: key, mode: mode, name: lbCleanName(r.name) || "匿名攤主", score: score,
-           caught: Math.max(0, Math.floor(Number(r.caught) || 0)),
-           ts: Number(r.ts) || 0 };
+  if (score <= 0 && !includeZero) return null;
+  if (mode === "album") score = Math.min(Math.max(score, 0), SPECIES.length);
+  return { key: key, mode: mode, name: lbCleanName(r && r.name) || "匿名攤主", score: score,
+           caught: Math.max(0, Math.floor(Number(r && r.caught) || 0)),
+           ts: Number(r && r.ts) || 0 };
 }
-function lbFetchRaw(mode, limit){
-  return lbFetchJson(LB_BASE + "/" + mode + ".json?orderBy=%22score%22&limitToLast=" + (limit || 1000), null, 8000)
+function lbFetchRaw(mode, limit, includeZero){
+  return lbFetchJson(LB_BASE + "/" + mode + ".json?orderBy=%22score%22&limitToLast=" + (limit || 5000), null, 12000)
     .then(function(data){
       var rows = [];
       if (data) Object.keys(data).forEach(function(k){
-        var row = lbRowFromRaw(mode, k, data[k] || {});
+        var row = lbRowFromRaw(mode, k, data[k] || {}, includeZero);
         if (row) rows.push(row);
       });
       return rows;
@@ -12107,14 +12136,12 @@ function lbPostVerified(entry){
   entry.name = target;
   var targetKey = lbNameKey(target), prevKeys = lbPrevNameKeys();
   var entryScore = Math.floor(Number(entry.score) || 0);
-  return lbFetchRaw(entry.mode, 1000).then(function(rows){
+  return lbFetchRaw(entry.mode, 5000, true).then(function(rows){
     var sameBest = null, ownBest = null, patchJobs = [];
-    var localCap = lbOwnScoreCap(entry.mode, entryScore);
-    var boardBest = lbOwnBoardBest(entry.mode, rows);
     rows.forEach(function(row){
       var rk = lbNameKey(row.name);
       var own = lbIsOwnKey(entry.mode, row.key);
-      var prev = !!prevKeys[rk] && lbPrevRowClaimable(entry.mode, row, localCap, boardBest);
+      var prev = !!prevKeys[rk];
       if (rk === targetKey && (!sameBest || row.score > sameBest.score)) sameBest = row;
       if (own || prev){
         lbRememberEntry(entry.mode, row.key);
@@ -12158,7 +12185,7 @@ function lbFetchTakenNames(force){
       opts.signal = ctl.signal;
       timer = setTimeout(function(){ ctl.abort(); }, 6000);
     }
-    return fetch(LB_BASE + "/" + mode + ".json?orderBy=%22score%22&limitToLast=1000", opts)
+    return fetch(LB_BASE + "/" + mode + ".json?orderBy=%22score%22&limitToLast=5000", opts)
       .then(function(res){
         if (timer) clearTimeout(timer);
         if (!res.ok) throw new Error("lb " + res.status);
@@ -12191,11 +12218,15 @@ function lbFetchTakenNames(force){
 function lbNameTaken(name, force){
   var key = lbNameKey(name);
   if (!key) return Promise.resolve(false);
+  if (lbPrevNameKeys()[key]) return Promise.resolve(false);
   return lbFetchTakenNames(force).then(function(taken){
     var keys = taken[key];
     if (!keys) return false;
 
-return keys.some(function(k){ return state.myRankKeys.indexOf(k) < 0; });
+return keys.some(function(k){
+  return state.myRankKeys.indexOf(k) < 0 &&
+    !(state.myRankEntries || []).some(function(e){ return e.key === k; });
+});
   }).catch(function(){ return null; });
 }
 function lbTakenWarnText(name){
@@ -12206,35 +12237,35 @@ function lbTakenWarnText(name){
 
 var lbRenamePromise = null;
 var lbRenameTargetKey = "";
-var lbPrevHealTried = false;
-function lbRenameOwnEntries(newName){
+function lbRenameOwnEntries(newName, oldNames){
   var name = lbCleanName(newName);
   if (!name) return Promise.resolve({ renamed:0, failed:0, found:0 });
+  var targetKey = lbNameKey(name);
   if (lbRenamePromise){
-    if (lbRenameTargetKey === lbNameKey(name)) return lbRenamePromise;
-    return lbRenamePromise.then(function(){ return lbRenameOwnEntries(name); });
+    if (lbRenameTargetKey === targetKey) return lbRenamePromise;
+    return lbRenamePromise.then(function(){ return lbRenameOwnEntries(name, oldNames); });
   }
   var prevKeys = lbPrevNameKeys();
-  var hasKnown = (state.myRankKeys && state.myRankKeys.length) ||
-    (state.myRankEntries && state.myRankEntries.length);
-  if (!hasKnown && !Object.keys(prevKeys).length)
-    return Promise.resolve({ renamed:0, failed:0, found:0 });
-  var targetKey = lbNameKey(name);
+  var claimTarget = (state.lbPrevNames || []).some(function(n){
+    return lbNameKey(n) === targetKey;
+  });
+  (oldNames || []).forEach(function(n){
+    var k = lbNameKey(n);
+    if (k && k !== targetKey) prevKeys[k] = true;
+  });
   lbRenameTargetKey = targetKey;
-  lbRenamePromise = Promise.all([lbFetchRaw("timed", 1000), lbFetchRaw("classic", 1000), lbFetchRaw("album", 1000)])
+  lbRenamePromise = Promise.all([
+      lbFetchRaw("timed", 5000, true),
+      lbFetchRaw("classic", 5000, true),
+      lbFetchRaw("album", 5000, true)
+    ])
     .then(function(results){
-      var jobs = [], seen = {}, found = 0, candidates = [], boardBests = {};
+      var jobs = [], seen = {}, found = 0;
       ["timed", "classic", "album"].forEach(function(mode, i){
-        var localCap = lbOwnScoreCap(mode, 0);
-        boardBests[mode] = lbOwnBoardBest(mode, results[i]);
         results[i].forEach(function(row){
           var rk = lbNameKey(row.name);
-          var own = lbIsOwnKey(mode, row.key);
-          var prev = !!prevKeys[rk] && lbPrevRowClaimable(mode, row, localCap, boardBests[mode]);
-          if (!own && !prev){
-            if (!own && prevKeys[rk]) candidates.push({ mode: mode, row: row, localCap: localCap });
-            return;
-          }
+          if (!lbIsOwnKey(mode, row.key) && !prevKeys[rk] &&
+              !(claimTarget && rk === targetKey)) return;
           seen[mode + "|" + row.key] = true;
           found++;
           lbRememberEntry(mode, row.key);
@@ -12248,27 +12279,22 @@ function lbRenameOwnEntries(newName){
       return Promise.all(direct.map(function(e){
         return lbFetchJson(LB_BASE + "/" + e.mode + "/" + encodeURIComponent(e.key) + ".json", null, 8000)
           .then(function(r){
-            var row = r ? lbRowFromRaw(e.mode, e.key, r) : null;
-            if (!row) return;
+            if (!r) return;
+            var row = lbRowFromRaw(e.mode, e.key, r, true);
             found++;
-            var bb = boardBests[e.mode];
-            if (!bb || row.score > bb.score)
-              boardBests[e.mode] = { score: row.score, caughts: row.caught > 0 ? [row.caught] : [] };
-            else if (row.score === bb.score && row.caught > 0 && bb.caughts.indexOf(row.caught) < 0)
-              bb.caughts.push(row.caught);
+            lbRememberEntry(e.mode, e.key);
             lbRecordSubmitted({ mode: e.mode, name: name, score: row.score });
             if (lbNameKey(row.name) !== targetKey) jobs.push({ mode: e.mode, key: e.key });
           })
           .catch(function(){ jobs.push({ mode: e.mode, key: e.key, unverified: true }); });
       })).then(function(){
-        candidates.forEach(function(c){
-          if (!lbPrevRowClaimable(c.mode, c.row, c.localCap, boardBests[c.mode])) return;
-          found++;
-          lbRememberEntry(c.mode, c.row.key);
-          lbRecordSubmitted({ mode: c.mode, name: name, score: c.row.score });
-          jobs.push({ mode: c.mode, key: c.row.key });
+        var renamed = 0, failed = 0, jobSeen = {};
+        jobs = jobs.filter(function(job){
+          var id = job.mode + "|" + job.key;
+          if (jobSeen[id]) return false;
+          jobSeen[id] = true;
+          return true;
         });
-        var renamed = 0, failed = 0;
         return Promise.all(jobs.map(function(job){
           return lbPatchName(job.mode, job.key, name)
             .then(function(){ renamed++; if (job.unverified) found++; })
@@ -12290,14 +12316,13 @@ function lbRenameOwnEntries(newName){
 
 function lbHandleRename(oldName, newName){
   var oldKey = lbNameKey(oldName), newKey = lbNameKey(newName);
-  lbPrevHealTried = false;
   if (oldKey && oldKey !== newKey){
     if (!Array.isArray(state.lbPrevNames)) state.lbPrevNames = [];
     state.lbPrevNames = state.lbPrevNames.filter(function(n){
       return lbNameKey(n) !== oldKey && lbNameKey(n) !== newKey;
     });
     state.lbPrevNames.push(lbCleanName(oldName));
-    state.lbPrevNames = state.lbPrevNames.slice(-8);
+    state.lbPrevNames = state.lbPrevNames.slice(-20);
   }
   var prevKeys = lbPrevNameKeys();
   state.pendingScores.forEach(function(p){
@@ -12314,7 +12339,7 @@ function lbHandleRename(oldName, newName){
   var ra = state.lbSubmitted.album;
   if (ra && (lbNameKey(ra.name) === oldKey || prevKeys[lbNameKey(ra.name)])) ra.name = newName;
   save();
-  return lbRenameOwnEntries(newName);
+  return lbRenameOwnEntries(newName, [oldName]);
 }
 function lbPost(entry){
 
@@ -12393,20 +12418,17 @@ function lbFetchBoard(mode){
     .then(function(data){
       var bestByName = {};
       var prevKeys = lbPrevNameKeys();
-      var ownCap = lbOwnScoreCap(mode, 0);
       var ownBestScore = 0, prevFound = false;
       var allRows = [];
       if (data) Object.keys(data).forEach(function(key){
         var row = lbRowFromRaw(mode, key, data[key] || {});
         if (row) allRows.push(row);
       });
-      var boardBest = lbOwnBoardBest(mode, allRows);
       allRows.forEach(function(row){
         var key = row.key;
         if (state.playerName){
           var own = lbIsOwnKey(mode, key);
-          var prev = !!prevKeys[lbNameKey(row.name)] &&
-            lbPrevRowClaimable(mode, row, ownCap, boardBest);
+          var prev = !!prevKeys[lbNameKey(row.name)];
           if (own || prev){
             lbRememberEntry(mode, key);
             if (row.score > ownBestScore) ownBestScore = row.score;
@@ -12433,8 +12455,7 @@ function lbFetchBoard(mode){
         }
         if (prevFound && !state.lbRenamePending){ state.lbRenamePending = true; dirty = true; }
         if (dirty) save();
-        if (prevFound && !lbPrevHealTried){
-          lbPrevHealTried = true;
+        if (prevFound){
           var healName = state.playerName;
           lbRenameOwnEntries(healName).then(function(res){
             if (!res.failed && currentView === "rank") lbLoadBoard();
