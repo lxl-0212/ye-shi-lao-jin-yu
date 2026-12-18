@@ -110,7 +110,7 @@ touch-action:pan-x pan-y; }
   @keyframes twinkle{ from{ opacity:.55; transform:translateY(0);} to{ opacity:1; transform:translateY(2px);} }
   @media (prefers-reduced-motion: reduce){ .lights i{ animation:none; } }
 
-.stats{ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:9px; margin:16px 0 14px; }
+.stats{ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:9px; margin:16px 0 12px; }
   @media (max-width:1023px){ .stats{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
   @media (max-width:640px){ .stats{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
   .chip{
@@ -661,6 +661,11 @@ touch-action:pan-x pan-y; }
   .ghost-stage canvas{ display:block; width:100%; height:auto; }
   .lb-diamond-badge{ display:inline-block; vertical-align:2px; margin-left:7px; font-size:11px; font-weight:900;
     background:linear-gradient(90deg,#ffffff,#a8dcff 55%,#7fd4f7); color:#123a5c; border-radius:999px; padding:2px 9px; }
+  .lb-title-badge{ display:inline-block; vertical-align:2px; margin-left:7px; font-size:11px; font-weight:900;
+    background:linear-gradient(90deg,#ffb26b,#ff8a5c); color:#4a2100; border-radius:999px; padding:2px 9px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55); white-space:nowrap; }
+  .lb-name-row .lb-title-badge{ margin-left:0; font-size:12.5px; padding:5px 12px; }
+  .lb-title-badge[hidden]{ display:none; }
   .diamond-stage{ border-radius:18px; overflow:hidden; margin-top:6px;
     background:radial-gradient(120% 130% at 50% 30%, #2a5a8c 0%, #1a3568 52%, #0c1c42 100%);
     border:1.5px solid rgba(168,220,255,.65); }
@@ -853,6 +858,98 @@ touch-action:pan-x pan-y; }
   .confirm-body b{ color:var(--gold); }
   .confirm-body .warn{ color:#ffb3ba; font-weight:800; }
 
+  .checkin-banner{ position:relative; display:flex; align-items:center; gap:12px; width:100%;
+    text-align:left; color:var(--ink); border-radius:17px; padding:9px 15px; margin:0 0 14px;
+    border:1.5px solid rgba(143,227,245,.4);
+    background:linear-gradient(180deg, #39468c, #2c376e 58%, #232c5c);
+    box-shadow:0 4px 0 #11173c, 0 10px 20px rgba(0,0,0,.3), inset 0 1.5px 0 rgba(255,255,255,.18);
+    transition:filter .16s, transform .1s, box-shadow .1s; }
+  .checkin-banner:hover{ filter:brightness(1.09); }
+  .checkin-banner:active{ transform:translateY(3px);
+    box-shadow:0 1px 0 #11173c, 0 5px 10px rgba(0,0,0,.28), inset 0 2px 5px rgba(0,0,0,.25); }
+  .checkin-banner.claimable{ border-color:rgba(255,178,107,.9);
+    background:linear-gradient(180deg, rgba(146,84,54,.96), rgba(96,52,72,.96) 58%, rgba(74,44,78,.96));
+    box-shadow:0 4px 0 #3c1e33, 0 10px 22px rgba(240,120,80,.28), inset 0 1.5px 0 rgba(255,235,200,.35); }
+  .checkin-banner .cb-ico{ flex:none; width:42px; height:42px; border-radius:12px; display:flex;
+    align-items:center; justify-content:center;
+    background:radial-gradient(circle at 50% 32%, #fff6dd, #ffd9a0 78%);
+    border:1.5px solid rgba(176,122,63,.75); box-shadow:inset 0 1px 0 #fff, 0 3px 7px rgba(0,0,0,.3); }
+  .checkin-banner .cal-ico{ width:29px; height:29px; filter:drop-shadow(0 1px 1px rgba(90,50,10,.4)); }
+  .checkin-banner .cb-main{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:1px; }
+  .checkin-banner .cb-title{ font-family:"LXGW WenKai TC","Noto Sans TC",serif; font-weight:700;
+    font-size:20px; letter-spacing:.06em; color:#fff3d9; line-height:1.25; }
+  .checkin-banner .cb-title .cb-7{ color:var(--gold); }
+  .checkin-banner .cb-sub{ font-size:13px; font-weight:700; color:#c9d4ff; line-height:1.45; }
+  .checkin-banner.claimable .cb-sub{ color:#ffe3c2; }
+  .checkin-banner .cb-sub b{ color:var(--gold); }
+  .checkin-banner .cb-state{ flex:none; font-family:"LXGW WenKai TC","Noto Sans TC",serif; font-weight:700;
+    font-size:16px; letter-spacing:.08em; color:#dff4ff; padding:7px 15px 7px calc(15px + .08em);
+    border-radius:999px; border:1.5px solid rgba(143,227,245,.55);
+    background:linear-gradient(180deg, rgba(53,200,232,.32), rgba(31,110,160,.4)); white-space:nowrap; }
+  .checkin-banner.claimable .cb-state{ color:#fff8ec; border-color:#c22e52;
+    background:linear-gradient(180deg, #ff8a7a, var(--red) 58%, #d93a5e);
+    box-shadow:0 3px 0 #8f1f3f, inset 0 1.5px 0 rgba(255,255,255,.35); }
+  .checkin-banner .cb-chev{ flex:none; font-size:24px; font-weight:900; color:#8fe3f5; line-height:1; }
+  .checkin-banner.claimable .cb-chev{ color:var(--gold); }
+  .checkin-banner .dot{ position:absolute; top:-5px; right:-5px; width:14px; height:14px; border-radius:50%;
+    background:var(--red); border:2.5px solid #fff3e2; box-shadow:0 0 0 0 rgba(240,78,110,.55);
+    animation:checkinDot 1.1s ease-in-out infinite alternate; }
+  .checkin-banner .dot[hidden]{ display:none; }
+  @keyframes checkinDot{ from{ box-shadow:0 0 0 0 rgba(240,78,110,.55); } to{ box-shadow:0 0 0 7px rgba(240,78,110,0); } }
+  @media (max-width:760px){
+    .checkin-banner{ gap:10px; padding:8px 13px; margin-bottom:12px; }
+    .checkin-banner .cb-main{ flex:1 1 0; }
+    .checkin-banner .cb-sub{ font-size:12.5px; }
+    .checkin-banner .cb-title{ font-size:18.5px; }
+    .checkin-banner .cb-ico{ width:40px; height:40px; }
+    .checkin-banner .cal-ico{ width:28px; height:28px; }
+  }
+  @media (max-width:400px){
+    .checkin-banner .cb-state{ font-size:14.5px; padding:6px 11px 6px calc(11px + .08em); }
+    .checkin-banner .cb-chev{ display:none; }
+  }
+  .checkin-grid{ display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:1fr; gap:8px; margin:4px 0 6px; }
+  .checkin-cell{ position:relative; display:flex; flex-direction:column; align-items:center;
+    border-radius:15px; padding:11px 3px 10px; text-align:center; min-height:118px;
+    background:rgba(13,18,48,.52); border:1.5px solid var(--line); color:var(--muted); }
+  .checkin-cell.wide{ grid-column:span 2; }
+  .checkin-cell .d{ font-size:11.5px; font-weight:800; letter-spacing:.14em; text-indent:.14em; margin-bottom:5px; white-space:nowrap; }
+  .checkin-cell .ico{ height:34px; width:100%; display:flex; align-items:center; justify-content:center; gap:3px; }
+  .checkin-cell .ico svg{ height:33px; width:auto; max-width:52px; flex:none; }
+  .checkin-cell .ico.multi svg{ height:29px; max-width:36px; }
+  .checkin-cell.wide .ico.multi svg{ height:33px; max-width:52px; }
+  .checkin-cell .r{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    font-family:"LXGW WenKai TC","Noto Sans TC",serif; font-weight:700; font-size:14px;
+    color:#dfe6ff; margin-top:4px; line-height:1.4; min-height:2.8em; white-space:nowrap; }
+  .checkin-cell .r span{ display:block; white-space:nowrap; }
+  @media (max-width:400px){
+    .checkin-grid{ gap:7px; }
+    .checkin-cell{ padding:10px 2px 9px; min-height:112px; }
+    .checkin-cell .d{ font-size:11px; }
+    .checkin-cell .ico{ height:31px; }
+    .checkin-cell .ico svg{ height:30px; max-width:46px; }
+    .checkin-cell .ico.multi svg{ height:26px; max-width:32px; }
+    .checkin-cell.wide .ico.multi svg{ height:30px; max-width:46px; }
+    .checkin-cell .r{ font-size:13px; }
+  }
+  .checkin-cell.today{ border-color:var(--gold); color:var(--ink);
+    background:linear-gradient(180deg, rgba(122,74,52,.75), rgba(60,44,84,.85));
+    box-shadow:0 0 0 0 rgba(255,178,107,.5); animation:checkinToday 1s ease-in-out infinite alternate; }
+  .checkin-cell.today .r{ color:var(--gold); }
+  @keyframes checkinToday{ from{ box-shadow:0 0 0 0 rgba(255,178,107,.45); } to{ box-shadow:0 0 0 6px rgba(255,178,107,0); } }
+  .checkin-cell.done{ border-color:rgba(143,227,245,.55); color:#bfe9f7; }
+  .checkin-cell.done .r{ color:#8fe3f5; }
+  .checkin-cell .stamp{ position:absolute; top:6px; right:6px; font-size:10.5px; font-weight:900;
+    color:#0e3a4a; background:#8fe3f5; border-radius:999px; padding:2px 7px; letter-spacing:.08em;
+    transform:rotate(8deg); }
+  .checkin-cell.just{ animation:checkinPop .45s cubic-bezier(.2,1.6,.4,1); }
+  @keyframes checkinPop{ 0%{ transform:scale(.82); } 100%{ transform:scale(1); } }
+  .checkin-note{ text-align:center; color:var(--muted); font-size:13px; line-height:1.75; margin:12px 0 0; }
+  .checkin-note b{ color:var(--gold); }
+  @media (prefers-reduced-motion: reduce){
+    .checkin-banner .dot, .checkin-cell.today, .checkin-cell.just{ animation:none; }
+  }
+
 .toast{ position:fixed; left:50%; bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     transform:translate(-50%,16px); z-index:60; background:#262f63; color:var(--ink);
     border:1.5px solid #ff8fab; border-radius:15px; padding:11px 22px; font-family:"LXGW WenKai TC","Noto Sans TC",serif; font-weight:700; font-size:16px;
@@ -876,6 +973,8 @@ touch-action:pan-x pan-y; }
     <button class="chip sound-btn" id="musicToggle" aria-pressed="true" aria-label="背景音樂開關">♪ 音樂 <b id="musicState">開</b></button>
     <button class="chip sound-btn" id="sfxToggle" aria-pressed="true" aria-label="音效開關">音效 <b id="sfxState">開</b></button>
   </div>
+
+<button class="checkin-banner" id="checkinBtn" aria-label="每日簽到獎勵，點開看連續 7 天可以領什麼"><span class="cb-ico"><svg class="cal-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3" fill="#fdf6e0" stroke="#b07a3f" stroke-width="1.6"/><path d="M3 8.5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3V10H3Z" fill="#f04e6e"/><path d="M7.5 3v4M16.5 3v4" stroke="#8a5a2b" stroke-width="2.2" stroke-linecap="round"/><path d="M9.2 15.4c-1.4-1.2-2.3-1.7-3.2-2 .3 1 .4 1.5.6 2-.2.5-.3 1-.6 2 .9-.3 1.8-.8 3.2-2Z" fill="#ff9e6e"/><ellipse cx="13.4" cy="15.4" rx="4.4" ry="3.1" fill="#ffb26b" stroke="#c77414" stroke-width=".9"/><circle cx="15.9" cy="14.6" r=".85" fill="#3b1d0e"/><circle cx="16.2" cy="14.3" r=".28" fill="#fff"/></svg></span><span class="cb-main"><span class="cb-title">每日簽到 <span class="cb-7">7 天獎勵</span></span><span class="cb-sub" id="checkinBtnSub">點我看連續 7 天每天可以領什麼</span></span><span class="cb-state" id="checkinBtnState">領獎勵</span><span class="cb-chev" aria-hidden="true">›</span><span class="dot" id="checkinDot" hidden></span></button>
 
 <nav class="tabs" role="tablist" aria-label="遊戲分頁">
     <button role="tab" id="tab-game" aria-selected="true" data-view="game">撈金魚</button>
@@ -938,6 +1037,7 @@ touch-action:pan-x pan-y; }
             <li>撈到的魚進圖鑑、賺金幣；<b>重複的魚可以賣掉</b>，換更耐用的紙網、魚網、魚飼料和漂亮魚缸。</li>
             <li><b>排行榜</b>：限時狂熱、經典模式和圖鑑收集各有一張<b>前 100 名</b>榜，圖鑑收集榜比的是收集到的魚種數。第一次進入遊戲先取暱稱（檢查到已經有人用過同一個暱稱時，遊戲會提醒你確認），之後撈完一局，分數大於 0 且超過自己最佳時會<b>自動更新</b>排行榜，圖鑑種數增加時也會自動更新；每個暱稱在每張榜只占一名、保留最佳成績，所以前 100 名都是不同暱稱。之後改暱稱，三張榜上舊暱稱的成績會一起改成新名字；用備份碼換裝置後，打開排行榜也會自動把舊暱稱成績合併到目前暱稱。</li>
             <li><b>排行榜限定獎勵</b>：限時狂熱榜<b>前 10 名</b>每週可領<b>「鬼火蘭壽」</b>（會吐鬼火泡泡），經典模式榜<b>前 10 名</b>每週可領<b>「碎鑽星河蝶尾」</b>（會吐小鑽石）。兩隻魚池裡撈不到、不可販售；每週一 00:00 後第一次打開遊戲時依當下榜單確認發放，同一週只發一次、錯過不補發，隔週再進前 10 名可再領一隻。獎勵認暱稱，記得先取好。</li>
+            <li><b>每日簽到</b>：每天第一次打開遊戲會跳出簽到，連續簽到 <b>7 天一輪</b>，送金幣、魚網和魚飼料，連續第 5 天還有稱號「<b>夜市守夜人</b>」會顯示在排行榜暱稱旁，第 7 天一次領 3 個魚網加 3 個魚飼料；中斷一天就從第 1 天重新開始。也可以隨時點上方「<b>每日簽到 7 天獎勵</b>」按鈕，查看連續 7 天每天可以領什麼和目前進度。</li>
             <li><b>魚缸自由裝潢</b>：到「裝潢寶箱」開<b>神秘寶箱</b>（第一次免費，之後越開越貴），隨機解鎖 40 種裝飾——水草、石頭、貝殼、燈籠、燈光、氣泡六類，每類選 1 種自由搭配，圖鑑魚缸、結算和分享圖都會換上你的風格。</li>
           </ol>
         </div>
@@ -1131,6 +1231,7 @@ touch-action:pan-x pan-y; }
     <div class="lb-name-row">
       <label for="lbName">我的暱稱</label>
       <input class="lb-name-input" id="lbName" maxlength="12" placeholder="輸入暱稱（最多 12 個字）" autocomplete="off" />
+      <span class="lb-title-badge" id="lbTitleBadge" hidden></span>
     </div>
     <p class="name-warn" id="lbNameWarn" aria-live="polite" style="margin:6px 0 10px" hidden></p>
     <p class="lb-note">暱稱會公開顯示在排行榜上，也是你在榜上的身分：同一個暱稱只會占一名。想改名在這裡改就可以，三張榜上舊暱稱的成績會一起改成新名字，之後撈完一局會用新名字自動更新；用備份碼換裝置後，打開排行榜也會自動合併舊暱稱成績。如果檢查到新名字已經有人用過，遊戲會提醒你；同一個暱稱的分數會算在一起、只留最高分。</p>
@@ -1245,6 +1346,19 @@ touch-action:pan-x pan-y; }
     <div class="btn-col">
       <button class="btn big" id="diamondAlbumBtn" style="font-size:18px;padding:13px 30px 13px calc(30px + .1em)">去圖鑑看牠</button>
       <button class="btn ghost" id="diamondKeepBtn">先收下</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-back" id="checkinBack" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="checkinTitle" style="width:min(460px,100%)">
+    <h2 id="checkinTitle">每日簽到 · 7 天獎勵</h2>
+    <p class="sub" id="checkinSub"></p>
+    <div class="checkin-grid" id="checkinGrid"></div>
+    <p class="checkin-note">中斷一天就從第 1 天重新開始<br>每天 00:00 後可再簽到。</p>
+    <div class="btn-col">
+      <button class="btn big" id="checkinClaimBtn" style="font-size:19px;padding:13px 30px 13px calc(30px + .1em)">簽到領獎勵</button>
+      <button class="btn ghost" id="checkinCloseBtn">先逛逛</button>
     </div>
   </div>
 </div>
@@ -1644,6 +1758,7 @@ function lbNameKey(name){ return lbCleanName(name).toLowerCase(); }
 var SAVE_KEY = "ye-shi-lao-jin-yu-v1";
 var SAVE_BACKUP_KEY = SAVE_KEY + "-backup";
 var SAVE_REV_KEY = SAVE_KEY + "-revwm";
+var SAVE_CHECKIN_WM_KEY = SAVE_KEY + "-checkinwm";
 function readRevWatermark(){
   var n = Math.floor(Number(readSlot(SAVE_REV_KEY)) || 0);
   return n > 0 ? n : 0;
@@ -1662,7 +1777,7 @@ function defaultState(){
            firstCaught:{}, decorsOwned:[], chestsOpened:0, resetAt:0, savedAt:0, rev:0,
            playerName:"", nameSkipped:false, pendingScores:[], myRankKeys:[], myRankEntries:[],
            lbPrevNames:[], lbRenamePending:false,
-           ghostRewardCheckedWeeks:[],
+           ghostRewardCheckedWeeks:[], checkinLast:"", checkinStreak:0, checkinTotal:0, titlesOwned:[], equippedTitle:"",
            diamondRewardCheckedWeeks:[], diamondClockSwapDone:true, diamondClockSwapNotice:0,
            lbSubmitted:{ timed:{ name:"", score:0 }, classic:{ name:"", score:0 }, album:{ name:"", score:0 } },
            decorEquipped:{ plant:null, stone:null, shell:null, lantern:null, light:null, bubble:null } };
@@ -1724,6 +1839,19 @@ if (typeof s.playerName !== "string") s.playerName = "";
     return typeof w === "string" && /^\d{4}-\d{2}-\d{2}$/.test(w);
   }).slice(-60);
   s.diamondClockSwapNotice = num(s.diamondClockSwapNotice);
+  if (typeof s.checkinLast !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(s.checkinLast)) s.checkinLast = "";
+  s.checkinStreak = Math.min(3650, num(s.checkinStreak));
+  s.checkinTotal = Math.min(100000, num(s.checkinTotal));
+  if (!s.checkinLast) s.checkinStreak = 0;
+  if (!Array.isArray(s.titlesOwned)) s.titlesOwned = [];
+  var seenTitle = {};
+  s.titlesOwned = s.titlesOwned.filter(function(id){
+    if (typeof id !== "string" || !id || id.length > 40 || seenTitle[id]) return false;
+    seenTitle[id] = true;
+    return true;
+  }).slice(0, 50);
+  if (typeof s.equippedTitle !== "string" || s.titlesOwned.indexOf(s.equippedTitle) < 0)
+    s.equippedTitle = s.titlesOwned.length ? s.titlesOwned[s.titlesOwned.length - 1] : "";
   if (!Array.isArray(s.pendingScores)) s.pendingScores = [];
   s.pendingScores = s.pendingScores.filter(function(p){
     return p && (p.mode === "timed" || p.mode === "classic" || p.mode === "album") && Number(p.score) > 0;
@@ -1839,7 +1967,7 @@ if (!s.lbSubmitted || typeof s.lbSubmitted !== "object" || Array.isArray(s.lbSub
 function salvageState(s){
   var d = defaultState(), out = {}, k;
   for (k in d) out[k] = (s[k] === undefined ? d[k] : s[k]);
-  ["coins","bigNets","fishFood","bestScore","bestClassic","games","totalCaught","chestsOpened"]
+  ["coins","bigNets","fishFood","bestScore","bestClassic","games","totalCaught","chestsOpened","checkinStreak","checkinTotal"]
     .forEach(function(f){ out[f] = Math.max(0, Math.floor(Number(out[f]) || 0)); });
   ["album","owned","achievements","firstCaught"].forEach(function(f){
     if (!out[f] || typeof out[f] !== "object" || Array.isArray(out[f])) out[f] = {};
@@ -1849,6 +1977,9 @@ function salvageState(s){
   if (!Array.isArray(out.decorsOwned)) out.decorsOwned = [];
   if (!out.decorEquipped || typeof out.decorEquipped !== "object") out.decorEquipped = d.decorEquipped;
   if (typeof out.playerName !== "string") out.playerName = "";
+  if (typeof out.checkinLast !== "string") out.checkinLast = "";
+  if (!Array.isArray(out.titlesOwned)) out.titlesOwned = [];
+  if (typeof out.equippedTitle !== "string") out.equippedTitle = "";
   out.resetAt = Math.max(0, Number(out.resetAt) || 0);
   out.savedAt = Math.max(0, Number(out.savedAt) || 0);
   out.rev = Math.max(0, Math.floor(Number(out.rev) || 0));
@@ -1867,7 +1998,7 @@ function parseSave(raw){
 }
 function isEmptySave(s){
   return !s.playerName && !(s.coins > 0) && !(s.bestScore > 0) && !(s.bestClassic > 0) &&
-    !(s.games > 0) && !(s.totalCaught > 0) && albumCountIn(s) === 0 &&
+    !(s.games > 0) && !(s.totalCaught > 0) && !(s.checkinTotal > 0) && albumCountIn(s) === 0 &&
     Object.keys(s.owned || {}).length === 0;
 }
 function readSlot(key){ try { return window.localStorage.getItem(key); } catch(e){ return null; } }
@@ -1878,7 +2009,9 @@ function irreversibleScore(s){
   for (k in s.firstCaught) if (speciesById(k)) first++;
   return album * 1000 + first * 100 + s.totalCaught * 10 + s.games * 100 +
          s.chestsOpened * 100 + s.decorsOwned.length * 100 +
-         (s.ownedTanks.length - 1) * 100 + (s.ownedNets.length - 1) * 100;
+         (s.ownedTanks.length - 1) * 100 + (s.ownedNets.length - 1) * 100 +
+         Math.min(Math.max(0, Math.floor(Number(s.checkinTotal) || 0)), 3650) * 10 +
+         (Array.isArray(s.titlesOwned) ? s.titlesOwned.length : 0) * 100;
 }
 
 function mergeSaveInto(t, s, spendMode){
@@ -1958,6 +2091,20 @@ function mergeSaveInto(t, s, spendMode){
   (s.diamondRewardCheckedWeeks || []).forEach(function(w){
     if (t.diamondRewardCheckedWeeks.indexOf(w) < 0) t.diamondRewardCheckedWeeks.push(w);
   });
+  var tCheckinLast = /^\d{4}-\d{2}-\d{2}$/.test(t.checkinLast || "") ? t.checkinLast : "";
+  var sCheckinLast = /^\d{4}-\d{2}-\d{2}$/.test(s.checkinLast || "") ? s.checkinLast : "";
+  if (sCheckinLast > tCheckinLast){
+    t.checkinLast = sCheckinLast;
+    t.checkinStreak = s.checkinStreak;
+  } else if (sCheckinLast && sCheckinLast === tCheckinLast){
+    t.checkinStreak = Math.max(t.checkinStreak || 0, s.checkinStreak || 0);
+  }
+  t.checkinTotal = Math.max(t.checkinTotal || 0, s.checkinTotal || 0);
+  if (!Array.isArray(t.titlesOwned)) t.titlesOwned = [];
+  (s.titlesOwned || []).forEach(function(id){
+    if (t.titlesOwned.indexOf(id) < 0) t.titlesOwned.push(id);
+  });
+  if (!t.equippedTitle && s.equippedTitle) t.equippedTitle = s.equippedTitle;
   t.diamondClockSwapDone = !!(t.diamondClockSwapDone || s.diamondClockSwapDone);
   t.diamondClockSwapNotice = Math.max(t.diamondClockSwapNotice || 0, s.diamondClockSwapNotice || 0);
   t.lbRenamePending = !!(t.lbRenamePending || s.lbRenamePending);
@@ -2056,6 +2203,9 @@ function saveRegressed(next, prev){
     next.ownedTanks.length < prev.ownedTanks.length ||
     next.ownedNets.length < prev.ownedNets.length ||
     ownedVariety(next) < ownedVariety(prev) - 1 ||
+    (prev.checkinLast || "") > (next.checkinLast || "") ||
+    (Array.isArray(next.titlesOwned) ? next.titlesOwned.length : 0) <
+      (Array.isArray(prev.titlesOwned) ? prev.titlesOwned.length : 0) ||
     (!!prev.playerName && !next.playerName);
 }
 function save(){
@@ -7643,7 +7793,7 @@ $("equipFishFoodName").textContent = "×" + state.fishFood + "（商店 " + FISH
 $("equipTankName").textContent = tankById(state.equippedTank).name;
 $("equipDecorName").textContent = "已收集 " + state.decorsOwned.length + "/" + DECORS.length +
 "・已裝 " + equippedDecorList().length + "/" + DECOR_CATS.length + " 類";
-updateHud(); updateBigNetBtn(); updateFishFoodBtn();
+updateHud(); updateBigNetBtn(); updateFishFoodBtn(); updateCheckinChip(); updateTitleBadge();
 }
 var currentView = "game";
 function switchView(view){
@@ -7687,6 +7837,223 @@ $("confirmBack").hidden = true;
 var cb = confirmCallback; confirmCallback = null;
 if (cb) cb();
 });
+
+var TITLES = {
+  nightwatch: { name:"夜市守夜人" }
+};
+var CHECKIN_REWARDS = [
+  { coins:1000 },
+  { net:1 },
+  { food:1 },
+  { coins:2500 },
+  { coins:1500, title:"nightwatch" },
+  { food:3 },
+  { net:3, food:3 }
+];
+var CHECKIN_TITLE_DUP_COINS = 1000;
+var CHECKIN_ICON_COIN = '<svg viewBox="0 0 36 24" aria-hidden="true" focusable="false"><path d="M12.5 12C8 7 4.5 4.6 1.6 3.2c1.2 3.4 1.6 6.2 2.6 8.8-1 2.6-1.4 5.4-2.6 8.8 2.9-1.4 6.4-3.8 10.9-8.8Z" fill="#ff9e6e"/><ellipse cx="22" cy="12" rx="11" ry="8.8" fill="#ffc94d" stroke="#a85e08" stroke-width="1.2"/><ellipse cx="22" cy="12" rx="8.2" ry="6.2" fill="none" stroke="#b45309" stroke-width="1.1" stroke-dasharray="2.1 1.7" opacity=".6"/><rect x="20.2" y="10.2" width="3.6" height="3.6" rx=".7" fill="#7c3f0a" stroke="#ffe9a8" stroke-width=".7"/><circle cx="28.6" cy="10.2" r="1.7" fill="#3b1d0e"/><circle cx="29.1" cy="9.6" r=".55" fill="#fff"/></svg>';
+var CHECKIN_ICON_FOOD = '<svg viewBox="0 0 34 40" aria-hidden="true" focusable="false"><path d="M7 9 L27 9 L26 35 Q25.8 37.5 23 37.5 L11 37.5 Q8.2 37.5 8 35 Z" fill="rgba(207,228,218,.32)" stroke="#e8f2e9" stroke-width="2"/><path d="M9.5 21 Q14 17.5 18 19.5 Q23 17.5 24.8 20.5 L24.2 34 Q24 36 21.5 36 L12.5 36 Q10 36 9.8 34 Z" fill="#8a5a33"/><circle cx="13" cy="22" r="1.8" fill="#c08a4a"/><circle cx="18" cy="21" r="1.9" fill="#6b3f1d"/><circle cx="22.5" cy="22.5" r="1.7" fill="#a06a35"/><rect x="11" y="24.5" width="12" height="9.5" rx="1.6" fill="#f1dfb6" stroke="#c3a26b" stroke-width="1.1"/><path d="M19.6 29.2 L23 26.8 L22.7 31.6 Z" fill="#e89a4e"/><ellipse cx="16.4" cy="29.2" rx="3.6" ry="2.2" fill="#e07b39"/><circle cx="14.6" cy="28.8" r=".65" fill="#3a2312"/><path d="M5.5 3.5 L28.5 3.5 L27.8 10 L6.2 10 Z" fill="#b54434" stroke="#7e2d22" stroke-width="1.6" stroke-linejoin="round"/><path d="M11 3.8 L11 9.8 M17 3.8 L17 9.8 M23 3.8 L23 9.8" stroke="#8f3527" stroke-width="1.5" stroke-linecap="round"/></svg>';
+var CHECKIN_ICON_NET = '<svg viewBox="0 0 46 36" aria-hidden="true" focusable="false"><path d="M6 4 Q11 8 13 11 M40 3 Q35 7 33 10" fill="none" stroke="#b39b66" stroke-width="1.8" stroke-linecap="round"/><path d="M9 11 Q23 7 37 10 L35 27 Q23 31 11 27 Z" fill="rgba(191,224,212,.18)"/><path d="M13 10 L17 28 M19 9 L21 29 M25 9 L25 29.5 M31 9.5 L29 29 M36 10.5 L32 28 M10 17 Q23 14 36 16.5 M11 23 Q23 20.5 35 22.5" fill="none" stroke="#eaf6ec" stroke-opacity=".55" stroke-width="1"/><path d="M9 11 Q23 7 37 10" fill="none" stroke="#8a6f3f" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="10.4" r="2.9" fill="#e07b39" stroke="#5d3a1e" stroke-width="1.1"/><circle cx="19" cy="9" r="2.7" fill="#f1dfb6" stroke="#5d3a1e" stroke-width="1.1"/><circle cx="26" cy="8.8" r="3" fill="#b54434" stroke="#5d3a1e" stroke-width="1.1"/><circle cx="33" cy="9.8" r="2.7" fill="#f0b84e" stroke="#5d3a1e" stroke-width="1.1"/><path d="M11 27 Q23 31 35 27" fill="none" stroke="#5d4a2c" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="28.6" r="2.2" fill="#7d8894" stroke="#454f59" stroke-width="1"/><circle cx="23" cy="29.6" r="2.2" fill="#7d8894" stroke="#454f59" stroke-width="1"/><circle cx="31" cy="28.6" r="2.2" fill="#7d8894" stroke="#454f59" stroke-width="1"/></svg>';
+var CHECKIN_ICON_TITLE = '<svg viewBox="0 0 34 40" aria-hidden="true" focusable="false"><path d="M17 1v5" stroke="#b39b66" stroke-width="2" stroke-linecap="round"/><rect x="12.5" y="5.5" width="9" height="3.4" rx="1.4" fill="#b54434" stroke="#7e2d22" stroke-width="1.2"/><ellipse cx="17" cy="19" rx="11.5" ry="10.5" fill="#ff8a5c" stroke="#c24e2e" stroke-width="1.6"/><path d="M17 8.7v20.6M10.5 10.2q-2.6 8.8 0 17.6M23.5 10.2q2.6 8.8 0 17.6" fill="none" stroke="#d96a3f" stroke-width="1.3"/><ellipse cx="17" cy="19" rx="5.2" ry="6.4" fill="#ffd9a0" opacity=".85"/><path d="M14.6 19c-1.2-1-2-1.5-2.8-1.8.2.9.3 1.3.5 1.8-.2.5-.3.9-.5 1.8.8-.3 1.6-.8 2.8-1.8Z" fill="#e07b39"/><ellipse cx="18.6" cy="19" rx="3.4" ry="2.4" fill="#e07b39"/><circle cx="20.4" cy="18.4" r=".6" fill="#3a2312"/><rect x="12.5" y="28.6" width="9" height="3.4" rx="1.4" fill="#b54434" stroke="#7e2d22" stroke-width="1.2"/><path d="M14.5 32.4v5M17 32.4v6M19.5 32.4v5" stroke="#f04e6e" stroke-width="1.7" stroke-linecap="round"/></svg>';
+function checkinRewardLabel(r){
+  var parts = [];
+  if (r.coins) parts.push(r.coins + " 金幣");
+  if (r.net) parts.push("魚網 ×" + r.net);
+  if (r.food) parts.push("魚飼料 ×" + r.food);
+  if (r.title) parts.push("稱號");
+  return parts.join("＋");
+}
+function checkinRewardCellLabel(r){
+  if (r.net && r.food) return "<span>魚網×" + r.net + "＋魚飼料×" + r.food + "</span>";
+  var lines = [];
+  if (r.coins) lines.push(r.coins + "金幣");
+  if (r.net) lines.push("魚網 ×" + r.net);
+  if (r.food) lines.push("魚飼料 ×" + r.food);
+  if (r.title) lines.push("＋稱號");
+  var html = "";
+  for (var i = 0; i < lines.length; i++) html += "<span>" + lines[i] + "</span>";
+  return html;
+}
+function checkinRewardIcons(r){
+  var icons = [];
+  if (r.coins) icons.push(CHECKIN_ICON_COIN);
+  if (r.net) icons.push(CHECKIN_ICON_NET);
+  if (r.food) icons.push(CHECKIN_ICON_FOOD);
+  if (r.title) icons.push(CHECKIN_ICON_TITLE);
+  return icons.join("");
+}
+function checkinDateStr(d){
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+}
+function checkinShiftDate(dateStr, days){
+  var p = dateStr.split("-");
+  var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]) + days);
+  return checkinDateStr(d);
+}
+function checkinWatermark(){
+  var wm = readSlot(SAVE_CHECKIN_WM_KEY);
+  return (typeof wm === "string" && /^\d{4}-\d{2}-\d{2}$/.test(wm)) ? wm : "";
+}
+function checkinStatus(){
+  var today = todayStr();
+  var last = /^\d{4}-\d{2}-\d{2}$/.test(state.checkinLast || "") ? state.checkinLast : "";
+  var streak = Math.max(0, Math.floor(Number(state.checkinStreak) || 0));
+  var wm = checkinWatermark();
+  var claimedToday = last === today || wm >= today;
+  var continues = last === checkinShiftDate(today, -1);
+  var effStreak = (last === today) ? streak : (continues ? streak : 0);
+  var todayIdx = (last === today && streak > 0) ? (streak - 1) % 7 : effStreak % 7;
+  return { today:today, last:last, streak:streak, wm:wm, claimedToday:claimedToday,
+           continues:continues, effStreak:effStreak, todayIdx:todayIdx,
+           claimable:!claimedToday };
+}
+function equippedTitleName(){
+  var t = TITLES[state.equippedTitle];
+  return t ? t.name : "";
+}
+function updateTitleBadge(){
+  var el = $("lbTitleBadge");
+  if (!el) return;
+  var name = equippedTitleName();
+  el.hidden = !name;
+  el.textContent = name;
+}
+function updateCheckinChip(){
+  var btn = $("checkinBtn");
+  if (!btn) return;
+  var st = checkinStatus();
+  btn.classList.toggle("claimable", st.claimable);
+  $("checkinDot").hidden = !st.claimable;
+  $("checkinBtnState").textContent = st.claimable ? "領獎勵" : "已簽到";
+  $("checkinBtnSub").innerHTML = st.claimable
+    ? "今天第 <b>" + (st.todayIdx + 1) + " 天</b>可領 <b>" +
+      checkinRewardLabel(CHECKIN_REWARDS[st.todayIdx]) + "</b>"
+    : "今天已簽到" + (st.effStreak > 0
+        ? "，連續 <b>" + st.effStreak + " 天</b>" : "");
+  btn.setAttribute("aria-label", st.claimable
+    ? "每日簽到 7 天獎勵，今天第 " + (st.todayIdx + 1) + " 天可領 " +
+      checkinRewardLabel(CHECKIN_REWARDS[st.todayIdx]) + "，點開看連續 7 天可以領什麼"
+    : "每日簽到 7 天獎勵，今天已簽到" +
+      (st.effStreak > 0 ? "，連續 " + st.effStreak + " 天" : "") +
+      "，點開看連續 7 天可以領什麼");
+}
+function renderCheckin(justClaimedIdx){
+  var st = checkinStatus();
+  var sub = $("checkinSub");
+  if (st.claimable){
+    sub.innerHTML = st.effStreak > 0
+      ? "已連續簽到 <b>" + st.effStreak + " 天</b>，今天是第 <b>" + (st.todayIdx + 1) + " 天</b>，獎勵來了！"
+      : (st.last
+          ? "好久不見！連續紀錄重新開始，今天是第 <b>1 天</b>。"
+          : "每天來夜市簽到，金幣和道具一天比一天豐盛！");
+  } else if (st.last === st.today){
+    sub.innerHTML = "今天簽到完成，已連續 <b>" + st.streak + " 天</b>，明天再來領第 <b>" +
+      ((st.streak % 7) + 1) + " 天</b>的獎勵！";
+  } else {
+    sub.textContent = "今天已經領過了，明天再來簽到！";
+  }
+  var html = "";
+  for (var i = 0; i < 7; i++){
+    var cls = "checkin-cell" + (i === 6 ? " wide" : "");
+    var stamp = "";
+    if (i === st.todayIdx && st.last === st.today){
+      cls += " done" + (justClaimedIdx === i ? " just" : "");
+      stamp = '<span class="stamp">已領</span>';
+    } else if (i < st.todayIdx && st.effStreak > 0){
+      cls += " done";
+      stamp = '<span class="stamp">已領</span>';
+    } else if (i === st.todayIdx && st.claimable){
+      cls += " today";
+    }
+    var rw = CHECKIN_REWARDS[i];
+    var iconCount = (rw.coins ? 1 : 0) + (rw.net ? 1 : 0) + (rw.food ? 1 : 0) + (rw.title ? 1 : 0);
+    html += '<div class="' + cls + '"><div class="d">第 ' + (i + 1) + ' 天</div>' +
+      '<div class="ico' + (iconCount > 1 ? " multi" : "") + '">' + checkinRewardIcons(rw) + '</div>' +
+      '<div class="r">' + checkinRewardCellLabel(rw) + '</div>' + stamp + '</div>';
+  }
+  $("checkinGrid").innerHTML = html;
+  var btn = $("checkinClaimBtn");
+  if (st.claimable){
+    btn.disabled = false;
+    btn.textContent = "簽到領 " + checkinRewardLabel(CHECKIN_REWARDS[st.todayIdx]);
+  } else {
+    btn.disabled = true;
+    btn.textContent = "今天已簽到，明天見";
+  }
+  $("checkinCloseBtn").textContent = st.claimable ? "先逛逛，等下再領" : "開始撈金魚";
+}
+function openCheckin(){
+  renderCheckin(-1);
+  $("checkinBack").hidden = false;
+}
+function anyModalOpen(){
+  var backs = document.querySelectorAll(".modal-back");
+  for (var i = 0; i < backs.length; i++) if (!backs[i].hidden) return true;
+  return false;
+}
+function maybeAutoShowCheckin(){
+  if (game.playing || anyModalOpen()) return;
+  if (checkinStatus().claimable) openCheckin();
+}
+function claimCheckin(){
+  var st = checkinStatus();
+  if (!st.claimable){
+    renderCheckin(-1);
+    updateCheckinChip();
+    sfx("error");
+    toast("今天已經簽到過了，明天再來！");
+    return;
+  }
+  var newStreak = st.continues ? st.streak + 1 : 1;
+  var idx = (newStreak - 1) % 7;
+  var reward = CHECKIN_REWARDS[idx];
+  if (reward.coins) state.coins += reward.coins;
+  if (reward.food) state.fishFood += reward.food;
+  if (reward.net) state.bigNets += reward.net;
+  var titleNote = "";
+  if (reward.title && TITLES[reward.title]){
+    if (!Array.isArray(state.titlesOwned)) state.titlesOwned = [];
+    if (state.titlesOwned.indexOf(reward.title) >= 0){
+      state.coins += CHECKIN_TITLE_DUP_COINS;
+      titleNote = "稱號「" + TITLES[reward.title].name + "」已擁有，換成 " +
+        CHECKIN_TITLE_DUP_COINS + " 金幣";
+    } else {
+      state.titlesOwned.push(reward.title);
+      state.equippedTitle = reward.title;
+      titleNote = "獲得稱號「" + TITLES[reward.title].name + "」，會顯示在排行榜暱稱旁！";
+    }
+  }
+  state.checkinLast = st.today;
+  state.checkinStreak = newStreak;
+  state.checkinTotal = Math.max(0, Math.floor(Number(state.checkinTotal) || 0)) + 1;
+  if (st.today > checkinWatermark()) writeSlot(SAVE_CHECKIN_WM_KEY, st.today);
+  save();
+  updateStats();
+  renderCheckin(idx);
+  sfx("ding");
+  toast("簽到成功，連續 " + newStreak + " 天！領到 " + checkinRewardLabel(reward) +
+    (titleNote ? "。" + titleNote : ""));
+}
+$("checkinBtn").addEventListener("click", function(){ sfx("pop"); openCheckin(); });
+$("checkinClaimBtn").addEventListener("click", claimCheckin);
+$("checkinCloseBtn").addEventListener("click", function(){
+  $("checkinBack").hidden = true;
+  sfx("pop");
+});
+$("checkinBack").addEventListener("click", function(e){
+  if (e.target === this) this.hidden = true;
+});
+function checkinDayRollover(){
+  setTimeout(function(){
+    updateCheckinChip();
+    maybeAutoShowCheckin();
+  }, 80);
+}
+document.addEventListener("visibilitychange", function(){
+  if (!document.hidden) checkinDayRollover();
+});
+window.addEventListener("focus", checkinDayRollover);
 
 function duplicateStats(){
 var count = 0, value = 0, rareCount = 0;
@@ -7971,7 +8338,7 @@ toast("已換上" + tankById(state.equippedTank).name);
 }
 $("resetBtn").addEventListener("click", function(){
 askConfirm("清除全部本機進度？",
-"金幣、圖鑑、持有的魚、魚網和魚飼料庫存、買過的紙網和魚缸、首次捕獲日期、寶箱解鎖的裝飾與裝潢搭配、最佳分數、成就、暱稱和分享選擇都會<span class='warn'>全部消失</span>，回到剛開攤的狀態。排行榜上已經公開的成績不會因此消失。",
+"金幣、圖鑑、持有的魚、魚網和魚飼料庫存、買過的紙網和魚缸、首次捕獲日期、寶箱解鎖的裝飾與裝潢搭配、最佳分數、成就、每日簽到的連續紀錄與稱號、暱稱和分享選擇都會<span class='warn'>全部消失</span>，回到剛開攤的狀態。排行榜上已經公開的成績不會因此消失。",
 "確定清除",
 function(){
 var keepMusic = state.soundMusic, keepSfx = state.soundSfx;
@@ -12307,7 +12674,8 @@ function lbRowFromRaw(mode, key, r, includeZero){
     caught = score;
   }
   return { key: key, mode: mode, name: lbCleanName(r && r.name) || "匿名攤主", score: score,
-           caught: caught, ts: ts };
+           caught: caught, ts: ts,
+           title: (r && typeof r.title === "string" && TITLES[r.title]) ? r.title : "" };
 }
 function lbFetchRaw(mode, limit, includeZero){
   return lbFetchJson(LB_BASE + "/" + mode + ".json?orderBy=%22score%22&limitToLast=" + (limit || 5000), null, 12000)
@@ -12712,12 +13080,14 @@ $("ghostKeepBtn").addEventListener("click", function(){
   $("ghostBack").hidden = true;
   sfx("pop");
   maybeShowDiamondModal();
+  maybeAutoShowCheckin();
 });
 $("ghostAlbumBtn").addEventListener("click", function(){
   $("ghostBack").hidden = true;
   sfx("pop");
   switchView("album");
   maybeShowDiamondModal();
+  maybeAutoShowCheckin();
 });
 function checkGhostWeeklyReward(){
   if (ghostCheckBusy || !state.playerName) return;
@@ -12781,12 +13151,14 @@ $("diamondKeepBtn").addEventListener("click", function(){
   $("diamondBack").hidden = true;
   sfx("pop");
   maybeShowGhostModal();
+  maybeAutoShowCheckin();
 });
 $("diamondAlbumBtn").addEventListener("click", function(){
   $("diamondBack").hidden = true;
   sfx("pop");
   switchView("album");
   maybeShowGhostModal();
+  maybeAutoShowCheckin();
 });
 function showSwapNotice(){
   var n = state.diamondClockSwapNotice || 0;
@@ -12887,6 +13259,13 @@ function lbRenderRows(rows){
       var you = document.createElement("span");
       you.className = "lb-you"; you.textContent = "你";
       nm.appendChild(you);
+    }
+    var rowTitle = (mine && equippedTitleName()) ? equippedTitleName()
+      : (r.title && TITLES[r.title] ? TITLES[r.title].name : "");
+    if (rowTitle){
+      var tb = document.createElement("span");
+      tb.className = "lb-title-badge"; tb.textContent = rowTitle;
+      nm.appendChild(tb);
     }
     if (lbMode === "timed" && i < 10){
       var gb = document.createElement("span");
@@ -13066,6 +13445,7 @@ function finishFirstName(name){
   toast("歡迎光臨，" + name + "！開始撈金魚吧");
   maybeShowGhostModal();
   maybeShowDiamondModal();
+  maybeAutoShowCheckin();
   checkGhostWeeklyReward();
   checkDiamondWeeklyReward();
 }
@@ -13125,6 +13505,7 @@ $("firstNameSkip").addEventListener("click", function(){
   toast("沒問題，之後到「排行榜」分頁取暱稱，成績就會自動更新上榜");
   maybeShowGhostModal();
   maybeShowDiamondModal();
+  maybeAutoShowCheckin();
 });
 
 var lbRoundEntryId = null;
@@ -13501,6 +13882,7 @@ maybeShowFirstName();
 showSwapNotice();
 maybeShowGhostModal();
 maybeShowDiamondModal();
+maybeAutoShowCheckin();
 setTimeout(checkGhostWeeklyReward, 900);
 setTimeout(checkDiamondWeeklyReward, 1400);
 setInterval(function(){ checkGhostWeeklyReward(); checkDiamondWeeklyReward(); }, 60000);
