@@ -1427,6 +1427,19 @@ function speciesById(id){ for (var i=0;i<SPECIES.length;i++) if (SPECIES[i].id==
 var GHOST_ID = "frenzy_0";
 var CLOCK_ID = "classic_0";
 var DIAMOND_ID = "f4_8";
+var CATCHABLE_SPECIES_COUNT = SPECIES.filter(function(sp){ return sp.cat < 10; }).length;
+var REWARD_FIRST_AT = new Date(2026, 11, 21).getTime();
+function isRewardId(id){ return id === GHOST_ID || id === DIAMOND_ID; }
+function albumUnlockedIn(s, sp){
+  return !!s.album[sp.id] && (!isRewardId(sp.id) || (s.owned[sp.id] || 0) > 0);
+}
+function albumCountIn(s){
+  return SPECIES.filter(function(sp){ return albumUnlockedIn(s, sp); }).length;
+}
+function albumScoreCap(ts){
+  return (!ts || ts < REWARD_FIRST_AT || Date.now() < REWARD_FIRST_AT)
+    ? CATCHABLE_SPECIES_COUNT : SPECIES.length;
+}
 SPECIES.forEach(function(sp){
   if (sp.id === GHOST_ID) sp.tankScale = 1.14;
   if (sp.id === CLOCK_ID) sp.tankScale = 1.18;
@@ -1757,6 +1770,37 @@ if (!s.lbSubmitted || typeof s.lbSubmitted !== "object" || Array.isArray(s.lbSub
         s.shareFish = s.shareFish.filter(function(id){ return id !== pair[0]; });
     }
   });
+  var validSpecies = {};
+  SPECIES.forEach(function(sp){ validSpecies[sp.id] = true; });
+  [s.album, s.owned, s.firstCaught].forEach(function(map){
+    for (var mk in map) if (!validSpecies[mk]) delete map[mk];
+  });
+  for (var ok in s.owned) if (!(s.owned[ok] > 0)) delete s.owned[ok];
+  SPECIES.forEach(function(sp){
+    if ((s.owned[sp.id] || 0) > 0) s.album[sp.id] = true;
+    else if (isRewardId(sp.id)){
+      delete s.album[sp.id];
+      delete s.firstCaught[sp.id];
+    }
+  });
+  if (Array.isArray(s.shareFish)){
+    var seenShareFish = {};
+    s.shareFish = s.shareFish.filter(function(id){
+      if (seenShareFish[id] || !validSpecies[id] || !(s.owned[id] > 0)) return false;
+      seenShareFish[id] = true;
+      return true;
+    });
+  }
+  var validAlbumCount = albumCountIn(s);
+  s.pendingScores = s.pendingScores.filter(function(p){
+    if (p.mode !== "album") return true;
+    p.score = Math.min(Math.floor(Number(p.score) || 0), validAlbumCount,
+      albumScoreCap(Number(p.ts) || Date.now()));
+    p.caught = p.score;
+    return p.score > 0;
+  });
+  if (s.lbSubmitted.album.score > validAlbumCount)
+    s.lbSubmitted.album.score = validAlbumCount;
   return s;
 }
 function parseSave(raw){
@@ -1771,15 +1815,15 @@ function readSlot(key){ try { return window.localStorage.getItem(key); } catch(e
 function writeSlot(key, raw){ try { window.localStorage.setItem(key, raw); return true; } catch(e){ return false; } }
 
 function irreversibleScore(s){
-  var album = 0, first = 0, k;
-  for (k in s.album) if (s.album[k]) album++;
-  for (k in s.firstCaught) first++;
+  var album = albumCountIn(s), first = 0, k;
+  for (k in s.firstCaught) if (speciesById(k)) first++;
   return album * 1000 + first * 100 + s.totalCaught * 10 + s.games * 100 +
          s.chestsOpened * 100 + s.decorsOwned.length * 100 +
          (s.ownedTanks.length - 1) * 100 + (s.ownedNets.length - 1) * 100;
 }
 
 function mergeSaveInto(t, s){
+  s = normalizeState(s);
   t.coins = Math.max(t.coins, s.coins);
   t.bigNets = Math.max(t.bigNets, s.bigNets);
   t.fishFood = Math.max(t.fishFood, s.fishFood);
@@ -1926,10 +1970,10 @@ var backupParsed = parseSave(readSlot(SAVE_BACKUP_KEY));
   else lastKnownSaveRaw = storedRaw;
 }
 function ownedCount(id){ return state.owned[id] || 0; }
-function albumCount(){ var n=0; for (var k in state.album) if (state.album[k]) n++; return n; }
+function albumCount(){ return albumCountIn(state); }
 
 function grantAlbumAchievements(){
-  var got = SPECIES.filter(function(sp){ return state.album[sp.id]; }).length;
+  var got = albumCount();
   var fresh = [];
   ACHIEVEMENTS.forEach(function(a){
     if (a.need && got >= a.need && !state.achievements[a.id]){
@@ -1940,7 +1984,7 @@ function grantAlbumAchievements(){
   if (fresh.length) save();
   return fresh;
 }
-function totalOwned(){ var n=0; for (var k in state.owned) n += state.owned[k]||0; return n; }
+function totalOwned(){ var n=0; SPECIES.forEach(function(sp){ n += state.owned[sp.id] || 0; }); return n; }
 
 function todayStr(){
   var d = new Date();
@@ -1950,7 +1994,7 @@ function todayStr(){
 function firstCaughtText(sp){
   var d = state.firstCaught[sp.id];
   if (d) return d;
-  return state.album[sp.id] ? "未紀錄（舊存檔）" : "尚未捕獲";
+  return albumUnlockedIn(state, sp) ? "未紀錄（舊存檔）" : "尚未捕獲";
 }
 
 function $(id){ return document.getElementById(id); }
@@ -7594,7 +7638,7 @@ return '<div class="ach-card'+(gotA?"":" locked")+'"><div class="amedal">'+(gotA
 }).join("") + '</div>';
 CATS.forEach(function(cat, ci){
 var list = SPECIES.filter(function(s){ return s.cat === ci;});
-var got = list.filter(function(s){ return state.album[s.id];}).length;
+var got = list.filter(function(s){ return albumUnlockedIn(state, s);}).length;
 if (ci === 9){
 html += '<div class="cat-head"><span class="cat-tag" style="background:'+cat.color+'">特殊</span>' +
 '<h3>特殊・彩蛋</h3><span class="prog">已收集 '+got+' / '+list.length+
@@ -7614,7 +7658,7 @@ html += '<div class="cat-head"><span class="cat-tag" style="background:'+cat.col
 }
 html += '<div class="fish-grid">';
 list.forEach(function(sp){
-var discovered =!!state.album[sp.id];
+var discovered = albumUnlockedIn(state, sp);
 var own = ownedCount(sp.id);
 var isGhost = sp.id === GHOST_ID;
 var isDiamond = sp.id === DIAMOND_ID;
@@ -7642,7 +7686,7 @@ html += '</div>';
 $("albumCats").innerHTML = html;
 document.querySelectorAll("[data-icon]").forEach(function(cv){
 var sp = speciesById(cv.getAttribute("data-icon"));
-drawSpeciesIcon(cv, sp,!state.album[sp.id]);
+drawSpeciesIcon(cv, sp,!albumUnlockedIn(state, sp));
 });
 document.querySelectorAll("[data-sell1]").forEach(function(btn){
 btn.addEventListener("click", function(){ sellOne(speciesById(btn.getAttribute("data-sell1")));});
@@ -7820,7 +7864,7 @@ catch(e){ sfx("error"); toast("長按備份碼即可複製"); }
 $("importSaveBtn").addEventListener("click", function(){
 var incoming = decodeSaveCode($("saveCodeBox").value);
 if (!incoming){ sfx("error"); toast("這串備份碼看不懂，確認有完整貼上再試一次"); return; }
-var albumN = 0; for (var k in incoming.album) if (incoming.album[k]) albumN++;
+var albumN = albumCountIn(incoming);
 askConfirm("用備份碼還原進度？",
 "備份碼裡有金幣 <b>" + incoming.coins + "</b>、圖鑑 <b>" + albumN + "</b> 種、總共撈過 <b>" + incoming.totalCaught + "</b> 隻。" +
 "還原時會和目前進度合併：金幣、魚、裝備和圖鑑取較多或聯集，不會弄丟現有進度；暱稱以目前這台為主（目前還沒取暱稱就用備份碼裡的），排行榜上的舊暱稱成績會在打開排行榜時自動合併到目前暱稱。",
@@ -12108,10 +12152,14 @@ function lbFetchJson(url, opts, timeoutMs){
 function lbRowFromRaw(mode, key, r, includeZero){
   var score = Math.floor(Number(r && r.score) || 0);
   if (score <= 0 && !includeZero) return null;
-  if (mode === "album") score = Math.min(Math.max(score, 0), SPECIES.length);
+  var ts = Number(r && r.ts) || 0;
+  var caught = Math.max(0, Math.floor(Number(r && r.caught) || 0));
+  if (mode === "album"){
+    score = Math.min(Math.max(score, 0), albumScoreCap(ts));
+    caught = score;
+  }
   return { key: key, mode: mode, name: lbCleanName(r && r.name) || "匿名攤主", score: score,
-           caught: Math.max(0, Math.floor(Number(r && r.caught) || 0)),
-           ts: Number(r && r.ts) || 0 };
+           caught: caught, ts: ts };
 }
 function lbFetchRaw(mode, limit, includeZero){
   return lbFetchJson(LB_BASE + "/" + mode + ".json?orderBy=%22score%22&limitToLast=" + (limit || 5000), null, 12000)
@@ -12132,6 +12180,13 @@ function lbPatchName(mode, key, name){
   }, 8000);
 }
 function lbPostVerified(entry){
+  if (entry.mode === "album"){
+    entry.score = Math.min(Math.floor(Number(entry.score) || 0), lbAlbumCount(),
+      albumScoreCap(Number(entry.ts) || Date.now()));
+    entry.caught = entry.score;
+    if (entry.score <= 0)
+      return Promise.resolve({ key: null, duplicate: true, renamed: 0, failed: 0 });
+  }
   var target = lbCleanName(state.playerName) || lbCleanName(entry.name) || "匿名攤主";
   entry.name = target;
   var targetKey = lbNameKey(target), prevKeys = lbPrevNameKeys();
@@ -12630,7 +12685,7 @@ function drawDiamondCanvas(canvas, t, len){
 var lbAlbumSyncing = false;
 var lbAlbumSyncWaiters = [];
 function lbAlbumCount(){
-  return SPECIES.filter(function(sp){ return state.album[sp.id]; }).length;
+  return albumCount();
 }
 function lbSyncAlbum(done){
   var name = state.playerName;
@@ -12645,6 +12700,7 @@ function lbSyncAlbum(done){
   }
   function decide(){
     if (lbNameKey(state.playerName) !== lbNameKey(name)){ finish(false); return; }
+    normalizeState(state);
     var count = lbAlbumCount();
     if (count <= lbSubmittedBest("album", name)){ finish(false); return; }
     var queued = state.pendingScores.some(function(p){
