@@ -1624,6 +1624,23 @@ return '<svg viewBox="0 0 110 84" aria-hidden="true" focusable="false">' + shado
 
 function tankById(id){ for (var i=0;i<TANKS.length;i++) if (TANKS[i].id===id) return TANKS[i]; return TANKS[0]; }
 
+function lbCleanName(v){
+  var str = String(v || "").replace(/[\u0000-\u001f\u007f]/g, "").replace(/\s+/g, " ").trim();
+  var out = "", units = 0;
+  for (var i = 0; i < str.length; i++){
+    var c = str.charCodeAt(i), w = 1, ch = str[i];
+    if (c >= 0xD800 && c <= 0xDBFF){
+      var c2 = i + 1 < str.length ? str.charCodeAt(i + 1) : 0;
+      if (c2 >= 0xDC00 && c2 <= 0xDFFF){ w = 2; ch = str.slice(i, i + 2); i++; }
+      else continue;
+    } else if (c >= 0xDC00 && c <= 0xDFFF) continue;
+    if (units + w > 12) break;
+    out += ch; units += w;
+  }
+  return out.trim();
+}
+function lbNameKey(name){ return lbCleanName(name).toLowerCase(); }
+
 var SAVE_KEY = "ye-shi-lao-jin-yu-v1";
 var SAVE_BACKUP_KEY = SAVE_KEY + "-backup";
 var lastKnownSaveRaw = null;
@@ -1803,13 +1820,38 @@ if (!s.lbSubmitted || typeof s.lbSubmitted !== "object" || Array.isArray(s.lbSub
     s.lbSubmitted.album.score = validAlbumCount;
   return s;
 }
+function salvageState(s){
+  var d = defaultState(), out = {}, k;
+  for (k in d) out[k] = (s[k] === undefined ? d[k] : s[k]);
+  ["coins","bigNets","fishFood","bestScore","bestClassic","games","totalCaught","chestsOpened"]
+    .forEach(function(f){ out[f] = Math.max(0, Math.floor(Number(out[f]) || 0)); });
+  ["album","owned","achievements","firstCaught"].forEach(function(f){
+    if (!out[f] || typeof out[f] !== "object" || Array.isArray(out[f])) out[f] = {};
+  });
+  if (!Array.isArray(out.ownedNets) || !out.ownedNets.length) out.ownedNets = ["net0"];
+  if (!Array.isArray(out.ownedTanks) || !out.ownedTanks.length) out.ownedTanks = ["tank0"];
+  if (!Array.isArray(out.decorsOwned)) out.decorsOwned = [];
+  if (!out.decorEquipped || typeof out.decorEquipped !== "object") out.decorEquipped = d.decorEquipped;
+  if (typeof out.playerName !== "string") out.playerName = "";
+  out.resetAt = Math.max(0, Number(out.resetAt) || 0);
+  out.savedAt = Math.max(0, Number(out.savedAt) || 0);
+  return out;
+}
 function parseSave(raw){
   if (!raw || typeof raw !== "string") return null;
-  try {
-    var s = JSON.parse(raw);
-    if (!s || typeof s !== "object" || Array.isArray(s)) return null;
-    return normalizeState(s);
-  } catch(e){ return null; }
+  var s;
+  try { s = JSON.parse(raw); } catch(e){ return null; }
+  if (!s || typeof s !== "object" || Array.isArray(s)) return null;
+  try { return normalizeState(s); }
+  catch(e){
+    try { return normalizeState(salvageState(s)); }
+    catch(e2){ return salvageState(s); }
+  }
+}
+function isEmptySave(s){
+  return !s.playerName && !(s.coins > 0) && !(s.bestScore > 0) && !(s.bestClassic > 0) &&
+    !(s.games > 0) && !(s.totalCaught > 0) && albumCountIn(s) === 0 &&
+    Object.keys(s.owned || {}).length === 0;
 }
 function readSlot(key){ try { return window.localStorage.getItem(key); } catch(e){ return null; } }
 function writeSlot(key, raw){ try { window.localStorage.setItem(key, raw); return true; } catch(e){ return false; } }
@@ -1824,6 +1866,16 @@ function irreversibleScore(s){
 
 function mergeSaveInto(t, s){
   s = normalizeState(s);
+  if (isEmptySave(t) && !isEmptySave(s)){
+    t.equippedNet = s.equippedNet;
+    t.equippedTank = s.equippedTank;
+    t.decorEquipped = JSON.parse(JSON.stringify(s.decorEquipped));
+    t.shareFish = s.shareFish ? s.shareFish.slice() : null;
+    t.shareTank = s.shareTank;
+    t.mode = s.mode;
+    t.soundMusic = s.soundMusic;
+    t.soundSfx = s.soundSfx;
+  }
   t.coins = Math.max(t.coins, s.coins);
   t.bigNets = Math.max(t.bigNets, s.bigNets);
   t.fishFood = Math.max(t.fishFood, s.fishFood);
@@ -1907,65 +1959,101 @@ function mergeSaveInto(t, s){
 function loadState(){
   var mainRaw = readSlot(SAVE_KEY);
   var backupRaw = readSlot(SAVE_BACKUP_KEY);
+  var corruptRaw = readSlot(SAVE_KEY + "-corrupt");
   var main = parseSave(mainRaw);
   var backup = parseSave(backupRaw);
+  var corrupt = parseSave(corruptRaw);
   lastKnownSaveRaw = mainRaw;
-  if (main && backup && irreversibleScore(backup) > irreversibleScore(main) &&
-      !(main.resetAt > backup.savedAt)){
-
-mergeSaveInto(main, backup);
-    main.savedAt = Date.now();
-    var mergedRaw = JSON.stringify(main);
-    if (writeSlot(SAVE_KEY, mergedRaw)) lastKnownSaveRaw = mergedRaw;
+  var base = main || defaultState();
+  var recovered = false;
+  [backup, corrupt].forEach(function(other){
+    if (!other || isEmptySave(other)) return;
+    if (base.resetAt > other.savedAt) return;
+    if (irreversibleScore(other) > irreversibleScore(base) ||
+        (isEmptySave(base) && !isEmptySave(other))){
+      mergeSaveInto(base, other);
+      recovered = true;
+    }
+  });
+  if (main && !recovered){
+    if ((!backupRaw && !backup) || (backup && irreversibleScore(main) > irreversibleScore(backup))){
+      if (!isEmptySave(main)) writeSlot(SAVE_BACKUP_KEY, mainRaw);
+    }
     return main;
   }
-  if (main) return main;
-  if (backup){
-
-if (mainRaw) writeSlot(SAVE_KEY + "-corrupt", mainRaw);
-    if (writeSlot(SAVE_KEY, backupRaw)) lastKnownSaveRaw = backupRaw;
-    return backup;
+  if (recovered || main){
+    if (mainRaw && !main) writeSlot(SAVE_KEY + "-corrupt", mainRaw);
+    base.savedAt = Date.now();
+    var recoveredRaw = JSON.stringify(base);
+    if (writeSlot(SAVE_KEY, recoveredRaw)) lastKnownSaveRaw = recoveredRaw;
+    if (!isEmptySave(base) && (backup || !backupRaw)) writeSlot(SAVE_BACKUP_KEY, recoveredRaw);
+    return base;
   }
   if (mainRaw) writeSlot(SAVE_KEY + "-corrupt", mainRaw);
   return defaultState();
 }
+function ownedVariety(s){
+  var n = 0, k;
+  for (k in (s.owned || {})) if (s.owned[k] > 0) n++;
+  return n;
+}
+function saveRegressed(next, prev){
+  if (!prev || isEmptySave(prev)) return false;
+  return albumCountIn(next) < albumCountIn(prev) ||
+    next.bestScore < prev.bestScore || next.bestClassic < prev.bestClassic ||
+    next.totalCaught < prev.totalCaught || next.games < prev.games ||
+    next.chestsOpened < prev.chestsOpened ||
+    next.decorsOwned.length < prev.decorsOwned.length ||
+    next.ownedTanks.length < prev.ownedTanks.length ||
+    next.ownedNets.length < prev.ownedNets.length ||
+    ownedVariety(next) < ownedVariety(prev) - 1 ||
+    (!!prev.playerName && !next.playerName);
+}
 function save(){
   var storedRaw = readSlot(SAVE_KEY);
   if (forceOverwriteSave){
-
-forceOverwriteSave = false;
+    forceOverwriteSave = false;
     state.savedAt = Date.now();
     var resetRaw = JSON.stringify(state);
     if (writeSlot(SAVE_KEY, resetRaw)) lastKnownSaveRaw = resetRaw;
     try { window.localStorage.removeItem(SAVE_BACKUP_KEY); } catch(e){}
+    try { window.localStorage.removeItem(SAVE_KEY + "-corrupt"); } catch(e){}
     return;
   }
-  if (storedRaw && storedRaw !== lastKnownSaveRaw){
-    var stored = parseSave(storedRaw);
-    if (stored){
-      if (stored.resetAt > state.resetAt && stored.savedAt >= state.savedAt){
-
-state = stored;
-      } else if (!(state.resetAt > stored.savedAt)){
-
-mergeSaveInto(state, stored);
-      }
-      if (typeof updateStats === "function"){ try { updateStats(); } catch(e){} }
-    }
+  var stored = parseSave(storedRaw);
+  if (storedRaw && !stored){
+    var corruptRaw = readSlot(SAVE_KEY + "-corrupt");
+    var corruptParsed = parseSave(corruptRaw);
+    var canStash = !corruptRaw || corruptRaw === storedRaw ||
+      (corruptParsed && isEmptySave(corruptParsed));
+    if (isEmptySave(state) || !canStash) return;
+    writeSlot(SAVE_KEY + "-corrupt", storedRaw);
   }
+  if (stored && (storedRaw !== lastKnownSaveRaw ||
+      (isEmptySave(state) && !isEmptySave(stored)) ||
+      saveRegressed(state, stored))){
+    if (stored.resetAt > state.resetAt && stored.savedAt >= state.savedAt){
+      state = stored;
+    } else if (!(state.resetAt > stored.savedAt)){
+      mergeSaveInto(state, stored);
+    }
+    if (typeof updateStats === "function"){ try { updateStats(); } catch(e){} }
+  }
+  if (stored && !(state.resetAt > stored.savedAt) && saveRegressed(state, stored)) return;
   state.savedAt = Date.now();
   var raw = JSON.stringify(state);
-  if (storedRaw && storedRaw !== raw){
-    var storedParsed = parseSave(storedRaw);
-    if (storedParsed){
-
-var backupParsed = parseSave(readSlot(SAVE_BACKUP_KEY));
-      if (!backupParsed || irreversibleScore(storedParsed) >= irreversibleScore(backupParsed))
-        writeSlot(SAVE_BACKUP_KEY, storedRaw);
-    } else {
-      writeSlot(SAVE_KEY + "-corrupt", storedRaw);
-    }
+  var backupRaw = readSlot(SAVE_BACKUP_KEY);
+  var backupParsed = parseSave(backupRaw);
+  var backupScore = backupParsed ? irreversibleScore(backupParsed) : -1;
+  var bestRaw = null, bestScore = backupScore;
+  if (stored && irreversibleScore(stored) > bestScore){
+    bestRaw = storedRaw; bestScore = irreversibleScore(stored);
   }
+  if (!isEmptySave(state) && irreversibleScore(state) >= bestScore){
+    bestRaw = raw; bestScore = irreversibleScore(state);
+  }
+  if (bestRaw && bestRaw !== backupRaw && (backupParsed || !backupRaw))
+    writeSlot(SAVE_BACKUP_KEY, bestRaw);
   if (writeSlot(SAVE_KEY, raw)) lastKnownSaveRaw = raw;
   else lastKnownSaveRaw = storedRaw;
 }
@@ -12076,24 +12164,8 @@ var lbRoundDone = false;
 var lbLoading = false;
 var lbFlushing = false;
 
-function lbCleanName(v){
-  var str = String(v || "").replace(/[\u0000-\u001f\u007f]/g, "").replace(/\s+/g, " ").trim();
-  var out = "", units = 0;
-  for (var i = 0; i < str.length; i++){
-    var c = str.charCodeAt(i), w = 1, ch = str[i];
-    if (c >= 0xD800 && c <= 0xDBFF){
-      var c2 = i + 1 < str.length ? str.charCodeAt(i + 1) : 0;
-      if (c2 >= 0xDC00 && c2 <= 0xDFFF){ w = 2; ch = str.slice(i, i + 2); i++; }
-      else continue;
-    } else if (c >= 0xDC00 && c <= 0xDFFF) continue;
-    if (units + w > 12) break;
-    out += ch; units += w;
-  }
-  return out.trim();
-}
 function lbModeLabel(mode){ return mode === "classic" ? "經典模式" : mode === "album" ? "圖鑑收集" : "限時狂熱"; }
 
-function lbNameKey(name){ return lbCleanName(name).toLowerCase(); }
 function lbSubmittedBest(mode, name){
   var r = state.lbSubmitted && state.lbSubmitted[mode];
   return (r && lbNameKey(r.name) === lbNameKey(name)) ? (r.score || 0) : 0;
@@ -13299,6 +13371,10 @@ if (irreversibleScore(state) > irreversibleScore(incoming) || state.coins > inco
 }
 window.addEventListener("storage", function(e){ if (e.key === SAVE_KEY) syncFromOtherTab(); });
 window.addEventListener("pageshow", function(e){ if (e.persisted) syncFromOtherTab(); });
+window.addEventListener("focus", function(){ syncFromOtherTab(); });
+document.addEventListener("visibilitychange", function(){
+  if (!document.hidden) syncFromOtherTab();
+});
 
 function requestPersistentStorage(){
 try {
